@@ -1,10 +1,13 @@
 # Stellaris Duo — design spec
 
 - **Status:** pre-build interview in progress. No mod code yet; waiting on access to the game files.
-- **Last updated:** 2026-12-02, after interview round 3.
+- **Last updated:** 2026-12-02, after interview round 4.
 - **Target game version:** Stellaris 4.6.x (4.6.1 is live as of 2026-12-02). The game version is pinned per campaign and the mod is updated between campaigns.
 - **DLC:** the host owns everything except Willpower.
 - **Other mods in the playset:** none.
+- **Usual game settings:** medium galaxy, varying shapes, default numbers of AI empires, fallen empires and marauders, no advanced starts.
+
+This repo will hold two mods: **Stellaris Duo** (the linked-empires mod) and a separate **even spacing** mod.
 
 ## Concept
 
@@ -12,7 +15,7 @@ Two human players run two separate empires that are permanently linked. They sha
 
 | Role | Makes |
 | --- | --- |
-| **Producer** | Basic resources (energy, minerals, food), rare resources (motes, gas, crystals), alloys |
+| **Producer** (name under review) | Basic resources (energy, minerals, food), rare resources (motes, gas, crystals), alloys |
 | **Scholar** | Research, unity, consumer goods, trade |
 
 Everything either one makes goes to both.
@@ -61,17 +64,31 @@ Everything either one makes goes to both.
 | 2 | Partner destroyed or conquered | No handling. The players treat it as game over. |
 | 3 | Alliance | The pair starts in a defensive pact that costs no influence. |
 | 4 | DLC | Everything except Willpower. |
-| 5 | Other mods | None. A new feature is requested: spread all empires, fallen empires and marauders evenly at galaxy creation. It may live in this mod or its own (see the companion mod section). |
+| 5 | Other mods | None. New feature requested: spread all empires, fallen empires and marauders evenly at galaxy creation. |
 | 6 | Version policy | Pin the game version per campaign; update the mod between campaigns. |
 | 7 | Planet handover | A planet decision that transfers the planet to the partner, if feasible. If it proves a real roadblock, drop it. |
 | 8 | Tunables | Hard-coded in one clearly marked file. |
 | 9 | Joint-books correction | Halve each empire's economy-based power and economy-based diplomatic weight, to offset both sets of books showing the joint income. |
 | 10 | Megastructures | Each empire is locked out of megastructures that do not match its role. |
 | 11 | Reverse engineering | A research option the Producer gains is passed to the Scholar so the knowledge is not lost. The research points themselves may be lost. |
-| 12 | Player drops | The players want no AI takeover: nothing should happen to a dropped empire. |
-| 13 | Trade policy | To be workshopped (round 4, Q1). |
+| 12 | Player drops | Settled in round 4: no handling. |
+| 13 | Trade policy | Settled in round 4. |
 | 14 | Relics | Not shared, but a player can give a relic to the partner. |
 | 15 | Other round 2 assumptions | Confirmed. |
+
+### Round 4
+
+| # | Topic | Decision |
+| --- | --- | --- |
+| 1 | Trade policy | One policy for the pair, set by the Scholar. All vanilla policy options are allowed. The Producer's own conversion is switched off. |
+| 2 | Player drops | No handling. The players pause. |
+| 3 | Ruined megastructures | A ruined megastructure of the other role can be repaired. Only new construction is locked. |
+| 4 | Megastructure mapping | Accepted as proposed (see the table below). |
+| 5 | Even spacing | Its own mod, in this repo. |
+| 6 | Fallen empires and marauders | If their spacing cannot be forced, ship regular-empire spacing only. |
+| 7 | Usual settings | Medium galaxy, varying shapes, default counts, no advanced starts. |
+| 8 | Names | Keep "Stellaris Duo" and "Scholar". The Producer's name is open (round 5, Q1). |
+| 9 | Round 3 assumptions | Confirmed. |
 
 ## Confirmed defaults
 
@@ -93,24 +110,35 @@ Everything either one makes goes to both.
 - Megastructure output is not penalized.
 - Vision, survey data and first contact are shared only as far as vanilla pacts share them.
 - Naval capacity, starbase capacity, leader caps and edicts stay per-empire.
+- The pact's influence cost is refunded to the pair as an income line while the pact between the two exists. Only that pact is free. If script cannot create the pact, the players click it once on day 1.
+- If the pair later forms a federation, vanilla replaces the pact and the refund ends.
+- The megastructure lock is done by overriding the affected vanilla definitions, regenerated from the game files after each patch.
+- The lock covers building and upgrading. A working megastructure gained by conquest keeps working in either empire.
+- Any research option the Producer holds, from debris or events, is copied to the Scholar as a permanent option. This is checked monthly.
+- Relic gifting uses an edict that opens a list of the player's relics. The activation cooldown carries over to the receiver.
+- Mirrored techs arrive without a popup.
+- The galactic market stays unrestricted for both players.
+- If the two empire types do not match on day 1, the mod warns and runs anyway.
+- Halving economy-based weight is a rough correction, not an exact one.
+- Ideology features from Willpower are not handled.
+- The spacing mod only works with Empire Placement set to Clusters.
 
 ## New assumptions (awaiting confirmation)
 
-- **Free pact.** The pact's influence cost is refunded to the pair as an income line while the pact between the two exists. Only that pact is free. If script cannot create the pact, the players click it once on day 1.
-- **Federation.** If the pair later forms a federation, vanilla replaces the pact and the refund ends.
-- **Lockout method.** The megastructure lock is done by overriding the affected vanilla definitions. After each game patch the overrides are regenerated from the new files. This is the first part of the mod that changes vanilla objects.
-- **Conquered megastructures.** The lock covers building and upgrading. A working megastructure gained by conquest keeps working in either empire.
-- **Research options.** Any research option the Producer holds, from debris or events, is copied to the Scholar as a permanent option. This is checked monthly.
-- **Relic gifting.** An edict opens a list of the player's relics. The activation cooldown carries over to the receiver, so a relic cannot be bounced back and forth for double activations.
-- **Silent mirror.** Mirrored techs arrive without a popup.
-- **Market.** The galactic market stays unrestricted. Either player can buy the other role's resources with pooled trade; fees are the limit.
-- **Type mismatch.** If the two empire types do not match on day 1, the mod warns and runs anyway.
-- **Halving is approximate.** Halving economy-based weight is a rough correction, not an exact one.
-- **Willpower.** Ideology features are not handled, since the DLC is not owned.
+- **Pool membership.** Every stockpiled resource in the game's resource list is pooled, except research (forwarded one way) and crisis currencies such as menace. The final list is generated from the game files and shown for veto.
+- **Role job lists.** The lists of in-role and out-of-role jobs for each empire type are generated from the game files and shown for veto before the build.
+- **Producer's trade policy.** The Producer's trade policy is locked to a "handled by partner" setting.
+- **Handover limits.** A capital cannot be handed over. Pops, buildings and districts go with the planet. The system and its starbase stay with the giver.
+- **Icons.** Vanilla icons are reused. No custom art.
+- **Debug commands.** Console-only commands exist to pair with an AI, resync the pool, and print the ledger.
+- **Tunables file.** It holds the penalty size, the sync interval, the diplomatic weight factor, and on/off switches for the pact refund, the wormhole, research forwarding and the megastructure lock.
+- **Checksum.** Both mods change the checksum. Achievements are off, and both players need identical files.
+- **Spacing mod coverage.** It changes every galaxy size by the same rule, but only medium is tested.
+- **Head of Research.** The Producer keeps the council seat, though it does little.
 
-## Megastructure lock (proposed mapping)
+## Megastructure lock
 
-The rule: a megastructure is locked to a role when its main output is one of that role's resources. Everything else is open to both. The final list is built from the 4.6 files, and anything not listed here is classified by the same rule and shown to the user.
+The rule: a megastructure is locked to a role when its main output is one of that role's resources. Everything else is open to both. The final list is built from the 4.6 files, and anything not listed here is classified by the same rule and shown to the user. Ruined megastructures can be repaired by either empire.
 
 | Producer only | Scholar only | Open to both |
 | --- | --- | --- |
@@ -123,13 +151,24 @@ The rule: a megastructure is locked to a role when its main output is one of tha
 | | | Gateways, hyper relays |
 | | | Grand Archive |
 
-## Trade policy (being workshopped)
+## Trade policy
 
 What the sources say about 4.x, at medium confidence: a trade policy converts half of an empire's net trade into other resources and leaves the other half as trade. Wealth Creation gives energy, Consumer Benefits gives consumer goods, Marketplace of Ideas gives unity, Trade League gives a mix, and Mutual Aid includes minerals and food.
 
-The problem for the pair: conversion is worked out per empire from its own net trade. With joint books, both empires would convert the same trade.
+Conversion is worked out per empire from its own net trade, so with joint books both empires would convert the same trade. The pair therefore has one policy, set by the Scholar, and the Producer's conversion is switched off.
 
-Proposed design: one policy for the pair, set by the Scholar. The Producer's conversion is switched off. All vanilla policy choices stay available.
+## Proposed build order (round 5, Q7)
+
+| Step | Contents |
+| --- | --- |
+| 0. Hook check | Read the game files and confirm every script hook listed below. Report what is impossible and revise this spec. No gameplay yet. |
+| 1. Core link | Pairing, day-1 role popup, −90% penalties, research lock, tech mirror, research forwarding. |
+| 2. Treasury | Mirrored pool and overdraft first, then the joint income line, then the trade special case. |
+| 3. Day-1 setup | Homeworld re-tool, wormhole, free pact. |
+| 4. Extras | Megastructure lock, planet handover, relic gifting, research-option forwarding, diplomatic weight halving. |
+| 5. Spacing mod | Regular-empire spacing, then the fallen empire and marauder research spike. |
+
+A playtest follows each step from 1 onward.
 
 ## Technical approach (unverified until the 4.6 game files are available)
 
@@ -154,7 +193,7 @@ A negative `P` is shared debt. Both stockpiles sit at zero until joint income re
 
 **Fallback.** If the budget line cannot be built, the ledger runs alone (`D` is zero) and a separate panel shows the joint net.
 
-**Trade is a special case.** Policy conversion acts on net trade, so the budget line for trade has to account for it. The exact handling depends on whether the engine reports net trade before or after conversion.
+**Trade is a special case.** Policy conversion acts on net trade, so the budget line for trade has to account for it. The Producer is given a no-conversion policy. The exact handling depends on whether the engine reports net trade before or after conversion.
 
 Known limits:
 
@@ -182,11 +221,6 @@ Known limits:
 - No script effect that creates a defensive pact has been confirmed.
 - The pact's cost appears to be a define (`DEFENSIVE_PACT_INFLUENCE_COST`). Changing it would affect every empire, so the pair is refunded through an influence line instead.
 
-### Player drops
-
-- The engine hands a dropped player's empire to the AI, and no setting that prevents this has been found.
-- Proposed: while an empire of the pair is AI-controlled, hold its stockpiles at zero and give it no research choices. The pool stays in the ledger and returns when the player rejoins.
-
 ### Joint-books correction
 
 - Economy-based diplomatic weight can probably be halved with a modifier (`diplo_weight_economy_mult`).
@@ -212,19 +246,15 @@ Known limits:
 - `diplo_weight_economy_mult`, and how economic relative power is computed
 - `add_relic`, `remove_relic`, and the relic activation cooldown
 - Megastructure definitions and whether single entries can be overridden
-- `is_ai` on a human empire whose player has dropped
+- Cluster settings in `map/setup_scenarios`, and any defines for fallen empire and marauder placement
 
 ## Companion mod: even empire spacing
 
 The request: spread every empire, fallen empire and marauder evenly at galaxy creation, so each has about the same claimable space.
 
-Findings so far:
-
-- **Regular empires are a solved problem.** Placement in clusters mode is driven by `cluster_count`, `cluster_radius` and `cluster_distance_from_core` in the map setup files. Setting one cluster the size of the galaxy spreads empires evenly inside it. An existing Workshop mod, No Clustered Starts, does this; its changelog shows updates for 4.0.2 and 4.1 and nothing later.
-- **Fallen empires and marauders are placed separately by the engine.** Modders report they could not control where these spawn. A distance define between fallen empires exists. The chance of forcing even spacing is rated low until the files are read.
-- **Equal claimable space cannot be guaranteed** in a generated galaxy. Hyperlane choke points and fallen empire positions still vary.
-
-Recommendation: a separate mod in the same repo. Phase 1 is regular-empire spacing through the cluster settings. Phase 2 is a research spike on fallen empire and marauder placement that may fail.
+- **Regular empires.** Placement in clusters mode is driven by `cluster_count`, `cluster_radius` and `cluster_distance_from_core` in the map setup files. Setting one cluster the size of the galaxy spreads empires evenly inside it. An existing Workshop mod, No Clustered Starts, does this; its changelog shows updates for 4.0.2 and 4.1 and nothing later. The technique is rebuilt for 4.6 here.
+- **Fallen empires and marauders.** The engine places these separately, and modders report they could not control where they spawn. A research spike will look for knobs in the files. If none work, the mod ships with regular-empire spacing only.
+- **Limit.** Equal claimable space cannot be guaranteed in a generated galaxy. Hyperlane choke points and fallen empire positions still vary.
 
 ## Known risks
 
@@ -233,28 +263,21 @@ Recommendation: a separate mod in the same repo. Phase 1 is regular-empire spaci
 - **Mis-roled planets.** At −90%, a conquered or badly placed planet in the wrong empire is close to worthless. Planet handover is the remedy.
 - **Vanilla overrides.** The megastructure lock changes vanilla objects, so it can break on any patch that touches megastructures.
 - **Breadth of empire types.** Hive, machine and regular pairs each need their own job and resource lists, and exotic origins are untested.
+- **AI on a dropped empire.** The engine hands a dropped player's empire to the AI, which can spend the pool. The players pause instead.
 - **Multiplayer stability.** 4.5.4 (2026-11-11) was mostly desync fixes and the 4.6 dev diaries are still about multiplayer stability. Engine desyncs will be hard to tell apart from mod desyncs.
 - **Knowledge gap.** Scripting details here are from knowledge of the game up to about 4.2. Patches 4.3 to 4.6 changed the economy, pops, factions and ideologies.
 
-## Open questions (round 4)
+## Open questions (round 5)
 
-1. Trade policy: one policy set by the Scholar with all vanilla options, in-role conversions only, or no conversion.
-2. An AI-controlled partner after a drop: starve it, or no handling.
-3. Ruined megastructures of the other role inside an empire's borders: repair allowed, or locked too.
-4. Any changes to the megastructure mapping.
-5. Where the spacing feature lives: its own mod, or inside this one.
-6. What to do if fallen empire and marauder spacing cannot be forced.
-7. The galaxy settings the players normally use.
-8. Mod and role names.
-
-## Backlog for later rounds
-
-- Homeworld re-tool specifics for each role and empire type
-- Testing workflow: who runs the game, how logs get back
-- Exact job and modifier lists for the −90% penalty, once the 4.6 economy files are readable
-- Flavour text for the day-1 popup and notifications
+1. The Producer's name.
+2. Homeworld re-tool: a minimal swap, or purpose-built layouts.
+3. Planet handover terms: free and instant, an influence cost, or a cooldown.
+4. Notifications: which events tell the players something.
+5. How the second player gets the mod: a local install from a release zip, or an unlisted Workshop item.
+6. The testing loop: a linked folder, pasted logs, or GitHub only.
+7. Build order: the phased plan above, a different priority, or everything at once.
 
 ## Needed from the user before the build
 
-- The Stellaris install folder (`common/`, `events/`, `interface/`, `localisation/`, `map/`)
+- One folder on the user's computer that the session can reach, holding the Stellaris user data (mods and logs) and a copy of the vanilla `common/`, `events/`, `map/`, `interface/` and `localisation/english/` folders
 - The output of the `script_documentation` console command
