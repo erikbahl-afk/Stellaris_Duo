@@ -1,7 +1,7 @@
 # Stellaris Duo — design spec
 
 - **Status:** pre-build interview in progress. No mod code yet; waiting on access to the game files.
-- **Last updated:** 2026-12-02, after interview round 4.
+- **Last updated:** 2026-12-02, after interview round 5.
 - **Target game version:** Stellaris 4.6.x (4.6.1 is live as of 2026-12-02). The game version is pinned per campaign and the mod is updated between campaigns.
 - **DLC:** the host owns everything except Willpower.
 - **Other mods in the playset:** none.
@@ -15,10 +15,10 @@ Two human players run two separate empires that are permanently linked. They sha
 
 | Role | Makes |
 | --- | --- |
-| **Producer** (name under review) | Basic resources (energy, minerals, food), rare resources (motes, gas, crystals), alloys |
+| **Industrialist** | Basic resources (energy, minerals, food), rare resources (motes, gas, crystals), alloys |
 | **Scholar** | Research, unity, consumer goods, trade |
 
-Everything either one makes goes to both.
+Everything either one makes goes to both. The Industrialist was called the Producer in rounds 1 to 4.
 
 ## Decisions
 
@@ -31,10 +31,10 @@ Everything either one makes goes to both.
 | 3 | Resource sharing | Common pool. Each empire's top bar shows the **full** pool and either can spend all of it, so a big purchase needs the pool to reach its cost once, not twice. |
 | 4 | Physical link | Sharing itself is abstract: instant, galaxy-wide, cannot be cut. In addition, a wormhole connects the two home systems. |
 | 5 | Enforcement | Soft: a heavy output penalty on out-of-role production. |
-| 6 | Role set | Exactly two fixed roles: Producer and Scholar. |
-| 7 | Technology | Instant mirror. The Producer cannot research technologies at all and only receives what the Scholar finishes. |
+| 6 | Role set | Exactly two fixed roles. |
+| 7 | Technology | Instant mirror. The Industrialist cannot research technologies at all and only receives what the Scholar finishes. |
 | 8 | Unity | The currency is pooled. Each empire buys its own traditions and ascension perks. |
-| 9 | Alloys and consumer goods | Producer makes alloys, Scholar makes consumer goods. Both are pooled. |
+| 9 | Alloys and consumer goods | The Industrialist makes alloys, the Scholar makes consumer goods. Both are pooled. |
 | 10 | Military | Both empires field full fleets from the pooled alloys. |
 | 11 | Lifecycle | Roles are fixed at game start, the pair is bound on day 1, and the link is permanent. No divorce. |
 
@@ -44,12 +44,12 @@ Everything either one makes goes to both.
 | --- | --- | --- |
 | 1 | Overdraft | Allowed. If both spend the same pool before a sync, the shared debt is repaid from joint income before the pool refills. No added penalty. |
 | 1b | Income display | The monthly figure beside each resource should show the pair's true joint net. Preferred: income and spending are genuinely shared. Minimum: the displayed plus or minus is correct. |
-| 2 | Tech cost basis | The Scholar's own empire size only, as in vanilla. The Producer's size never raises tech cost. Needs no code. |
+| 2 | Tech cost basis | The Scholar's own empire size only, as in vanilla. The Industrialist's size never raises tech cost. Needs no code. |
 | 3 | Empire types | Anything except nomads. Both players pick the same broad type: regular with regular, hive with hive, machine with machine. |
 | 4 | Role selection | A day-1 popup. Origins and civics stay free. |
 | 5 | In-role bonus | None. Penalties only. |
 | 6 | Out-of-role penalty | −90%, a near-lock. |
-| 7 | Producer's incidental research | Forwarded to the Scholar as research points (stations, anomalies, debris, event rewards). |
+| 7 | Industrialist's incidental research | Forwarded to the Scholar as research points (stations, anomalies, debris, event rewards). |
 | 8 | Influence | In the pool. |
 | 9 | Trade | Assigned to one role (settled in round 3: the Scholar). |
 | 10 | Wormhole access | The pair can use it from day 1. Everyone else follows vanilla rules, so an enemy holding one home system has a door into the other. |
@@ -66,11 +66,11 @@ Everything either one makes goes to both.
 | 4 | DLC | Everything except Willpower. |
 | 5 | Other mods | None. New feature requested: spread all empires, fallen empires and marauders evenly at galaxy creation. |
 | 6 | Version policy | Pin the game version per campaign; update the mod between campaigns. |
-| 7 | Planet handover | A planet decision that transfers the planet to the partner, if feasible. If it proves a real roadblock, drop it. |
+| 7 | Handover | A planet decision that transfers the planet to the partner, if feasible. If it proves a real roadblock, drop it. |
 | 8 | Tunables | Hard-coded in one clearly marked file. |
 | 9 | Joint-books correction | Halve each empire's economy-based power and economy-based diplomatic weight, to offset both sets of books showing the joint income. |
 | 10 | Megastructures | Each empire is locked out of megastructures that do not match its role. |
-| 11 | Reverse engineering | A research option the Producer gains is passed to the Scholar so the knowledge is not lost. The research points themselves may be lost. |
+| 11 | Reverse engineering | A research option the Industrialist gains is passed to the Scholar so the knowledge is not lost. The research points themselves may be lost. |
 | 12 | Player drops | Settled in round 4: no handling. |
 | 13 | Trade policy | Settled in round 4. |
 | 14 | Relics | Not shared, but a player can give a relic to the partner. |
@@ -80,15 +80,30 @@ Everything either one makes goes to both.
 
 | # | Topic | Decision |
 | --- | --- | --- |
-| 1 | Trade policy | One policy for the pair, set by the Scholar. All vanilla policy options are allowed. The Producer's own conversion is switched off. |
+| 1 | Trade policy | One policy for the pair, set by the Scholar. All vanilla policy options are allowed. The Industrialist's own conversion is switched off. |
 | 2 | Player drops | No handling. The players pause. |
 | 3 | Ruined megastructures | A ruined megastructure of the other role can be repaired. Only new construction is locked. |
 | 4 | Megastructure mapping | Accepted as proposed (see the table below). |
 | 5 | Even spacing | Its own mod, in this repo. |
 | 6 | Fallen empires and marauders | If their spacing cannot be forced, ship regular-empire spacing only. |
 | 7 | Usual settings | Medium galaxy, varying shapes, default counts, no advanced starts. |
-| 8 | Names | Keep "Stellaris Duo" and "Scholar". The Producer's name is open (round 5, Q1). |
+| 8 | Names | Keep "Stellaris Duo" and "Scholar". |
 | 9 | Round 3 assumptions | Confirmed. |
+
+### Round 5
+
+| # | Topic | Decision |
+| --- | --- | --- |
+| 1 | Role name | The Producer is renamed the Industrialist. |
+| 2 | Homeworld re-tool | Minimal swap: out-of-role buildings and districts are replaced by in-role ones. Pops, planet size and everything else stay vanilla. |
+| 3 | Handover terms | Free and instant. How it works when the receiver does not own the system is open (round 6, Q1). |
+| 4 | Notifications | The day-1 confirmation and overdraft only. |
+| 5 | Distribution | An unlisted Steam Workshop item. |
+| 6 | Testing | The user links a folder on their computer and also grants desktop control, so the mod can be tested directly. |
+| 7 | Build order | Accepted as proposed. |
+| 8 | Head of Research | The Industrialist should not keep a seat that does nothing for it. An alternative is wanted (round 6, Q2). |
+| 9 | Dead content | Audit other things that give one role no benefit and may need retooling. |
+| 10 | Event rewards | Audit events, archaeology, astral rifts and similar content that helps or hurts one role more than the other. |
 
 ## Confirmed defaults
 
@@ -106,7 +121,7 @@ Everything either one makes goes to both.
 - The pair gets its own wormhole on day 1, not wormhole travel in general.
 - A real shortage (pool at zero, joint net negative) hits both empires.
 - Debt shows as a modifier on both empires with the amounts in its tooltip. No separate panel in v1.
-- Research jobs in the Producer take the −90% like any out-of-role job, and what remains is forwarded.
+- Research jobs in the Industrialist take the −90% like any out-of-role job, and what remains is forwarded.
 - Megastructure output is not penalized.
 - Vision, survey data and first contact are shared only as far as vanilla pacts share them.
 - Naval capacity, starbase capacity, leader caps and edicts stay per-empire.
@@ -114,7 +129,7 @@ Everything either one makes goes to both.
 - If the pair later forms a federation, vanilla replaces the pact and the refund ends.
 - The megastructure lock is done by overriding the affected vanilla definitions, regenerated from the game files after each patch.
 - The lock covers building and upgrading. A working megastructure gained by conquest keeps working in either empire.
-- Any research option the Producer holds, from debris or events, is copied to the Scholar as a permanent option. This is checked monthly.
+- Any research option the Industrialist holds, from debris or events, is copied to the Scholar as a permanent option. This is checked monthly.
 - Relic gifting uses an edict that opens a list of the player's relics. The activation cooldown carries over to the receiver.
 - Mirrored techs arrive without a popup.
 - The galactic market stays unrestricted for both players.
@@ -122,25 +137,32 @@ Everything either one makes goes to both.
 - Halving economy-based weight is a rough correction, not an exact one.
 - Ideology features from Willpower are not handled.
 - The spacing mod only works with Empire Placement set to Clusters.
+- Every stockpiled resource is pooled, except research (forwarded one way) and crisis currencies such as menace. The final list is generated from the game files and shown for veto.
+- The in-role and out-of-role job lists for each empire type are generated from the game files and shown for veto before the build.
+- The Industrialist's trade policy is locked to a "handled by partner" setting.
+- A capital cannot be handed over.
+- Vanilla icons are reused. No custom art.
+- Console-only debug commands exist to pair with an AI, resync the pool, and print the ledger.
+- The tunables file holds the penalty size, the sync interval, the diplomatic weight factor, and on/off switches for the pact refund, the wormhole, research forwarding and the megastructure lock.
+- Both mods change the checksum. Achievements are off, and both players need identical files.
+- The spacing mod changes every galaxy size by the same rule, but only medium is tested.
 
 ## New assumptions (awaiting confirmation)
 
-- **Pool membership.** Every stockpiled resource in the game's resource list is pooled, except research (forwarded one way) and crisis currencies such as menace. The final list is generated from the game files and shown for veto.
-- **Role job lists.** The lists of in-role and out-of-role jobs for each empire type are generated from the game files and shown for veto before the build.
-- **Producer's trade policy.** The Producer's trade policy is locked to a "handled by partner" setting.
-- **Handover limits.** A capital cannot be handed over. Pops, buildings and districts go with the planet. The system and its starbase stay with the giver.
-- **Icons.** Vanilla icons are reused. No custom art.
-- **Debug commands.** Console-only commands exist to pair with an AI, resync the pool, and print the ledger.
-- **Tunables file.** It holds the penalty size, the sync interval, the diplomatic weight factor, and on/off switches for the pact refund, the wormhole, research forwarding and the megastructure lock.
-- **Checksum.** Both mods change the checksum. Achievements are off, and both players need identical files.
-- **Spacing mod coverage.** It changes every galaxy size by the same rule, but only medium is tested.
-- **Head of Research.** The Producer keeps the council seat, though it does little.
+- **Workshop flow.** Two copies live on the uploader's machine: a dev folder for work in progress and a campaign folder that matches the Workshop item. The user uploads through the launcher, or says so each time. Visibility is set to unlisted on the Workshop page. The uploader does not subscribe to their own item; the partner does.
+- **No mid-campaign uploads.** Nothing is uploaded during a campaign unless both players agree. This is how Workshop distribution coexists with pinning.
+- **Solo testing.** Testing through desktop control is solo, using the debug pairing with an AI. Behaviour with two humans, including desyncs, still needs both players.
+- **Tech draws.** If the Industrialist qualifies for a tech that depends on what an empire owns or has met, and the Scholar does not, the Scholar is offered it. The list comes from the game files.
+- **Handover scope.** A system with no colony cannot be handed over in v1, because there is nowhere to click.
+- **Handover and megastructures.** A handed-over system brings its stations and megastructures with it. The megastructure lock does not block receiving one.
+- **Displaced scientist.** If the Industrialist's Head of Research seat is replaced, its starting research head is released to the leader pool.
+- **Leader traits.** Leader traits are not changed.
 
 ## Megastructure lock
 
 The rule: a megastructure is locked to a role when its main output is one of that role's resources. Everything else is open to both. The final list is built from the 4.6 files, and anything not listed here is classified by the same rule and shown to the user. Ruined megastructures can be repaired by either empire.
 
-| Producer only | Scholar only | Open to both |
+| Industrialist only | Scholar only | Open to both |
 | --- | --- | --- |
 | Dyson Sphere | Science Nexus | Mega Shipyard |
 | Dyson Swarm | Mega Art Installation | Strategic Coordination Center |
@@ -155,9 +177,51 @@ The rule: a megastructure is locked to a role when its main output is one of tha
 
 What the sources say about 4.x, at medium confidence: a trade policy converts half of an empire's net trade into other resources and leaves the other half as trade. Wealth Creation gives energy, Consumer Benefits gives consumer goods, Marketplace of Ideas gives unity, Trade League gives a mix, and Mutual Aid includes minerals and food.
 
-Conversion is worked out per empire from its own net trade, so with joint books both empires would convert the same trade. The pair therefore has one policy, set by the Scholar, and the Producer's conversion is switched off.
+Conversion is worked out per empire from its own net trade, so with joint books both empires would convert the same trade. The pair therefore has one policy, set by the Scholar, and the Industrialist's conversion is switched off.
 
-## Proposed build order (round 5, Q7)
+## Handover
+
+In Stellaris a system has one owner, set by who holds its starbase, and planets follow the system. Players report that a planet given to another empire snaps back to the starbase owner within days. Those reports are old and anecdotal, so the hook check tests it first.
+
+If a planet-only transfer does not stick, the proposal is a whole-system handover: a decision on any colony in the system transfers the starbase, every colony, the stations and any megastructures to the partner. The capital system is excluded.
+
+## Role audit: things that are dead for one role
+
+Most dead content is a choice: civics, traits, traditions, ascension perks, edicts, agendas and federation types. The players simply do not pick those, and the mod does not change them. A cheat sheet of dead picks per role can be generated from the game files (round 6, Q5).
+
+The cases below are not choices, so they need a rule.
+
+| Case | Dead for | Proposed handling |
+| --- | --- | --- |
+| Head of Research council seat | Industrialist | Replace with a Head of Industry seat of the same size (round 6, Q2). |
+| Unity from ruler jobs in every capital building | Industrialist | Exempt from the −90%, since those jobs cannot be declined (round 6, Q3). |
+| Research and economy modifiers picked up from events, relic passives and enclaves | Either | Copy to the partner so they land where the stat lives (round 6, Q4). |
+| Tech options drawn from the Scholar's situation only | The pair | Offer the Scholar techs the Industrialist qualifies for. |
+| Empire size raising tech cost | Industrialist | Accepted: the Industrialist sprawls for free. |
+| Research screen | Industrialist | Stays empty. |
+| Trade policy | Industrialist | Locked to "handled by partner". |
+
+Council facts, from 2023 developer material and unverified for 4.6: the Head of Research gives 2% research speed per level, an empty seat costs 25% research speed, and with Galactic Paragons the default seats can be swapped out.
+
+## Event, archaeology and rift rewards
+
+Under the expected strategy the Industrialist holds most of the territory, so its science ships meet most of this content.
+
+| What the content gives | What happens in a pair |
+| --- | --- |
+| Pooled resources as a lump sum | Lands in the pool. |
+| Research points as a lump sum | Normal for the Scholar. Forwarded from the Industrialist if research stockpiles can be read; otherwise lost. |
+| A technology | Mirrored to both. |
+| A research option, or progress on one | The option is copied to the Scholar. The progress points are lost. |
+| An empire-wide modifier on a role resource, buff or penalty | Proposed: copied to the partner, so it lands where the stat lives and a penalty cannot be dodged (round 6, Q4). |
+| An empire-wide modifier on anything else | Stays with the empire that got it. |
+| A planet-bound reward (deposit, planet modifier, special building, pops) | Stays on the planet. Hand the system over if it is in the wrong empire. |
+| A relic | Stays. It can be gifted. |
+| A leader, ship or fleet | Stays. |
+
+The modifier copy works by presence, not duration: each month, if one empire has a listed modifier and the other does not, the other gets a copy, and the copy is removed when the original ends. The list is generated from the game files.
+
+## Build order
 
 | Step | Contents |
 | --- | --- |
@@ -165,10 +229,16 @@ Conversion is worked out per empire from its own net trade, so with joint books 
 | 1. Core link | Pairing, day-1 role popup, −90% penalties, research lock, tech mirror, research forwarding. |
 | 2. Treasury | Mirrored pool and overdraft first, then the joint income line, then the trade special case. |
 | 3. Day-1 setup | Homeworld re-tool, wormhole, free pact. |
-| 4. Extras | Megastructure lock, planet handover, relic gifting, research-option forwarding, diplomatic weight halving. |
+| 4. Extras | Megastructure lock, handover, relic gifting, research-option forwarding, diplomatic weight halving, council seat, modifier copy. |
 | 5. Spacing mod | Regular-empire spacing, then the fallen empire and marauder research spike. |
 
 A playtest follows each step from 1 onward.
+
+## Distribution and testing
+
+- The mod is distributed as an unlisted Steam Workshop item. Uploads go through the launcher's mod tools under the user's Steam account.
+- Reported pitfalls: subscribing to your own mod confuses the launcher, a stale local copy can override the subscribed one, and the launcher should be restarted before an upload.
+- The user links one folder on their computer to the session and grants desktop control. Solo smoke tests run through the debug pairing. Two-human sessions are tested by the players.
 
 ## Technical approach (unverified until the 4.6 game files are available)
 
@@ -193,7 +263,7 @@ A negative `P` is shared debt. Both stockpiles sit at zero until joint income re
 
 **Fallback.** If the budget line cannot be built, the ledger runs alone (`D` is zero) and a separate panel shows the joint net.
 
-**Trade is a special case.** Policy conversion acts on net trade, so the budget line for trade has to account for it. The Producer is given a no-conversion policy. The exact handling depends on whether the engine reports net trade before or after conversion.
+**Trade is a special case.** Policy conversion acts on net trade, so the budget line for trade has to account for it. The Industrialist is given a no-conversion policy. The exact handling depends on whether the engine reports net trade before or after conversion.
 
 Known limits:
 
@@ -204,11 +274,16 @@ Known limits:
 ### Technology and research
 
 - When either empire gains a tech, grant it to the other (`give_technology`, or `copy_techs_from`).
-- Block the Producer from researching technologies, for example by reducing its research alternatives to zero.
-- The Producer probably still needs some hidden research capacity, because special projects are tied to a research department.
-- The Producer's research income is forwarded to the Scholar as a budget line.
-- Research options are forwarded by polling a tech list generated from the game files: for each tech the Producer has as an option and the Scholar lacks, add it to the Scholar with `add_research_option`.
-- `add_research_option` is reported to fail when the empire is not allowed to research the tech. The same-type pairing rule removes most of this problem; the tech files should still be scanned for gates that can differ inside one empire type.
+- Block the Industrialist from researching technologies, for example by reducing its research alternatives to zero.
+- The Industrialist probably still needs some hidden research capacity, because special projects are tied to a research department.
+- The Industrialist's research income is forwarded to the Scholar as a budget line.
+- Research options are forwarded by polling a tech list generated from the game files: for each tech the Industrialist has as an option and the Scholar lacks, add it to the Scholar with `add_research_option`.
+- `add_research_option` is reported to fail when the empire is not allowed to research the tech. The same-type pairing rule removes most of this problem; the tech files should still be scanned for gates that can differ inside one empire type, and for gates that depend on territory.
+
+### Penalties
+
+- The −90% is applied per resource to job output, so a job with mixed output loses only its out-of-role part.
+- An exemption for a specific job is a matching positive modifier on that job's own category.
 
 ### Wormhole
 
@@ -241,11 +316,13 @@ Known limits:
 - How special projects consume research in 4.6
 - `spawn_natural_wormhole`, wormhole linking, and `common/bypass` definitions
 - Which jobs and pop categories produce trade in 4.6, and how `common/trade_conversions` works
-- Planet transfer between countries by script
+- Whether a planet transferred by script stays with its new owner when the starbase belongs to someone else, and how to transfer a whole system
 - An effect that forms a defensive pact, and the pact's upkeep value
 - `diplo_weight_economy_mult`, and how economic relative power is computed
 - `add_relic`, `remove_relic`, and the relic activation cooldown
 - Megastructure definitions and whether single entries can be overridden
+- Council position definitions, whether default seats can be swapped in 4.6, and the gestalt equivalents
+- Per-resource job output modifiers and how they stack with job-specific ones
 - Cluster settings in `map/setup_scenarios`, and any defines for fallen empire and marauder placement
 
 ## Companion mod: even empire spacing
@@ -258,26 +335,26 @@ The request: spread every empire, fallen empire and marauder evenly at galaxy cr
 
 ## Known risks
 
-- **Research efficiency.** The pair pays for each tech once and only the Scholar's size counts. The dominant strategy is a compact Scholar and a Producer that takes all the territory. This is accepted.
-- **Producer agency.** The Producer has no research gameplay at all. Its plate is economy, expansion, alloys and fleets.
-- **Mis-roled planets.** At −90%, a conquered or badly placed planet in the wrong empire is close to worthless. Planet handover is the remedy.
+- **Research efficiency.** The pair pays for each tech once and only the Scholar's size counts. The dominant strategy is a compact Scholar and an Industrialist that takes all the territory. This is accepted.
+- **Industrialist agency.** The Industrialist has no research gameplay at all. Its plate is economy, expansion, alloys and fleets.
+- **Mis-roled planets.** At −90%, a conquered or badly placed planet in the wrong empire is close to worthless. Handover is the remedy.
 - **Vanilla overrides.** The megastructure lock changes vanilla objects, so it can break on any patch that touches megastructures.
 - **Breadth of empire types.** Hive, machine and regular pairs each need their own job and resource lists, and exotic origins are untested.
 - **AI on a dropped empire.** The engine hands a dropped player's empire to the AI, which can spend the pool. The players pause instead.
+- **Workshop updates.** A Workshop item updates on both machines as soon as it is uploaded, so an upload during a campaign can break it.
 - **Multiplayer stability.** 4.5.4 (2026-11-11) was mostly desync fixes and the 4.6 dev diaries are still about multiplayer stability. Engine desyncs will be hard to tell apart from mod desyncs.
 - **Knowledge gap.** Scripting details here are from knowledge of the game up to about 4.2. Patches 4.3 to 4.6 changed the economy, pops, factions and ideologies.
 
-## Open questions (round 5)
+## Open questions (round 6)
 
-1. The Producer's name.
-2. Homeworld re-tool: a minimal swap, or purpose-built layouts.
-3. Planet handover terms: free and instant, an influence cost, or a cooldown.
-4. Notifications: which events tell the players something.
-5. How the second player gets the mod: a local install from a release zip, or an unlisted Workshop item.
-6. The testing loop: a linked folder, pasted logs, or GitHub only.
-7. Build order: the phased plan above, a different priority, or everything at once.
+1. If a planet-only handover does not stick: hand over the whole system, or drop handover from v1.
+2. The Industrialist's Head of Research seat: a Head of Industry seat, a Chief Surveyor seat, a bonus passed to the Scholar, or left as it is.
+3. Unity from ruler jobs in the Industrialist: exempt from the penalty, or penalized.
+4. Empire-wide modifiers from events: copy role-resource modifiers to the partner, leave everything where it lands, or copy every empire-wide modifier.
+5. Whether to generate a cheat sheet of dead picks per role.
 
 ## Needed from the user before the build
 
 - One folder on the user's computer that the session can reach, holding the Stellaris user data (mods and logs) and a copy of the vanilla `common/`, `events/`, `map/`, `interface/` and `localisation/english/` folders
 - The output of the `script_documentation` console command
+- Desktop control, for solo test runs
