@@ -1,7 +1,7 @@
 # Stellaris Duo — design spec
 
-- **Status:** pre-build interview, round 8 partly answered. One question is open (path-bound technologies). No mod code yet; waiting on access to the game files.
-- **Last updated:** 2026-12-03, during round 8.
+- **Status:** pre-build interview finished (rounds 1 to 8). No open questions. Nothing here is verified against the 4.6 files yet. No mod code yet; waiting on access to the game files.
+- **Last updated:** 2026-12-03, after round 8.
 - **Target game version:** Stellaris 4.6.x (4.6.1 is live as of 2026-12-02). The game version is pinned per campaign and the mod is updated between campaigns.
 - **DLC:** the host owns everything except Willpower.
 - **Other mods in the playset:** none.
@@ -18,7 +18,7 @@ Two human players run two separate empires that are permanently linked. They sha
 | **Industrialist** | Basic resources (energy, minerals, food), refined rare resources (motes, gas, crystals), alloys |
 | **Scholar** | Research, unity, consumer goods, trade |
 
-Everything either one makes goes to both. Rare resources extracted from a deposit pay full in either empire (round 7). The Industrialist was called the Producer in rounds 1 to 4.
+Everything either one makes goes to both. Rare resources extracted from a deposit pay full in either empire (round 7). A technology bound to a path only one empire has chosen stays with that empire (round 8). The Industrialist was called the Producer in rounds 1 to 4.
 
 ## Decisions
 
@@ -32,7 +32,7 @@ Everything either one makes goes to both. Rare resources extracted from a deposi
 | 4 | Physical link | Sharing itself is abstract: instant, galaxy-wide, cannot be cut. In addition, a wormhole connects the two home systems. |
 | 5 | Enforcement | Soft: a heavy output penalty on out-of-role production. |
 | 6 | Role set | Exactly two fixed roles. |
-| 7 | Technology | Instant mirror. The Industrialist cannot research technologies at all and only receives what the Scholar finishes. |
+| 7 | Technology | Instant mirror. The Industrialist cannot research technologies at all and only receives what the Scholar finishes. Amended in round 8: it researches the technologies bound to its own path, and nothing else. |
 | 8 | Unity | The currency is pooled. Each empire buys its own traditions and ascension perks. |
 | 9 | Alloys and consumer goods | The Industrialist makes alloys, the Scholar makes consumer goods. Both are pooled. |
 | 10 | Military | Both empires field full fleets from the pooled alloys. |
@@ -133,17 +133,18 @@ After round 6 the user asked whether two computers could be driven for testing, 
 
 | # | Topic | Decision |
 | --- | --- | --- |
-| 1 | Path-bound technologies | Open. The user asked what "meets that tech's conditions" means. The path-bound section below answers it and tightens the proposal. |
+| 1 | Path-bound technologies | A tech that requires a path only one empire has chosen stays with that empire (the binding rule below). The Industrialist researches the techs bound to it in its own research screen, with the round 7 project capacity. |
 | 2 | Ship type | Both players pick the same ship type. On a mismatch the mod warns and runs anyway. |
 | 3 | Starting techs from origins and civics | Mirrored on day 1. |
 | 4 to 6 | Cosmogenesis | Left out of the first version. The three questions about it are dropped. |
+| 7 | Assumptions | Every assumption listed in round 8 is confirmed. |
 
 ## Confirmed defaults
 
 - The pool syncs daily, not monthly.
 - The pool's storage cap is the combined storage of both empires.
 - Out-of-role penalties apply to pop job output only. Orbital mining and research stations are unaffected.
-- The tech mirror is two-way: a tech either empire gains by any means is given to the other. Round 8 may add an exception for technologies bound to one empire.
+- The tech mirror is two-way: a tech either empire gains by any means is given to the other. The exception, from round 8: a technology bound to one empire stays there.
 - Both homeworlds are re-tooled on day 1 to fit their role.
 - Deposit-only resources (zro, dark matter, living metal, nanites) belong to neither role and are pooled.
 - English localisation only.
@@ -236,7 +237,7 @@ Decided: split by production method, not by resource.
 
 If the game files cannot tell extraction jobs from refining jobs, every rare-resource job becomes neutral.
 
-## Path-bound technologies (round 8, question 1 open)
+## Path-bound technologies (decided in round 8)
 
 Most of an ascension path sits in its tradition tree, and traditions were never shared (round 1). So a path is already mostly bound to the empire that took it. What is left is the technologies that only one of the two empires should hold. The table of those is generated from the 4.6 files and shown for veto. Nothing below names a 4.6 tech with certainty.
 
@@ -254,7 +255,7 @@ The first round 8 proposal said a tech passes to the partner "only if the partne
 
 That test is too narrow on its own. Older versions gate some techs only by a zero draw weight or by an earlier tech. A path tech written that way in 4.6 would pass the test and be mirrored. The rule below replaces the test.
 
-### Binding rule (proposed, part of question 1)
+### Binding rule
 
 - **A chosen path binds.** A tech is bound when it requires a path the empire has chosen: ship type, ascension perk or tradition tree, origin, civic or species trait. It makes no difference whether the file writes the requirement in `potential` or as a zero draw weight.
 - **Ethics.** A requirement on ethics binds only when it sits in `potential`. As a draw weight it is treated like a situation requirement.
@@ -276,9 +277,9 @@ Engine behaviour, unverified: `give_technology` and `add_research_option` are re
 | Crisis path | The crisis perk and level | Cosmogenesis level techs and unlocks | Not handled in the first version. |
 | Territory and encounters | What an empire owns or has met | Mega-engineering, leviathan and enclave techs | Never bound. The tech-draw rule covers them. |
 
-### The Industrialist's own bound techs (question 1)
+### The Industrialist's own bound techs
 
-The Scholar researches its own bound techs as normal and keeps them. The Industrialist's bound techs cannot be researched by the Scholar, and the Industrialist researches nothing (round 1). Question 1 decides what happens to them. Under the recommended option:
+The Scholar researches its own bound techs as normal and keeps them. The Industrialist's bound techs cannot be researched by the Scholar, and under the round 1 rule the Industrialist researched nothing. Decided in round 8, as an exception to that rule:
 
 - Each one is added to the Industrialist's research screen as a permanent option once the Industrialist satisfies the requirement and holds the prerequisites. There is no random draw, and nothing else ever appears on that screen.
 - It is researched with the project capacity from round 7, which equals the Scholar's output. It runs beside the Scholar's own queue and does not slow it.
@@ -307,13 +308,15 @@ What it would mean for a pair:
 - The Lathe is fed with pops, and the Industrialist is the one that conquers them. With no pop transfer, a conquered system would be handed over, its pops resettled, and the system handed back.
 - The ending removes the Scholar, which ends the pair.
 
-## New assumptions (awaiting confirmation)
+## Assumptions confirmed in round 8
 
-- **Bound-tech table.** The table of bound technologies is generated from the game files and shown for veto before the build. First listed in round 8 and not yet confirmed.
-- **Binding rule.** A chosen path binds, situation does not, and chains follow, as set out in the path-bound section. It applies under options a, b and d of question 1.
+The user confirmed all of these in the round 8 reply. No assumption is waiting for an answer.
+
+- **Bound-tech table.** The table of bound technologies is generated from the game files and shown for veto before the build.
+- **Binding rule.** A chosen path binds, situation does not, and chains follow, as set out in the path-bound section.
 - **Hard-gated techs stay bound.** A tech the engine refuses to grant is not forced across with a vanilla override.
 - **Starting techs.** The round 8 decision to mirror starting techs covers ordinary techs. A starting tech that only its origin or civic may ever hold stays with its empire, like any bound tech.
-- **The Industrialist's bound techs.** Under option a of question 1 they are offered as soon as the Industrialist qualifies, cost what vanilla charges at its own size, and run beside the Scholar's queue.
+- **The Industrialist's bound techs.** They are offered as soon as the Industrialist qualifies, cost what vanilla charges at its own size, and run beside the Scholar's queue.
 - **Crisis perks.** No crisis perk is handled in the first version: Cosmogenesis, Galactic Nemesis or any other. The players do not take one in a Duo campaign, and the mod does not block them. A campaign where one is taken anyway is untested.
 - **Everything else is vanilla.** Anything this spec does not mention behaves as vanilla does for two separate empires in a defensive pact. Examples: Galactic Community votes, the Custodian and the Imperium, subjects, espionage, war goals and claims.
 
@@ -359,7 +362,7 @@ The cases below are not choices, so they need a rule.
 | Research and economy modifiers picked up from events, relic passives and enclaves | Either | Copied to the partner so they land where the stat lives (round 6). |
 | Tech options drawn from the Scholar's situation only | The pair | Offer the Scholar techs the Industrialist qualifies for. |
 | Empire size raising tech cost | Industrialist | Accepted: the Industrialist sprawls for free. |
-| Research screen | Industrialist | Stays empty, unless round 8 adds path-bound technologies to it. |
+| Research screen | Industrialist | Shows only the technologies bound to the Industrialist's own path (round 8). Otherwise it is empty. |
 | Trade policy | Industrialist | Locked to "handled by partner". |
 
 Council facts, from 2023 developer material and unverified for 4.6: the Head of Research gives 2% research speed per level, an empty seat costs 25% research speed, and with Galactic Paragons the default seats can be swapped out.
@@ -389,7 +392,7 @@ The modifier copy works by presence, not duration: each month, if one empire has
 | Step | Contents |
 | --- | --- |
 | 0. Hook check | Read the game files and confirm every script hook listed below. Report what is impossible and revise this spec. No gameplay yet. |
-| 1. Core link | Pairing, day-1 role popup, −90% penalties, research lock, tech mirror (with binding, if round 8 adopts it), research forwarding. |
+| 1. Core link | Pairing, day-1 role popup, −90% penalties, research lock, tech mirror with binding, the Industrialist's bound techs, research forwarding. |
 | 2. Treasury | Mirrored pool and overdraft first, then the joint income line, then the trade special case. |
 | 3. Day-1 setup | Homeworld re-tool, wormhole, free pact. |
 | 4. Extras | Megastructure lock, handover, relic gifting, research-option forwarding, diplomatic weight halving, council seat, modifier copy. |
@@ -510,8 +513,8 @@ Known limits:
 - Project capacity (round 7): the Industrialist carries a research line equal to the Scholar's own output in each field. With technologies locked it can only be spent on special projects. Each side's own output is read net of the line injected from the other, so the two lines cannot feed each other.
 - Research options are forwarded by polling a tech list generated from the game files: for each tech the Industrialist has as an option and the Scholar lacks, add it to the Scholar with `add_research_option`.
 - `add_research_option` is reported to fail when the empire is not allowed to research the tech. The same-type pairing rule removes most of this problem; the tech files should still be scanned for gates that can differ inside one empire type, and for gates that depend on territory.
-- Binding (round 8, if adopted): the mirror skips a tech when the receiver does not satisfy the requirement that binds it. The check is a built-in trigger where one exists, otherwise one generated trigger per bound tech, copied from the tech's own conditions. Requirements written as draw weights are extracted by the generator and reviewed by hand. The check repeats monthly, so a partner that qualifies later receives the tech then.
-- The Industrialist's own bound techs (round 8, question 1): under the recommended option each is added with `add_research_option` once the Industrialist qualifies and holds the prerequisites. This depends on permanent options showing when research alternatives are zero.
+- Binding (round 8): the mirror skips a tech when the receiver does not satisfy the requirement that binds it. The check is a built-in trigger where one exists, otherwise one generated trigger per bound tech, copied from the tech's own conditions. Requirements written as draw weights are extracted by the generator and reviewed by hand. The check repeats monthly, so a partner that qualifies later receives the tech then.
+- The Industrialist's own bound techs (round 8): each is added with `add_research_option` once the Industrialist qualifies and holds the prerequisites. This depends on permanent options showing when research alternatives are zero.
 
 ### Penalties
 
@@ -579,7 +582,7 @@ The request: spread every empire, fallen empire and marauder evenly at galaxy cr
 ## Known risks
 
 - **Research efficiency.** The pair pays for each tech once and only the Scholar's size counts. The dominant strategy is a compact Scholar and an Industrialist that takes all the territory. This is accepted.
-- **Industrialist agency.** The Industrialist has no research gameplay at all. Its plate is economy, expansion, alloys and fleets.
+- **Industrialist agency.** The Industrialist has almost no research gameplay: only the technologies bound to its own path (round 8). Its plate is economy, expansion, alloys and fleets.
 - **Mis-roled planets.** At −90%, a conquered or badly placed planet in the wrong empire is close to worthless. Handover is the remedy.
 - **Vanilla overrides.** The megastructure lock changes vanilla objects, so it can break on any patch that touches megastructures.
 - **Breadth of empire types.** Hive, machine and regular pairs each need their own job and resource lists, and exotic origins are untested.
@@ -590,15 +593,28 @@ The request: spread every empire, fallen empire and marauder evenly at galaxy cr
 - **Test automation.** Desktop control of the game, launching it without the launcher, and coordination between two sessions are all unverified.
 - **Tech binding.** The table of bound technologies is built by reading conditions out of the tech files. Requirements written as draw weights are easy to misread, so the table needs a manual pass after every patch.
 
-## Open questions (round 8, one left)
+## What the hook check can still change
 
-Round 8 settled ship type and starting techs, and dropped Cosmogenesis from the first version. The question below does not block the hook check.
+Every decision in this spec was made without the 4.6 files. The points below depend on a script hook that has not been confirmed. Where the user already chose a fallback, it is listed. The rest come back to the user with the hook check report.
 
-1. **The Industrialist's own bound techs.** The binding rule in the path-bound section decides which techs stay with one empire. This question is how the Industrialist gets the ones bound to it, since the Scholar cannot research them.
-   - (a) They appear in the Industrialist's research screen, and it researches them with the round 7 project capacity. Recommended. It bends the round 1 rule that the Industrialist researches nothing. The capacity is still the Scholar's output, so the dependence holds.
-   - (b) The same, but hidden: they arrive on a timer and the research screen stays empty.
-   - (c) No binding. Every tech is mirrored regardless of path. If the engine refuses to grant hard-gated techs, this needs an override of each such tech's vanilla definition.
-   - (d) They are lost. The Industrialist's path gives it traditions only.
+| Design point | Depends on | If it fails |
+| --- | --- | --- |
+| Joint net income on both top bars | The budget line: a flat income modifier per resource that can be set from a variable | The ledger runs alone and a separate panel shows the joint net. |
+| Research lock on the Industrialist | A way to stop technology draws, such as zero research alternatives | Comes back to the user. |
+| Bound techs on the Industrialist's research screen | Permanent options that still show when research alternatives are zero | Comes back to the user. A hidden timer is the nearest substitute. |
+| Unbinding a hard-gated tech | The engine granting a tech to an empire that fails its `potential` | The tech stays bound (round 8). |
+| Planet handover | A transferred planet staying with its new owner | The whole system is handed over (round 6). If that fails too, handover is dropped (round 3). |
+| Free defensive pact on day 1 | An effect that forms a pact | The players click it once on day 1. The refund still makes it free. |
+| Wormhole between the home systems | Script-spawned wormholes that can be used, and a bypass open to the pair only | Comes back to the user. |
+| Different rules for extracting and refining rare resources | Separate job categories for the two | Every rare-resource job becomes neutral (round 7). |
+| Head of Industry seat | Council seats that can be swapped, including gestalt ones | Comes back to the user. |
+| Forwarding lump-sum research from the Industrialist | Reading research stockpiles | Those points are lost. |
+| Even spacing of fallen empires and marauders | Placement settings in the map files | The spacing mod covers regular empires only (round 4). |
+| Halving economy-based power as the AI sees it | A modifier for it | It stays inflated. Diplomatic weight is still corrected. |
+
+## Open questions
+
+None. Rounds 1 to 8 settled everything that can be decided without the game files.
 
 ## Needed from the user before the build
 
@@ -606,4 +622,5 @@ Round 8 settled ship type and starting techs, and dropped Cosmogenesis from the 
 - The output of the `script_documentation` console command
 - Desktop control, for test runs
 - The weekly usage figure from the plan's usage page, noted before and after the hook check, to calibrate the estimate
+- If no folder on that computer can be reached from a cloud session, the build runs in a session on the computer itself and starts from this spec
 - Optional, for two-client tests: a second computer with its own Steam account that owns the base game, the same game version, the Claude desktop app signed in to the same account with computer use turned on, and Stellaris set to windowed or borderless
