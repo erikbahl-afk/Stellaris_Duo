@@ -2,20 +2,20 @@
 
 This file lets an unattended session carry on after a context reset, a model switch or a usage-window rollover. Read it top to bottom before doing anything, then read `DESIGN.md`. The rules are fixed for the run. The work queue and the log are updated after every work unit.
 
-**State:** not started. Waiting for access to the computer that has the game.
+**State:** not started. The run executes in a session on the game computer (see "Local mode"), because no folder on it could be shared with a cloud session.
 
 ## Parameters
 
-Set by the user on 2026-12-03. Entries marked *default* are the recommended option and stand until the user answers.
+Set by the user on 2026-12-03.
 
 | Parameter | Value |
 | --- | --- |
 | Scope | The build order in `DESIGN.md`: step 0 in full, then step 1, as far as usage allows. A step starts only when every unit of the step before it is logged as done or parked. |
 | Five-hour usage window | Never above 95%. No new work unit starts at 90% or above. |
-| Weekly usage | *Default.* Stop for the night when either weekly meter has risen 25 points above its reading at the start of the run. |
-| Decisions | *Default.* Where the table "What the hook check can still change" in `DESIGN.md` lists a fallback, take it. Where it says "comes back to the user", park the feature and build around it. Generated veto lists are used as they are and stay editable. |
-| Open design items | *Default.* Even split: option (a). The four assumptions awaiting confirmation are treated as confirmed. Both are flagged in the report. |
-| Models | The main loop runs on the model the user selected for the session. File sweeps, table extraction and log triage go to subagents on the smallest model that can do the job. The most capable model is used only as a one-shot subagent, and only when a finding would overturn a decision in `DESIGN.md`, two cheaper reads disagree, or a bug has survived two fixes. At most three subagents run at once. |
+| Weekly usage | No weekly ceiling (the user's choice). Only the five-hour rule applies. |
+| Decisions | Where the table "What the hook check can still change" in `DESIGN.md` lists a fallback, take it. Where it says "comes back to the user", park the feature and build around it. Generated veto lists are used as they are and stay editable. |
+| Open design items | The user is answering the even-split question and the four assumptions awaiting confirmation. Until `DESIGN.md` records the answers, work on option (a) and the assumptions as written, and flag both in the report. |
+| Models | The main loop runs on the model the user selected for the session. File sweeps, table extraction and log triage go to subagents on the smallest model that can do the job, at medium or low effort (approved by the user). The most capable model is used only as a one-shot subagent, and only when a finding would overturn a decision in `DESIGN.md`, two cheaper reads disagree, or a bug has survived two fixes. At most three subagents run at once. |
 | Tests tonight | One client only. The partner empire is an AI stand-in reached through the debug pairing. Nothing about multiplayer sync is claimed from these runs. |
 
 ## Rules
@@ -24,7 +24,7 @@ Set by the user on 2026-12-03. Entries marked *default* are the recommended opti
 2. **At 90% of the five-hour window:** finish the unit in hand, checkpoint, schedule a message to this session for three minutes after `resetsAt` ("Overnight run: the window rolled over. Read OVERNIGHT.md and continue."), and end the turn. At the start of every window, schedule the same message for that window's reset as a dead-man's switch. An hourly check-in is scheduled as well. When a scheduled message arrives and the run is stopped or finished, do nothing.
 3. **Checkpoint after every unit.** Update the work queue and the log in this file, commit, and push to the working branch. Unpushed work is lost if the container is replaced.
 4. **Evidence.** A hook verdict needs a file path and line in the game files, a line from the script documentation, or a log line from a probe run. Nothing is confirmed from memory. "Not found" and "needs an in-game probe" are valid verdicts. Every verdict carries a confidence mark (high, medium or low).
-5. **The game computer.** These limits hold whatever else seems convenient:
+5. **The game computer.** The user approved this list in full. These limits hold whatever else seems convenient:
    - Read anywhere under the game's install folder and its user-data folder. The install folder is never written.
    - Write only under the user-data folder, and only here: `mod/stellaris_duo*`, `mod/even_spacing*`, `mod/_duo_repo/`, `_vanilla_ref/`, `_duo_backup/`, and new saves in their own new folder under `save games/`.
    - `dlc_load.json` and `settings.txt` may be edited after a timestamped copy has gone into `_duo_backup/`.
@@ -39,12 +39,12 @@ Set by the user on 2026-12-03. Entries marked *default* are the recommended opti
 
 This section applies when the run is executed by a session on the game computer itself instead of a cloud session attached to it. Everything else in this file still holds.
 
+- **Refresh first.** Before each work unit, bring the project copy up to date (`git pull --rebase`, or download it again if git is missing). The runbook, the spec and the flag can all change during the run. Never edit `run_state.json`.
 - **Usage check.** A local session cannot read the meters. A cloud session publishes a flag in `run_state.json` on the working branch every few minutes. Before each work unit and after each subagent returns, read the current flag with `git fetch` and `git show origin/<branch>:run_state.json`, or through the GitHub contents API if git is missing.
   - `go`: carry on.
   - `hold`: checkpoint, wait until the time in `hold_until_utc` (chain background sleeps of 30 minutes or less), read the flag again, and carry on when it says `go`.
-  - `stop`: the weekly ceiling is reached. Follow rule 9.
   - If `checked_utc` is more than 30 minutes old, note it in the log and carry on.
-- **Checkpoint.** Commit in the local clone after every unit. Push if the computer has credentials for the repository. If it has none, say so once in the log and keep committing locally.
+- **Checkpoint.** Commit in the local clone after every unit. Push if the computer has credentials for the repository, after a `git pull --rebase`. If it has none, say so once in the log and keep committing locally.
 - **Rule 2** is replaced by the flag. Rule 8 does not apply.
 - **Game control.** If desktop access asks for approval and nobody answers, mark the unit blocked and move to the next one that does not need the game.
 
