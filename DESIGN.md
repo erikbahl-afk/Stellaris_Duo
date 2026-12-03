@@ -1,7 +1,7 @@
 # Stellaris Duo — design spec
 
-- **Status:** pre-build interview in progress. No mod code yet; waiting on access to the game files.
-- **Last updated:** 2026-12-02, after interview round 5.
+- **Status:** pre-build interview complete as far as it can go without the game files. No mod code yet; waiting on access to the game files.
+- **Last updated:** 2026-12-03, after interview round 6 and the testing and usage questions.
 - **Target game version:** Stellaris 4.6.x (4.6.1 is live as of 2026-12-02). The game version is pinned per campaign and the mod is updated between campaigns.
 - **DLC:** the host owns everything except Willpower.
 - **Other mods in the playset:** none.
@@ -96,14 +96,26 @@ Everything either one makes goes to both. The Industrialist was called the Produ
 | --- | --- | --- |
 | 1 | Role name | The Producer is renamed the Industrialist. |
 | 2 | Homeworld re-tool | Minimal swap: out-of-role buildings and districts are replaced by in-role ones. Pops, planet size and everything else stay vanilla. |
-| 3 | Handover terms | Free and instant. How it works when the receiver does not own the system is open (round 6, Q1). |
+| 3 | Handover terms | Free and instant. Settled in round 6: the whole system is handed over if a planet-only transfer does not stick. |
 | 4 | Notifications | The day-1 confirmation and overdraft only. |
 | 5 | Distribution | An unlisted Steam Workshop item. |
 | 6 | Testing | The user links a folder on their computer and also grants desktop control, so the mod can be tested directly. |
 | 7 | Build order | Accepted as proposed. |
-| 8 | Head of Research | The Industrialist should not keep a seat that does nothing for it. An alternative is wanted (round 6, Q2). |
+| 8 | Head of Research | The Industrialist should not keep a seat that does nothing for it. Settled in round 6: a Head of Industry seat. |
 | 9 | Dead content | Audit other things that give one role no benefit and may need retooling. |
 | 10 | Event rewards | Audit events, archaeology, astral rifts and similar content that helps or hurts one role more than the other. |
+
+### Round 6
+
+| # | Topic | Decision |
+| --- | --- | --- |
+| 1 | Handover without system ownership | If a planet-only transfer does not stick, the whole system is handed over. |
+| 2 | Head of Research seat | In the Industrialist it is replaced by a Head of Industry seat. |
+| 3 | Ruler-job unity | Unity from ruler jobs in the Industrialist is exempt from the out-of-role penalty. |
+| 4 | Event modifiers | Empire-wide modifiers on a role resource are copied to the partner. Everything else stays where it lands. |
+| 5 | Cheat sheet | A list of dead picks per role is generated from the game files. |
+
+After round 6 the user asked whether two computers could be driven for testing, and what debugging would cost in plan usage. Both are answered in the test plan below.
 
 ## Confirmed defaults
 
@@ -147,16 +159,28 @@ Everything either one makes goes to both. The Industrialist was called the Produ
 - Both mods change the checksum. Achievements are off, and both players need identical files.
 - The spacing mod changes every galaxy size by the same rule, but only medium is tested.
 
-## New assumptions (awaiting confirmation)
+## Assumptions accepted without comment in round 6
+
+These were listed after round 5. The round 6 reply answered the open questions and did not veto them, so they are treated as accepted. Any of them can still be vetoed.
 
 - **Workshop flow.** Two copies live on the uploader's machine: a dev folder for work in progress and a campaign folder that matches the Workshop item. The user uploads through the launcher, or says so each time. Visibility is set to unlisted on the Workshop page. The uploader does not subscribe to their own item; the partner does.
 - **No mid-campaign uploads.** Nothing is uploaded during a campaign unless both players agree. This is how Workshop distribution coexists with pinning.
-- **Solo testing.** Testing through desktop control is solo, using the debug pairing with an AI. Behaviour with two humans, including desyncs, still needs both players.
+- **Solo testing.** Testing through desktop control on one computer is solo, using the debug pairing with an AI. Partly superseded by the two-client assumption below.
 - **Tech draws.** If the Industrialist qualifies for a tech that depends on what an empire owns or has met, and the Scholar does not, the Scholar is offered it. The list comes from the game files.
 - **Handover scope.** A system with no colony cannot be handed over in v1, because there is nowhere to click.
 - **Handover and megastructures.** A handed-over system brings its stations and megastructures with it. The megastructure lock does not block receiving one.
-- **Displaced scientist.** If the Industrialist's Head of Research seat is replaced, its starting research head is released to the leader pool.
+- **Displaced scientist.** When the Head of Industry seat replaces the Industrialist's Head of Research seat, its starting research head is released to the leader pool.
 - **Leader traits.** Leader traits are not changed.
+
+## New assumptions (awaiting confirmation)
+
+- **Test depth.** The standard tier in the test plan is the target.
+- **Two-client testing.** If the second computer exists when the build reaches step 6, sync tests run there. If not, they wait for a session with the partner.
+- **Test harness in the mod.** The mod carries the ledger auditor, log output and debug actions. In a campaign build the auditor stays on and writes to the log only when it finds a mismatch. Verbose logging and debug actions are switched off in the tunables file.
+- **Debug actions in multiplayer.** The console may not work in multiplayer (unverified), so each debug command also exists as an edict that appears only when the debug switch is on.
+- **Same operating system.** Both players and both test computers are assumed to run the same operating system. Mixed pairs are a reported desync risk and would need a matching test machine.
+- **Usage ceiling.** If a plan limit is reached, work pauses until it resets. Paid overflow is not assumed.
+- **Model routing.** The most capable model handles design, ledger logic and root-causing. Cheaper models handle file sweeps, log triage and test driving.
 
 ## Megastructure lock
 
@@ -183,25 +207,27 @@ Conversion is worked out per empire from its own net trade, so with joint books 
 
 In Stellaris a system has one owner, set by who holds its starbase, and planets follow the system. Players report that a planet given to another empire snaps back to the starbase owner within days. Those reports are old and anecdotal, so the hook check tests it first.
 
-If a planet-only transfer does not stick, the proposal is a whole-system handover: a decision on any colony in the system transfers the starbase, every colony, the stations and any megastructures to the partner. The capital system is excluded.
+Decided in round 6: if a planet-only transfer does not stick, handover moves the whole system. A decision on any colony in the system transfers the starbase, every colony, the stations and any megastructures to the partner. The capital system is excluded.
 
 ## Role audit: things that are dead for one role
 
-Most dead content is a choice: civics, traits, traditions, ascension perks, edicts, agendas and federation types. The players simply do not pick those, and the mod does not change them. A cheat sheet of dead picks per role can be generated from the game files (round 6, Q5).
+Most dead content is a choice: civics, traits, traditions, ascension perks, edicts, agendas and federation types. The players simply do not pick those, and the mod does not change them. A cheat sheet of dead picks per role is generated from the game files (decided in round 6).
 
 The cases below are not choices, so they need a rule.
 
-| Case | Dead for | Proposed handling |
+| Case | Dead for | Handling |
 | --- | --- | --- |
-| Head of Research council seat | Industrialist | Replace with a Head of Industry seat of the same size (round 6, Q2). |
-| Unity from ruler jobs in every capital building | Industrialist | Exempt from the −90%, since those jobs cannot be declined (round 6, Q3). |
-| Research and economy modifiers picked up from events, relic passives and enclaves | Either | Copy to the partner so they land where the stat lives (round 6, Q4). |
+| Head of Research council seat | Industrialist | Replaced by a Head of Industry seat of the same size (round 6). |
+| Unity from ruler jobs in every capital building | Industrialist | Exempt from the −90%, since those jobs cannot be declined (round 6). |
+| Research and economy modifiers picked up from events, relic passives and enclaves | Either | Copied to the partner so they land where the stat lives (round 6). |
 | Tech options drawn from the Scholar's situation only | The pair | Offer the Scholar techs the Industrialist qualifies for. |
 | Empire size raising tech cost | Industrialist | Accepted: the Industrialist sprawls for free. |
 | Research screen | Industrialist | Stays empty. |
 | Trade policy | Industrialist | Locked to "handled by partner". |
 
 Council facts, from 2023 developer material and unverified for 4.6: the Head of Research gives 2% research speed per level, an empty seat costs 25% research speed, and with Galactic Paragons the default seats can be swapped out.
+
+**Head of Industry.** The seat is held by an official. Per level it raises the Industrialist's role output by the same percentage that the Head of Research adds to research speed. It is the one in-role bonus in the mod, an approved exception to the round 2 rule of penalties only. Gestalt councils are handled the same way if their seats can be swapped, which the hook check confirms. The numbers are taken from the 4.6 files.
 
 ## Event, archaeology and rift rewards
 
@@ -213,7 +239,7 @@ Under the expected strategy the Industrialist holds most of the territory, so it
 | Research points as a lump sum | Normal for the Scholar. Forwarded from the Industrialist if research stockpiles can be read; otherwise lost. |
 | A technology | Mirrored to both. |
 | A research option, or progress on one | The option is copied to the Scholar. The progress points are lost. |
-| An empire-wide modifier on a role resource, buff or penalty | Proposed: copied to the partner, so it lands where the stat lives and a penalty cannot be dodged (round 6, Q4). |
+| An empire-wide modifier on a role resource, buff or penalty | Copied to the partner, so it lands where the stat lives and a penalty cannot be dodged. |
 | An empire-wide modifier on anything else | Stays with the empire that got it. |
 | A planet-bound reward (deposit, planet modifier, special building, pops) | Stays on the planet. Hand the system over if it is in the wrong empire. |
 | A relic | Stays. It can be gifted. |
@@ -231,6 +257,8 @@ The modifier copy works by presence, not duration: each month, if one empire has
 | 3. Day-1 setup | Homeworld re-tool, wormhole, free pact. |
 | 4. Extras | Megastructure lock, handover, relic gifting, research-option forwarding, diplomatic weight halving, council seat, modifier copy. |
 | 5. Spacing mod | Regular-empire spacing, then the fallen empire and marauder research spike. |
+| 6. Two-client tests | Sync, save and rehost, rejoin, and unattended soak runs on two computers. |
+| 7. Final regression | Every automated check re-run on the final build, plus a fresh start per empire type. |
 
 A playtest follows each step from 1 onward.
 
@@ -238,7 +266,71 @@ A playtest follows each step from 1 onward.
 
 - The mod is distributed as an unlisted Steam Workshop item. Uploads go through the launcher's mod tools under the user's Steam account.
 - Reported pitfalls: subscribing to your own mod confuses the launcher, a stale local copy can override the subscribed one, and the launcher should be restarted before an upload.
-- The user links one folder on their computer to the session and grants desktop control. Solo smoke tests run through the debug pairing. Two-human sessions are tested by the players.
+- The user links one folder on their computer to the session and grants desktop control. Solo tests run through the debug pairing. Two-client tests run on a second computer if the user sets one up; otherwise they wait for the players.
+
+## Test plan and usage budget
+
+### Keeping tests cheap
+
+Model usage is spent on turns, not on game time. The game therefore does the checking and the session reads the result.
+
+- **Ledger auditor.** A second, independent calculation of the pool runs inside the mod and logs any mismatch. The invariant: sharing creates and destroys nothing, and both top bars equal the pool whenever it is not in debt.
+- **Logs and save files.** Checks read `error.log`, `game.log` and the text inside save files. Screenshots are kept for what only the interface can show: the top bar, tooltips, the role popup and greyed-out megastructures.
+- **Unattended soak runs.** A long run is started, left alone, and read at the end. It costs almost nothing while it runs.
+- **Launching.** Starting the game and loading a save without clicking through the launcher is unverified. If it cannot be done, each run costs a few desktop-control actions.
+
+### Exit criteria
+
+"Free of bugs" cannot be certified for a script mod, least of all on a game version that is still getting desync patches. The build is called done when all of these hold:
+
+1. Every feature in this spec has an automated check, and it passes.
+2. Loading the mod adds no lines to `error.log` compared with vanilla.
+3. The auditor reports no mismatch over three soak runs of at least 150 in-game years each.
+4. The same runs finish on two clients with no desync, and the two clients' ledger logs are identical.
+5. Saving, rehosting and rejoining leave the roles, the pool and any debt unchanged.
+6. A fresh start as each broad empire type (regular, hive, machine) runs 50 years clean.
+
+Not covered: every combination of origin, civic and crisis, performance past the soak length, mixed operating systems, and later game patches. Each new patch needs the regression step again.
+
+### Tiers
+
+Usage is given as a fraction of one week's limit on the user's plan.
+
+| Tier | Contents | Estimated total |
+| --- | --- | --- |
+| Lean | Solo tests through the debug pairing, the auditor and soak runs. Criteria 4 and 5 are first met in a real session with the partner. | About 0.9 |
+| **Standard (assumed)** | Lean plus two-client tests on a second computer, covering all six criteria. | About 1.2 |
+| Thorough | Standard plus a matrix of origins and trade policies, soak runs through the end-game crisis, and several galaxy shapes for the spacing mod. | 2 or more |
+
+### Estimate by step, standard tier
+
+| Step | Share of one week's limit |
+| --- | --- |
+| 0. Hook check | 0.10 |
+| 1. Core link | 0.10 |
+| 2. Treasury | 0.25 |
+| 3. Day-1 setup | 0.08 |
+| 4. Extras | 0.20 |
+| 5. Spacing mod | 0.08 |
+| 6. Two-client tests and fixes | 0.25 |
+| 7. Final regression | 0.08 |
+| Rework allowance | 0.10 |
+| **Total** | **About 1.2** |
+
+- **Confidence: low.** The plausible range is 0.5 to 2.5. The plan's limits are not published as token counts, and the test loop has not been measured against a live game.
+- **Calibration.** The user notes the weekly usage figure before and after the hook check. The table is rescaled from that.
+- **Scheduling.** The plan lets at most half of a week's limit go to the most capable model (plan help pages, checked 2026-12-03). Spread over three to four calendar weeks, the work takes roughly a third of each week's limit.
+- **What raises it.** Testing by screenshot instead of logs, a treasury hook that does not exist in 4.6 and forces a redesign, or an engine desync that looks like a mod desync.
+
+### Second computer
+
+- A session attaches to one computer and stays tied to it. Two computers need two sessions, and both draw on the same plan limit. This is documented for file access and assumed for desktop control.
+- Layout: the main session runs on the host computer. A helper session on the second computer launches the game, joins, readies up and reports its logs. If the sessions cannot coordinate, the user clicks Join on the second computer for each run.
+- Steam Family Sharing does not let two accounts play one copy at the same time, so the second account needs its own copy of the base game (Steam Support, checked 2026-12-03).
+- In multiplayer the host's DLC applies to every player, according to Paradox forum staff and player reports, with one conflicting report. The account that owns the DLC hosts.
+- The second account can subscribe to the unlisted Workshop item, which also tests the partner's install path.
+- Both computers need the same game version and identical mod files, or the second cannot join.
+- The folder link and desktop control should be proven on the first computer before a second copy of the game is bought.
 
 ## Technical approach (unverified until the 4.6 game files are available)
 
@@ -344,17 +436,16 @@ The request: spread every empire, fallen empire and marauder evenly at galaxy cr
 - **Workshop updates.** A Workshop item updates on both machines as soon as it is uploaded, so an upload during a campaign can break it.
 - **Multiplayer stability.** 4.5.4 (2026-11-11) was mostly desync fixes and the 4.6 dev diaries are still about multiplayer stability. Engine desyncs will be hard to tell apart from mod desyncs.
 - **Knowledge gap.** Scripting details here are from knowledge of the game up to about 4.2. Patches 4.3 to 4.6 changed the economy, pops, factions and ideologies.
+- **Test automation.** Desktop control of the game, launching it without the launcher, and coordination between two sessions are all unverified.
 
-## Open questions (round 6)
+## Open questions
 
-1. If a planet-only handover does not stick: hand over the whole system, or drop handover from v1.
-2. The Industrialist's Head of Research seat: a Head of Industry seat, a Chief Surveyor seat, a bonus passed to the Scholar, or left as it is.
-3. Unity from ruler jobs in the Industrialist: exempt from the penalty, or penalized.
-4. Empire-wide modifiers from events: copy role-resource modifiers to the partner, leave everything where it lands, or copy every empire-wide modifier.
-5. Whether to generate a cheat sheet of dead picks per role.
+None. Round 6 answered the last set, all with option A. What remains needs the game files.
 
 ## Needed from the user before the build
 
 - One folder on the user's computer that the session can reach, holding the Stellaris user data (mods and logs) and a copy of the vanilla `common/`, `events/`, `map/`, `interface/` and `localisation/english/` folders
 - The output of the `script_documentation` console command
-- Desktop control, for solo test runs
+- Desktop control, for test runs
+- The weekly usage figure from the plan's usage page, noted before and after the hook check, to calibrate the estimate
+- Optional, for two-client tests: a second computer with its own Steam account that owns the base game, the same game version, the Claude desktop app signed in to the same account with computer use turned on, and Stellaris set to windowed or borderless
