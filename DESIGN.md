@@ -1,6 +1,6 @@
 # Stellaris Duo — design spec
 
-- **Status:** pre-build interview finished (rounds 1 to 8), with two follow-ups since. One question is open (whether an even split of planets and pops should be viable) and three assumptions await confirmation. Nothing here is verified against the 4.6 files yet. No mod code yet; waiting on access to the game files.
+- **Status:** pre-build interview finished (rounds 1 to 8), with two follow-ups since. One question is open (whether an even split of planets and pops should be viable) and four assumptions await confirmation. Nothing here is verified against the 4.6 files yet. No mod code yet; waiting on access to the game files.
 - **Last updated:** 2026-12-03, after round 8.
 - **Target game version:** Stellaris 4.6.x (4.6.1 is live as of 2026-12-02). The game version is pinned per campaign and the mod is updated between campaigns.
 - **DLC:** the host owns everything except Willpower.
@@ -142,6 +142,8 @@ After round 6 the user asked whether two computers could be driven for testing, 
 After round 8 the user asked for one more check once the files are available: that trade from branch offices still arrives as trade and is not converted by the trade policy. See the trade policy section.
 
 The user then asked who falls behind if both players hold the same number of planets and pops, and how Arc Furnaces and megastructures change that. See the role balance section.
+
+A further question was how Galactic Wonders works for the Industrialist. See the worked example in the path-bound section.
 
 ## Confirmed defaults
 
@@ -289,6 +291,18 @@ The Scholar researches its own bound techs as normal and keeps them. The Industr
 - It is researched with the project capacity from round 7, which equals the Scholar's output. It runs beside the Scholar's own queue and does not slow it.
 - Its cost is what vanilla charges at the Industrialist's own empire size.
 
+### Worked example: Galactic Wonders
+
+How the perk plays out for the Industrialist. The perk's details come from a 2019 developer diary and player reports, and are unverified for 4.6.
+
+1. The Scholar researches Mega-Engineering, and it is mirrored as an ordinary tech.
+2. The Industrialist meets the perk's own requirement itself. In older versions that is having built or repaired a megastructure. Under the megastructure lock it can build an open one or repair any ruin. Whether an Arc Furnace or a Dyson Swarm counts is unknown.
+3. It spends one of its own perk slots. The slots come from its own tradition trees, paid from pooled unity, and its trees cost more because it is the larger empire.
+4. The perk grants Ring World, Dyson Sphere and Matter Decompressor as partly researched options. They require the perk, so they are bound to the Industrialist. They stay in its research screen and are not copied to the Scholar (an assumption, awaiting confirmation). It researches them with the project capacity in engineering, beside the Scholar's queue, at a cost scaled by its own size.
+5. It builds them. Since 3.12 a Dyson Sphere is an upgrade of a Dyson Swarm. Alloys and influence come from the pool, and the output goes into the pool unpenalized.
+
+The Scholar gets nothing from the Industrialist's perk. It cannot build the Dyson Sphere or the Matter Decompressor in any case. For Ring Worlds it takes the perk itself; then both empires qualify and the techs are mirrored. The rows can be flipped to shared in the bound-tech table so that one perk serves both empires, but the Scholar's queue then does the research.
+
 ## Crisis perks (not in the first version)
 
 Decided in round 8: Cosmogenesis is left out of the first version. No crisis perk gets any handling.
@@ -326,11 +340,12 @@ The user confirmed all of these in the round 8 reply.
 
 ## New assumptions (awaiting confirmation)
 
-The first two come from the branch office check the user asked for after round 8. The third comes from the role balance analysis.
+The first two come from the branch office check the user asked for after round 8. The third comes from the role balance analysis, and the fourth from the Galactic Wonders question.
 
 - **Conversion follows vanilla.** Trade that vanilla leaves unconverted, such as branch office trade if the check confirms it, stays unconverted in the pair, whichever empire holds the branch offices. Only trade that vanilla would convert goes through the Scholar's policy.
 - **Branch office income and roles.** Income from branch offices and their corporate buildings is not pop job output, so it takes no role penalty in either empire. A megacorp's own trade jobs are pop jobs and take the penalty in the Industrialist.
 - **Balance levers wait for numbers.** The hook check produces the role balance sheet. No balancing lever is added to the mod before that, and the day-1 gap comes back to the user with its size and the options.
+- **Option forwarding skips bound techs.** A research option for a tech bound to the Industrialist stays in its own research screen and is not copied to the Scholar. Without this, the round 3 forwarding rule and the round 8 binding rule would both claim the options that a perk such as Galactic Wonders grants.
 
 ## Megastructure lock
 
@@ -640,6 +655,7 @@ Known limits:
 - Which technologies require a chosen path (ship type, ascension perk or tradition tree, origin, civic, species trait) or an ethic, whether the requirement sits in `potential` or in a zero draw weight, and which technologies build on them
 - Whether `give_technology` and `add_research_option` refuse a tech when the target empire fails its `potential`
 - A trigger for an empire's ship type
+- The Galactic Wonders perk in 4.6: which structures count as built or repaired, whether Arc Furnaces and Dyson Swarms count, which research options it grants, and whether megastructure construction checks the technology or the perk
 
 ## Companion mod: even empire spacing
 
