@@ -1,0 +1,6 @@
+{
+  "state": "go",
+  "checked_utc": "2026-12-03T06:30:00Z",
+  "hold_until_utc": null,
+  "note": "Not live yet. The watcher that refreshes this file has not been started."
+}
