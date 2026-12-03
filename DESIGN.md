@@ -1,7 +1,7 @@
 # Stellaris Duo — design spec
 
-- **Status:** pre-build interview finished (rounds 1 to 8), with two follow-ups since. One question is open (whether an even split of planets and pops should be viable) and four assumptions await confirmation. Nothing here is verified against the 4.6 files yet. No mod code yet; waiting on access to the game files.
-- **Last updated:** 2026-12-03, after round 8.
+- **Status:** pre-build interview finished (rounds 1 to 8), with follow-ups since. No question is open and no assumption awaits confirmation. Nothing here is verified against the 4.6 files yet. No mod code yet. The hook check runs in a session on the game computer; `OVERNIGHT.md` is its runbook.
+- **Last updated:** 2026-12-03, after the even-split decision.
 - **Target game version:** Stellaris 4.6.x (4.6.1 is live as of 2026-12-02). The game version is pinned per campaign and the mod is updated between campaigns.
 - **DLC:** the host owns everything except Willpower.
 - **Other mods in the playset:** none.
@@ -144,6 +144,8 @@ After round 8 the user asked for one more check once the files are available: th
 The user then asked who falls behind if both players hold the same number of planets and pops, and how Arc Furnaces and megastructures change that. See the role balance section.
 
 A further question was how Galactic Wonders works for the Industrialist. See the worked example in the path-bound section.
+
+On 2026-12-03 the user decided the even-split question: the uneven shape is intended, the Industrialist is the larger empire, and the mod only has to make day 1 survivable. The user also confirmed the four assumptions that followed round 8.
 
 ## Confirmed defaults
 
@@ -298,7 +300,7 @@ How the perk plays out for the Industrialist. The perk's details come from a 201
 1. The Scholar researches Mega-Engineering, and it is mirrored as an ordinary tech.
 2. The Industrialist meets the perk's own requirement itself. In older versions that is having built or repaired a megastructure. Under the megastructure lock it can build an open one or repair any ruin. Whether an Arc Furnace or a Dyson Swarm counts is unknown.
 3. It spends one of its own perk slots. The slots come from its own tradition trees, paid from pooled unity, and its trees cost more because it is the larger empire.
-4. The perk grants Ring World, Dyson Sphere and Matter Decompressor as partly researched options. They require the perk, so they are bound to the Industrialist. They stay in its research screen and are not copied to the Scholar (an assumption, awaiting confirmation). It researches them with the project capacity in engineering, beside the Scholar's queue, at a cost scaled by its own size.
+4. The perk grants Ring World, Dyson Sphere and Matter Decompressor as partly researched options. They require the perk, so they are bound to the Industrialist. They stay in its research screen and are not copied to the Scholar (confirmed by the user on 2026-12-03). It researches them with the project capacity in engineering, beside the Scholar's queue, at a cost scaled by its own size.
 5. It builds them. Since 3.12 a Dyson Sphere is an upgrade of a Dyson Swarm. Alloys and influence come from the pool, and the output goes into the pool unpenalized.
 
 The Scholar gets nothing from the Industrialist's perk. It cannot build the Dyson Sphere or the Matter Decompressor in any case. For Ring Worlds it takes the perk itself; then both empires qualify and the techs are mirrored. The rows can be flipped to shared in the bound-tech table so that one perk serves both empires, but the Scholar's queue then does the research.
@@ -338,9 +340,9 @@ The user confirmed all of these in the round 8 reply.
 - **Crisis perks.** No crisis perk is handled in the first version: Cosmogenesis, Galactic Nemesis or any other. The players do not take one in a Duo campaign, and the mod does not block them. A campaign where one is taken anyway is untested.
 - **Everything else is vanilla.** Anything this spec does not mention behaves as vanilla does for two separate empires in a defensive pact. Examples: Galactic Community votes, the Custodian and the Imperium, subjects, espionage, war goals and claims.
 
-## New assumptions (awaiting confirmation)
+## Assumptions confirmed after round 8
 
-The first two come from the branch office check the user asked for after round 8. The third comes from the role balance analysis, and the fourth from the Galactic Wonders question.
+The user confirmed all four on 2026-12-03. The first two come from the branch office check the user asked for after round 8. The third comes from the role balance analysis, and the fourth from the Galactic Wonders question.
 
 - **Conversion follows vanilla.** Trade that vanilla leaves unconverted, such as branch office trade if the check confirms it, stays unconverted in the pair, whichever empire holds the branch offices. Only trade that vanilla would convert goes through the Scholar's policy.
 - **Branch office income and roles.** Income from branch offices and their corporate buildings is not pop job output, so it takes no role penalty in either empire. A megacorp's own trade jobs are pop jobs and take the penalty in the Industrialist.
@@ -413,7 +415,7 @@ Computed from the 4.6 job, district and megastructure files:
 - the same with each Arc Furnace, Dyson Swarm, Dyson Sphere and Matter Decompressor stage
 - a day-1 dry run: whether the starting stockpiles and Civilians bridge the gap, and for how long
 
-No balancing lever is added before these numbers exist (an assumption, awaiting confirmation).
+No balancing lever is added before these numbers exist (confirmed by the user on 2026-12-03).
 
 ## Trade policy
 
@@ -423,7 +425,7 @@ Conversion is worked out per empire from its own net trade, so with joint books 
 
 **Branch offices.** The user reports that trade from branch offices is not converted by the policy and arrives as trade. Public sources neither confirm nor contradict this (searched 2026-12-03). The 4.0 developer diary, written before release, says only that half of net trade after logistical upkeep is converted, and that trade which would overflow storage is converted as well. The hook check tests both points on 4.6. If the files do not settle them, they become in-game tests with a megacorp save during the treasury step.
 
-The pair follows vanilla here (an assumption, awaiting confirmation). Trade that vanilla leaves unconverted stays unconverted in the pair, whichever empire holds the branch offices. If 4.6 turns out to convert branch office trade, it is converted like any other trade and the user is told.
+The pair follows vanilla here (confirmed by the user on 2026-12-03). Trade that vanilla leaves unconverted stays unconverted in the pair, whichever empire holds the branch offices. If 4.6 turns out to convert branch office trade, it is converted like any other trade and the user is told.
 
 ## Handover
 
@@ -488,7 +490,7 @@ A playtest follows each step from 1 onward.
 
 - The mod is distributed as an unlisted Steam Workshop item. Uploads go through the launcher's mod tools under the user's Steam account.
 - Reported pitfalls: subscribing to your own mod confuses the launcher, a stale local copy can override the subscribed one, and the launcher should be restarted before an upload.
-- The user links one folder on their computer to the session and grants desktop control. Solo tests run through the debug pairing. Two-client tests run on a second computer if the user sets one up; otherwise they wait for the players.
+- The build and its tests run in a session on the user's own computer, with desktop control granted there. A cloud session could not be given a folder on that computer (Windows, checked 2026-12-03). Solo tests run through the debug pairing. Two-client tests run on a second computer if the user sets one up; otherwise they wait for the players.
 
 ## Test plan and usage budget
 
@@ -703,17 +705,15 @@ Every decision in this spec was made without the 4.6 files. The points below dep
 
 ## Open questions
 
-Rounds 1 to 8 settled everything else that can be decided without the game files. One question came out of the role balance analysis.
+None. Rounds 1 to 8 settled everything that can be decided without the game files, and the one question from the role balance analysis is decided:
 
-1. **Even split.** Should two empires with the same number of planets and pops be able to hold up both ends?
-   - (a) No. The uneven shape is intended: the Industrialist is the larger empire. The mod only has to make day 1 survivable. Recommended.
-   - (b) Yes. The roles are rebalanced until equal-size empires hold. That reopens earlier decisions. The likely levers are an output bonus on the Industrialist's basic jobs (round 2 chose penalties only) or a softer penalty on basic resources in the Scholar (round 2 chose −90%).
+- **Even split** (decided 2026-12-03). Two empires with the same number of planets and pops are not expected to hold up both ends. The uneven shape is intended: the Industrialist is the larger empire. The mod only has to make day 1 survivable. The rejected option was to rebalance the roles until equal-size empires hold, which would have reopened the −90% penalty and the penalties-only decision from round 2.
 
 ## Needed from the user before the build
 
-- One folder on the user's computer that the session can reach, holding the Stellaris user data (mods and logs) and a copy of the vanilla `common/`, `events/`, `map/`, `interface/` and `localisation/english/` folders
+- Done 2026-12-03: a copy of the vanilla `common/`, `events/`, `map/`, `interface/` and `localisation/english/` folders in `_vanilla_ref/` under the Stellaris user-data folder
 - The output of the `script_documentation` console command
 - Desktop control, for test runs
 - The weekly usage figure from the plan's usage page, noted before and after the hook check, to calibrate the estimate
-- If no folder on that computer can be reached from a cloud session, the build runs in a session on the computer itself and starts from this spec
+- Decided 2026-12-03: no folder on that computer can be reached from a cloud session, so the build runs in a session on the computer itself and starts from this spec and `OVERNIGHT.md`
 - Optional, for two-client tests: a second computer with its own Steam account that owns the base game, the same game version, the Claude desktop app signed in to the same account with computer use turned on, and Stellaris set to windowed or borderless
