@@ -14,6 +14,10 @@
 # -3 or lower leaves zero new options per draw (probe 2026-12-03).
 @duo_tech_alternatives_lock = -20
 
+# Research options per field given back to every empire except the Industrialist, since
+# common/defines/duo_defines.txt sets the game's own count to 0 (vanilla: 3).
+@duo_tech_alternatives_base = 3
+
 # Research speed on the Industrialist while it researches a tech that is not its own option (the
 # options drawn before the role popup, or one from an event). -10 leaves no progress whatever its
 # other research speed bonuses.
@@ -33,7 +37,7 @@
 
 # Day-1 setup (step 3), run once at pairing. Re-tool: the Scholar's capital swaps its rural
 # districts for urban ones and its industry zone for a consumer goods zone; the Industrialist's
-# capital swaps Archives for a second foundry, its industry zone and Civilian Industries for a
+# capital swaps Archives for a housing zone, its industry zone and Civilian Industries for a
 # foundry, and every urban district level but one for a rural district.
 # Wormhole: links the two home systems, usable by the pair from day 1. Free pact: the pair's
 # defensive pact (formed by the players) costs no influence.
@@ -43,6 +47,21 @@
 # Rural district slots added to each capital at pairing (per type: generator, mining, farming).
 @duo_capital_rural_slots_industrialist = 2
 @duo_capital_rural_slots_scholar = -2
+
+# Step 4. Megastructure lock: Dyson Sphere and Swarm, Matter Decompressor and Arc Furnace for the
+# Industrialist only; Science Nexus, Mega Art Installation and Synaptic Lathe for the Scholar
+# only (building and upgrading; repairing a ruin stays open to both).
+@duo_switch_megastructure_lock = 1
+# Diplomatic weight from the economy, on both empires (Confirmed defaults: a rough
+# correction for the joint books). -0.5 halves it when nothing else changes it.
+@duo_diplo_weight_economy = -0.5
+# Head of Industry (the Industrialist's council seat in place of Head of Research): output of the
+# Industrialist's role jobs per level of the councilor, the same rate as Head of Research's
+# research speed (0.02 per level, common/governments/councilors/00_councilors.txt).
+@duo_head_of_industry = 0.02
+# Modifier copy: each month, an event modifier on a role resource that one empire holds is copied
+# to the other, and the copy is removed when the original ends. The list is data/modifier_copy_list.txt.
+@duo_switch_modifier_copy = 1
 
 # Influence is pooled like every other stockpiled resource, with no factor (decided 2026-12-03).
 

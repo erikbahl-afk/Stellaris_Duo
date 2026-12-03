@@ -72,7 +72,7 @@ duo_retool_scholar_urban = {
 }
 
 # Planet scope (the Industrialist's capital). URBAN as above. Revised by the user (2026-12-03,
-# OVERNIGHT unit 3.6): Archives become a second foundry zone, a mixed industry zone becomes a
+# OVERNIGHT units 3.6 and 3.7): Archives become a housing zone, a mixed industry zone becomes a
 # foundry zone with Civilian Industries swapped for a foundry, and every urban district level
 # but one becomes a rural district (mining, then farming if the empire uses food, then
 # generator, in turn). Zone slots do not depend on the level (common/zone_slots), so the zones
@@ -80,7 +80,7 @@ duo_retool_scholar_urban = {
 duo_retool_industrialist_urban = {
 	if = {
 		limit = { num_zones = { type = zone_research_unity value > 0 } }
-		add_zone = { district = $URBAN$ zone = zone_foundry zone_slot = 1 replace = yes }
+		add_zone = { district = $URBAN$ zone = zone_urban zone_slot = 1 replace = yes }
 	}
 	while = {
 		limit = { num_districts = { type = $URBAN$ value > 1 } }

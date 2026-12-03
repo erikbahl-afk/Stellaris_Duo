@@ -24,6 +24,12 @@ on_policy_changed = {
 	}
 }
 
+on_country_created = {
+	events = {
+		duo.6
+	}
+}
+
 on_tech_increased = {
 	events = {
 		duo.20

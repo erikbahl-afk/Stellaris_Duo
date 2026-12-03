@@ -1,0 +1,8 @@
+# Stellaris Duo defines. Only the keys below change; the game keeps every other vanilla define.
+NGameplay = {
+	# Research options drawn per field: none by default, so no empire holds random options before
+	# any script runs. Every empire except the duo pair gets them back at game start or when it is
+	# created (static modifier duo_tech_alternatives_base); the Scholar at the first monthly pulse
+	# after the pairing; the Industrialist never (the user, 2026-12-03). Vanilla value: 3.
+	NUM_TECH_ALTERNATIVES = 0
+}

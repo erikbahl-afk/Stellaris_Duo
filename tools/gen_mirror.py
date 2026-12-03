@@ -12,6 +12,9 @@ stellaris_duo/common/scripted_effects/duo_tech_mirror_generated.txt with four sc
                                or forbidden by the Scholar's) as a permanent research option.
   duo_audit_to_scholar, duo_audit_to_industrialist  debug: count (variable duo_audit_miss) the
                                techs the mirror should have given but the receiver lacks.
+  duo_mark_industrialist_options, duo_forward_research_options  research-option forwarding
+                               (unit 4.4), see option_forwarding_effects.
+Also writes common/scripted_triggers/duo_research_triggers_generated.txt (the research block).
 
 "May hold" per receiver, by broad type (regular, hive, machine) and the table's status:
   shared   -> can_research_technology (the engine's potential test; refusing it would log an error)
@@ -214,6 +217,36 @@ def bound_options_effect(rows, techs):
     return lines, n
 
 
+def option_forwarding_effects(rows, techs):
+    """Unit 4.4 (Confirmed defaults: "Any research option the Industrialist holds, from debris or
+    events, is copied to the Scholar as a permanent option. This is checked monthly."; Assumptions
+    after round 8: option forwarding skips bound techs).
+
+      duo_mark_industrialist_options  Industrialist scope, once at pairing: flags the options the
+                                      game drew before the pairing, which are not pickups.
+      duo_forward_research_options    Scholar scope, monthly: each option the Industrialist holds,
+                                      not flagged, that the Scholar may hold (so not a tech bound
+                                      to the Industrialist) becomes a permanent Scholar option."""
+    mark = ['duo_mark_industrialist_options = {']
+    fwd = ['duo_forward_research_options = {']
+    n = 0
+    for row in rows:
+        key = row['tech']
+        if key not in techs or is_repeatable(techs[key][0]):
+            continue
+        cond = receiver_condition(row)
+        if cond is None:
+            continue
+        extra = (' ' + ' '.join(cond)) if cond else ''
+        mark.append('\tif = { limit = { has_tech_option = %s } set_country_flag = duo_preopt_%s }' % (key, key))
+        fwd.append('\tif = { limit = { NOT = { has_technology = %s } NOT = { has_tech_option = %s } '
+                   'event_target:duo_industrialist = { has_tech_option = %s NOT = { has_country_flag = duo_preopt_%s } } '
+                   'can_research_technology = %s%s } add_research_option = %s }'
+                   % (key, key, key, key, key, extra, key))
+        n += 1
+    return mark + ['}', ''] + fwd + ['}', ''], n
+
+
 def unbound_research_triggers(rows, techs):
     """Industrialist scope, one trigger per field: it is researching a tech that is not one of its
     own options (Parked item 9, option (c), decided 2026-12-03). The role popup says the
@@ -270,6 +303,8 @@ def main():
     out += lines + ['']
     lines, counts['bound_options'] = bound_options_effect(rows, techs)
     out += lines + ['']
+    lines, counts['option_forwarding'] = option_forwarding_effects(rows, techs)
+    out += lines
 
     path = os.path.join(repo, 'stellaris_duo', 'common', 'scripted_effects', 'duo_tech_mirror_generated.txt')
     os.makedirs(os.path.dirname(path), exist_ok=True)

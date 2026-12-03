@@ -1,0 +1,111 @@
+# Stellaris Duo extras (build step 4).
+
+# ---------------------------------------------------------------------------------------------
+# Council seat (unit 4.6). Scope: the Industrialist, at pairing. The game creates the Head of
+# Research seat at game start and does not re-check a seat's `possible` afterwards (solo run
+# 2026-12-03), so the seat is swapped here: its scientist leaves the council, the generated
+# override keeps the old seat empty (its is_leader_possible fails for the Industrialist), and a
+# slot is unlocked for the Head of Industry seat (or the gestalt one), as vanilla does at game
+# start. Adding a seat without a free slot fails ("Failed to assign council position").
+# ---------------------------------------------------------------------------------------------
+duo_swap_research_seat = {
+	random_owned_leader = {
+		limit = {
+			is_councilor = yes
+			OR = {
+				is_councilor_type = councilor_research
+				is_councilor_type = councilor_research_nomadic
+				is_councilor_type = councilor_gestalt_cognitive
+			}
+		}
+		remove_from_empire_council = yes
+		owner = { set_country_flag = duo_research_seat_vacated }
+	}
+	# Only an empire whose research seat was emptied gets the extra slot, so no empire gains a seat.
+	if = {
+		limit = { has_country_flag = duo_research_seat_vacated }
+		unlock_council_slots = 1
+		if = {
+			limit = { is_gestalt = yes }
+			set_council_position_to_council = councilor_duo_industry_gestalt
+		}
+		else = {
+			set_council_position_to_council = councilor_duo_industry
+		}
+		if = {
+			limit = { has_global_flag = duo_debug }
+			log = "duo council: research seat emptied, Head of Industry seat added"
+		}
+	}
+	else_if = {
+		limit = { has_global_flag = duo_debug }
+		log = "duo council: no research councilor; no seat change"
+	}
+}
+
+# ---------------------------------------------------------------------------------------------
+# Handover (unit 4.2; DESIGN.md "Handover"). A planet-only transfer snaps back to the starbase
+# owner (probe 2026-12-03), so the whole system moves: the starbase, every colony and every
+# megastructure the giver owns there. The capital system is excluded (Confirmed defaults).
+# ---------------------------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------------------------
+# Relic gifting (unit 4.3). Country scope: the giver. RELIC is a relic key. The relic moves to
+# the partner, and the giver's activation cooldown (the country modifier relic_activation_cooldown,
+# HOOKS.md) goes with it for its remaining days, unless the partner already has a cooldown.
+# ---------------------------------------------------------------------------------------------
+duo_gift_relic = {
+	if = {
+		limit = { has_country_flag = duo_role_industrialist }
+		event_target:duo_scholar = { save_event_target_as = duo_gift_to }
+	}
+	else = {
+		event_target:duo_industrialist = { save_event_target_as = duo_gift_to }
+	}
+	remove_relic = $RELIC$
+	event_target:duo_gift_to = { add_relic = $RELIC$ }
+	if = {
+		limit = {
+			has_modifier = relic_activation_cooldown
+			event_target:duo_gift_to = { NOT = { has_modifier = relic_activation_cooldown } }
+		}
+		export_modifier_duration_to_variable = { modifier = relic_activation_cooldown variable = duo_relic_cd }
+		event_target:duo_gift_to = {
+			set_variable = { which = duo_relic_cd value = prev.duo_relic_cd }
+			add_modifier = { modifier = relic_activation_cooldown days = 1 time_multiplier = duo_relic_cd }
+		}
+	}
+	if = {
+		limit = { has_global_flag = duo_debug }
+		event_target:duo_gift_to = { log = "duo relic gifted to \\[This.GetName]" }
+	}
+}
+
+# Planet scope: a colony of one partner. Gives its system to the other partner.
+duo_handover_system = {
+	owner = { save_event_target_as = duo_handover_from }
+	if = {
+		limit = { owner = { has_country_flag = duo_role_industrialist } }
+		event_target:duo_scholar = { save_event_target_as = duo_handover_to }
+	}
+	else = {
+		event_target:duo_industrialist = { save_event_target_as = duo_handover_to }
+	}
+	solar_system = {
+		save_event_target_as = duo_handover_system
+		every_system_planet = {
+			limit = { exists = owner owner = { is_same_value = event_target:duo_handover_from } }
+			set_owner = event_target:duo_handover_to
+			set_controller = event_target:duo_handover_to
+		}
+		every_system_megastructure = {
+			limit = { exists = owner owner = { is_same_value = event_target:duo_handover_from } }
+			set_owner = event_target:duo_handover_to
+		}
+		starbase = { set_owner = event_target:duo_handover_to }
+	}
+	if = {
+		limit = { has_global_flag = duo_debug }
+		event_target:duo_handover_system = { log = "duo handover: system \\[This.GetName] handed over" }
+	}
+}

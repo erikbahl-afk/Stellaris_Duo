@@ -11,3 +11,27 @@ duo_pair_mismatch = {
 		AND = { event_target:duo_scholar = { country_uses_bio_ships = no } event_target:duo_industrialist = { country_uses_bio_ships = yes } }
 	}
 }
+
+# Planet scope (the handover decision, unit 4.2): this colony's system may be handed to the
+# partner. The giver must own the starbase (compared by role, so the trigger needs no outer
+# scope), and the capital system is excluded (Confirmed defaults: "A capital cannot be handed over").
+duo_can_hand_over_system = {
+	has_global_flag = duo_active
+	exists = owner
+	owner = { has_country_flag = duo_paired }
+	is_capital = no
+	solar_system = {
+		exists = starbase
+		NOT = { any_system_planet = { is_capital = yes } }
+	}
+	OR = {
+		AND = {
+			owner = { has_country_flag = duo_role_scholar }
+			solar_system = { starbase = { exists = owner owner = { has_country_flag = duo_role_scholar } } }
+		}
+		AND = {
+			owner = { has_country_flag = duo_role_industrialist }
+			solar_system = { starbase = { exists = owner owner = { has_country_flag = duo_role_industrialist } } }
+		}
+	}
+}

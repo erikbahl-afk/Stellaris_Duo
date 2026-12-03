@@ -1,0 +1,35 @@
+# Stellaris Duo edicts (build step 4).
+
+# Relic gifting (unit 4.3; Confirmed defaults: "Relic gifting uses an edict that opens a list of
+# the player's relics"). Enacting it opens event duo_relic.1, a list of this empire's relics; the
+# chosen one goes to the partner with its activation cooldown. The edict stays active for 30 days.
+duo_gift_relic = {
+	length = 30
+	icon = "GFX_edict_type_time"
+
+	resources = {
+		category = edicts
+		cost = {
+			unity = 1
+		}
+	}
+
+	potential = {
+		has_global_flag = duo_active
+		has_country_flag = duo_paired
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = duo_gift_relic_fail
+			duo_has_any_relic = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = duo_gift_relic_tooltip
+		hidden_effect = { country_event = { id = duo_relic.1 } }
+	}
+
+	ai_weight = { weight = 0 }
+}

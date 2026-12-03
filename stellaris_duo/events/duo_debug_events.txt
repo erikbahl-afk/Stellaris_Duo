@@ -8,6 +8,8 @@ namespace = duo_debug
 #   event duo_debug.4   pair (the player becomes the Scholar) and run the self-test
 #   event duo_debug.5   pair (the player becomes the Industrialist) and run the self-test
 #   event duo_debug.10  print the pair's state to game.log
+#   event duo_debug.41  hand over one colony outside the capital system (after observe: play 0 first)
+#   event duo_debug.44  path-forbidden option test (empties the Scholar's council; throwaway game)
 # The stand-in is an AI empire of the same broad type, the nearest one if possible.
 
 country_event = {
@@ -215,7 +217,8 @@ country_event = {
 						owner = { check_variable = { which = duo_rt_swapped value > 0 } }
 						has_modifier = duo_capital_industrialist
 						num_zones = { type = zone_research_unity value = 0 }
-						num_zones = { type = zone_foundry value > 1 }
+						num_zones = { type = zone_urban value > 0 }
+						num_zones = { type = zone_foundry value > 0 }
 						NOT = { has_building = building_factory_1 }
 						OR = {
 							owner = { NOT = { check_variable = { which = duo_rt_factory value = 1 } } }
@@ -265,23 +268,10 @@ country_event = {
 			else = { log = "duo test wormhole_closed_to_others: FAIL" }
 		}
 		else = { log = "duo test wormhole_closed_to_others: SKIPPED (no third empire, or the homes are neighbours)" }
-		# Option B (Parked item 4): a tech the Scholar's path forbids becomes a permanent option for
-		# the Industrialist. The Scholar is made a Wilderness empire for this check only.
-		if = {
-			limit = {
-				event_target:duo_scholar = { has_origin = origin_default NOT = { has_technology = tech_gene_crops } }
-				event_target:duo_industrialist = { has_technology = tech_eco_simulation NOT = { has_technology = tech_gene_crops } NOT = { has_tech_option = tech_gene_crops } }
-			}
-			event_target:duo_scholar = { set_origin = origin_wilderness }
-			event_target:duo_industrialist = { duo_industrialist_bound_options = yes }
-			if = {
-				limit = { event_target:duo_industrialist = { has_tech_option = tech_gene_crops } }
-				log = "duo test path_forbidden_option: PASS"
-			}
-			else = { log = "duo test path_forbidden_option: FAIL" }
-			event_target:duo_scholar = { set_origin = origin_default }
-		}
-		else = { log = "duo test path_forbidden_option: SKIPPED" }
+		# Option B (Parked item 4) has its own console command, duo_debug.44: the check makes the
+		# Scholar a Wilderness empire for a moment, and that empties its council a few days later
+		# (seen 2026-12-03).
+		log = "duo test path_forbidden_option: SKIPPED (console: event duo_debug.44)"
 		# Research block (Parked item 9, option (c)): the daily check in duo.40 has put the block on
 		# each field where the AI Industrialist researches a tech that is not its own option, and
 		# only there. Its first options were drawn before the pairing, so at least one is expected.
@@ -320,6 +310,225 @@ country_event = {
 		# Free pact: the flag is set, and the condition the diplomacy_economy override adds holds for
 		# the pair (duo_debug.29 runs it with the Industrialist as FROM, as the override does).
 		event_target:duo_industrialist = { event_target:duo_scholar = { country_event = { id = duo_debug.29 } } }
+		# Step 4 checks.
+		event_target:duo_scholar = { country_event = { id = duo_debug.40 } }
+	}
+}
+
+# duo_debug.40  Self-test of step 4, the day after the pairing. Scope: the Scholar. Handover needs
+# a colony outside the capital system and has its own console command (duo_debug.41).
+country_event = {
+	id = duo_debug.40
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		# Research options held the day after the pairing. In a debug pairing both empires had
+		# their options back at game start (neither was a duo candidate).
+		log = "duo options held, the day after the pairing:"
+		duo_log_tech_options = yes
+		event_target:duo_industrialist = { duo_log_tech_options = yes }
+		# Research options: the Industrialist has none back; the Scholar's come back at the next
+		# monthly pulse (taken away here for the test, checked by duo_debug.43).
+		if = {
+			limit = { event_target:duo_industrialist = { NOT = { has_modifier = duo_tech_alternatives_base } } }
+			log = "duo test industrialist_no_options_back: PASS"
+		}
+		else = { log = "duo test industrialist_no_options_back: FAIL" }
+		remove_modifier = duo_tech_alternatives_base
+		country_event = { id = duo_debug.43 days = 35 }
+		# 4.1 Megastructure lock: the switch flag the generated overrides read is set.
+		if = {
+			limit = { has_global_flag = duo_megastructure_lock }
+			log = "duo test megastructure_lock_flag: PASS"
+		}
+		else = { log = "duo test megastructure_lock_flag: FAIL" }
+		# 4.3 Relic gifting: a relic and a 100-day cooldown move from the Scholar to the Industrialist.
+		if = {
+			limit = {
+				NOT = { has_relic = r_omnicodex }
+				event_target:duo_industrialist = { NOT = { has_relic = r_omnicodex } NOT = { has_modifier = relic_activation_cooldown } }
+			}
+			add_relic = r_omnicodex
+			add_modifier = { modifier = relic_activation_cooldown days = 100 }
+			duo_gift_relic = { RELIC = r_omnicodex }
+			event_target:duo_industrialist = { export_modifier_duration_to_variable = { modifier = relic_activation_cooldown variable = duo_test_cd } }
+			event_target:duo_industrialist = { log = "duo test relic: industrialist cooldown days [This.duo_test_cd]" }
+			if = {
+				limit = {
+					NOT = { has_relic = r_omnicodex }
+					event_target:duo_industrialist = {
+						has_relic = r_omnicodex
+						has_modifier = relic_activation_cooldown
+						check_variable = { which = duo_test_cd value > 90 }
+					}
+				}
+				log = "duo test relic_gift_with_cooldown: PASS"
+			}
+			else = { log = "duo test relic_gift_with_cooldown: FAIL" }
+			event_target:duo_industrialist = { remove_relic = r_omnicodex remove_modifier = relic_activation_cooldown }
+			remove_modifier = relic_activation_cooldown
+		}
+		else = { log = "duo test relic_gift_with_cooldown: SKIPPED" }
+		# 4.4 Research-option forwarding: an option the Industrialist picks up after the pairing
+		# reaches the Scholar as a permanent option.
+		if = {
+			limit = {
+				NOT = { has_technology = tech_afterburners_2 }
+				NOT = { has_tech_option = tech_afterburners_2 }
+				event_target:duo_industrialist = { NOT = { has_technology = tech_afterburners_2 } NOT = { has_tech_option = tech_afterburners_2 } }
+			}
+			event_target:duo_industrialist = { add_research_option = tech_afterburners_2 }
+			duo_forward_research_options = yes
+			if = {
+				limit = { has_tech_option = tech_afterburners_2 }
+				log = "duo test research_option_forwarded: PASS"
+			}
+			else = { log = "duo test research_option_forwarded: FAIL" }
+		}
+		else = { log = "duo test research_option_forwarded: SKIPPED" }
+		# 4.4, the other half: an option drawn before the pairing is not forwarded.
+		event_target:duo_industrialist = {
+			if = {
+				limit = {
+					OR = {
+						has_tech_option = tech_lasers_2
+						has_tech_option = tech_corvettes
+						has_tech_option = tech_basic_science_lab_1
+					}
+				}
+				log = "duo test: industrialist holds a pre-pairing option"
+			}
+		}
+		# 4.7 Modifier copy: a listed modifier on the Industrialist is copied to the Scholar, and the
+		# copy goes when the original ends.
+		if = {
+			limit = {
+				NOT = { has_modifier = worm_scales }
+				event_target:duo_industrialist = { NOT = { has_modifier = worm_scales } }
+			}
+			event_target:duo_industrialist = { add_modifier = { modifier = worm_scales days = 30 } }
+			duo_modifier_copy = yes
+			if = {
+				limit = { has_modifier = worm_scales has_country_flag = duo_copy_worm_scales }
+				log = "duo test modifier_copy_added: PASS"
+			}
+			else = { log = "duo test modifier_copy_added: FAIL" }
+			event_target:duo_industrialist = { remove_modifier = worm_scales }
+			duo_modifier_copy = yes
+			if = {
+				limit = { NOT = { has_modifier = worm_scales } NOT = { has_country_flag = duo_copy_worm_scales } }
+				log = "duo test modifier_copy_removed: PASS"
+			}
+			else = { log = "duo test modifier_copy_removed: FAIL" }
+		}
+		else = { log = "duo test modifier_copy: SKIPPED" }
+		# 4.5 Diplomatic weight and 4.6 council seat: read off the role modifiers and the council
+		# screen in game; nothing to check by script beyond role_modifiers.
+	}
+}
+
+# duo_debug.41  Console: hand over one colony outside the capital system to the partner (a Scholar
+# colony if there is one, else an Industrialist colony), then check the system 30 days later
+# (duo_debug.42). Fire it while playing an empire (`play <id>` after observing): the console gives
+# observer mode no scope.
+event = {
+	id = duo_debug.41
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		event_target:duo_scholar = {
+			set_variable = { which = duo_test_colonies value = 0 }
+			every_owned_planet = { limit = { is_capital = no } owner = { change_variable = { which = duo_test_colonies value = 1 } } }
+			log = "duo test handover: scholar colonies outside the capital [This.duo_test_colonies]"
+		}
+		event_target:duo_industrialist = {
+			set_variable = { which = duo_test_colonies value = 0 }
+			every_owned_planet = { limit = { is_capital = no } owner = { change_variable = { which = duo_test_colonies value = 1 } } }
+			log = "duo test handover: industrialist colonies outside the capital [This.duo_test_colonies]"
+		}
+		if = {
+			limit = { event_target:duo_scholar = { any_owned_planet = { duo_can_hand_over_system = yes } } }
+			event_target:duo_scholar = { save_global_event_target_as = duo_test_giver }
+			event_target:duo_industrialist = { save_global_event_target_as = duo_test_receiver }
+		}
+		else_if = {
+			limit = { event_target:duo_industrialist = { any_owned_planet = { duo_can_hand_over_system = yes } } }
+			event_target:duo_industrialist = { save_global_event_target_as = duo_test_giver }
+			event_target:duo_scholar = { save_global_event_target_as = duo_test_receiver }
+		}
+		if = {
+			limit = { exists = event_target:duo_test_giver }
+			event_target:duo_test_giver = {
+				random_owned_planet = {
+					limit = { duo_can_hand_over_system = yes }
+					save_global_event_target_as = duo_test_handover_planet
+					solar_system = { save_global_event_target_as = duo_test_handover_system }
+					duo_handover_system = yes
+				}
+				log = "duo test handover_system: [This.GetName] handed a system over, result in 30 days"
+			}
+			event_target:duo_scholar = { country_event = { id = duo_debug.42 days = 30 } }
+		}
+		else = { log = "duo test handover_system: SKIPPED (no colony outside the capital system that may be handed over)" }
+	}
+}
+
+country_event = {
+	id = duo_debug.42
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				event_target:duo_test_handover_planet = { owner = { is_same_value = event_target:duo_test_receiver } }
+				event_target:duo_test_handover_system = { starbase = { owner = { is_same_value = event_target:duo_test_receiver } } }
+			}
+			log = "duo test handover_system (30 days on): PASS"
+		}
+		else = { log = "duo test handover_system (30 days on): FAIL" }
+	}
+}
+
+# duo_debug.44  Console, after a debug pairing (Option B, Parked item 4): a tech the Scholar's path
+# forbids becomes a permanent option for the Industrialist. The Scholar is made a Wilderness empire
+# for this check only. Side effect: the Scholar's council empties a few days later (the origin swap
+# drops its seats; seen 2026-12-03), so use a throwaway game.
+event = {
+	id = duo_debug.44
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				event_target:duo_scholar = { has_origin = origin_default NOT = { has_technology = tech_gene_crops } }
+				event_target:duo_industrialist = { has_technology = tech_eco_simulation NOT = { has_technology = tech_gene_crops } NOT = { has_tech_option = tech_gene_crops } }
+			}
+			event_target:duo_scholar = { set_origin = origin_wilderness }
+			event_target:duo_industrialist = { duo_industrialist_bound_options = yes }
+			if = {
+				limit = { event_target:duo_industrialist = { has_tech_option = tech_gene_crops } }
+				log = "duo test path_forbidden_option: PASS"
+			}
+			else = { log = "duo test path_forbidden_option: FAIL" }
+			event_target:duo_scholar = { set_origin = origin_default }
+		}
+		else = { log = "duo test path_forbidden_option: SKIPPED" }
+	}
+}
+
+# duo_debug.43  35 days after the self-test: the monthly pulse gave the Scholar its research
+# options back. Scope: the Scholar.
+country_event = {
+	id = duo_debug.43
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_modifier = duo_tech_alternatives_base }
+			log = "duo test scholar_options_given_back (35 days on): PASS"
+		}
+		else = { log = "duo test scholar_options_given_back (35 days on): FAIL" }
+		duo_log_tech_options = yes
 	}
 }
 

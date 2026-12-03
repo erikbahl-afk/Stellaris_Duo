@@ -33,10 +33,16 @@ duo_bind_pair = {
 	set_global_flag = duo_roles_set
 	set_global_flag = duo_active
 	event_target:duo_industrialist = {
+		# Unit 4.4: the options drawn before the pairing are not forwarded to the Scholar.
+		duo_mark_industrialist_options = yes
 		set_country_flag = duo_paired
 		set_country_flag = duo_role_industrialist
+		# Unit 4.6: Head of Industry in place of Head of Research.
+		duo_swap_research_seat = yes
 		remove_country_flag = duo_candidate
 		add_modifier = { modifier = duo_role_industrialist days = -1 }
+		# No research options (a debug stand-in had them back at game start).
+		remove_modifier = duo_tech_alternatives_base
 		establish_communications_no_message = event_target:duo_scholar
 		set_variable = { which = duo_line_physics value = 0 }
 		set_variable = { which = duo_line_society value = 0 }
@@ -198,9 +204,39 @@ duo_read_switches = {
 	set_variable = { which = duo_sw_retool value = @duo_switch_retool }
 	set_variable = { which = duo_sw_wormhole value = @duo_switch_wormhole }
 	set_variable = { which = duo_sw_free_pact value = @duo_switch_free_pact }
+	set_variable = { which = duo_sw_megastructure_lock value = @duo_switch_megastructure_lock }
+	set_variable = { which = duo_sw_modifier_copy value = @duo_switch_modifier_copy }
+	# Read by the generated megastructure overrides (unit 4.1).
+	if = {
+		limit = { check_variable = { which = duo_sw_megastructure_lock value = 1 } }
+		set_global_flag = duo_megastructure_lock
+	}
 	if = {
 		limit = { check_variable = { which = duo_sw_debug value = 1 } }
 		set_global_flag = duo_debug
+	}
+}
+
+# Country scope, debug log of whether the empire holds research options per field.
+duo_log_tech_options = {
+	if = {
+		limit = { has_global_flag = duo_debug }
+		if = {
+			limit = { count_tech_options = { area = physics count > 0 } }
+			set_variable = { which = duo_opt_physics value = 1 }
+		}
+		else = { set_variable = { which = duo_opt_physics value = 0 } }
+		if = {
+			limit = { count_tech_options = { area = society count > 0 } }
+			set_variable = { which = duo_opt_society value = 1 }
+		}
+		else = { set_variable = { which = duo_opt_society value = 0 } }
+		if = {
+			limit = { count_tech_options = { area = engineering count > 0 } }
+			set_variable = { which = duo_opt_engineering value = 1 }
+		}
+		else = { set_variable = { which = duo_opt_engineering value = 0 } }
+		log = "duo research options held, physics/society/engineering any: \\[This.duo_opt_physics]/\\[This.duo_opt_society]/\\[This.duo_opt_engineering] (\\[This.GetName])"
 	}
 }
 

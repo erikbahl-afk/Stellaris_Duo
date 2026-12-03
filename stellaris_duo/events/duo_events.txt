@@ -19,6 +19,31 @@ event = {
 				country_event = { id = duo.2 }
 			}
 		}
+		# Research options (the user, 2026-12-03): the base count is 0 (common/defines), so no one
+		# draws options before this event. Everyone but the two duo players gets them back now; the
+		# Scholar gets them at the first monthly pulse after the pairing (duo.10).
+		every_country = {
+			limit = { NOT = { has_country_flag = duo_candidate } }
+			add_modifier = { modifier = duo_tech_alternatives_base days = -1 }
+		}
+		set_global_flag = duo_game_started
+	}
+}
+
+# duo.6  A country created after game start (rebels, uplifted primitives, spawned empires) gets
+# the research options back. Scope: the new country.
+country_event = {
+	id = duo.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_game_started
+		NOT = { has_modifier = duo_tech_alternatives_base }
+	}
+
+	immediate = {
+		add_modifier = { modifier = duo_tech_alternatives_base days = -1 }
 	}
 }
 
@@ -116,6 +141,27 @@ event = {
 
 	immediate = {
 		duo_sync_techs = yes
+		# Research options: the Scholar gets them back at the first pulse after the pairing.
+		event_target:duo_scholar = {
+			if = {
+				limit = { NOT = { has_modifier = duo_tech_alternatives_base } }
+				add_modifier = { modifier = duo_tech_alternatives_base days = -1 }
+				if = { limit = { has_global_flag = duo_debug } log = "duo research options given back to the Scholar" }
+			}
+		}
+		# Unit 4.4: research options the Industrialist picked up are copied to the Scholar.
+		event_target:duo_scholar = { duo_forward_research_options = yes }
+		# Unit 4.7: event modifiers on role resources are copied to the partner.
+		if = {
+			limit = { event_target:duo_scholar = { check_variable = { which = duo_sw_modifier_copy value = 1 } } }
+			event_target:duo_scholar = { duo_modifier_copy = yes }
+			event_target:duo_industrialist = { duo_modifier_copy = yes }
+			if = {
+				limit = { has_global_flag = duo_debug }
+				event_target:duo_scholar = { log = "duo modifier copy, scholar: added [This.duo_copies_added] removed [This.duo_copies_removed] (running totals)" }
+				event_target:duo_industrialist = { log = "duo modifier copy, industrialist: added [This.duo_copies_added] removed [This.duo_copies_removed] (running totals)" }
+			}
+		}
 		event_target:duo_scholar = { country_event = { id = duo.11 days = 1 } }
 	}
 }

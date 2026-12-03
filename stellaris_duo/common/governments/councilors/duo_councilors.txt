@@ -1,0 +1,58 @@
+# Stellaris Duo council seat (build step 4, unit 4.6). The Industrialist's Head of Research (or
+# Science Officer, or Cognitive Node for a gestalt) is replaced by a Head of Industry: per level it
+# raises the output of the Industrialist's role jobs by the rate Head of Research adds to research
+# speed (DESIGN.md, "Head of Industry"; an approved exception to "penalties only"). The research
+# seats exclude the Industrialist in the generated override of 00_councilors.txt.
+
+councilor_duo_industry = {
+	leader_class = { official }
+	possible = {
+		has_country_flag = duo_role_industrialist
+		is_gestalt = no
+	}
+	is_leader_possible = {
+		leader_class = official
+	}
+	modifier = {
+		planet_jobs_energy_produces_mult = @duo_head_of_industry
+		planet_jobs_minerals_produces_mult = @duo_head_of_industry
+		planet_jobs_food_produces_mult = @duo_head_of_industry
+		planet_jobs_alloys_produces_mult = @duo_head_of_industry
+		planet_chemists_volatile_motes_produces_mult = @duo_head_of_industry
+		planet_translucers_rare_crystals_produces_mult = @duo_head_of_industry
+		planet_refiners_exotic_gases_produces_mult = @duo_head_of_industry
+	}
+	icon = "GFX_icon_councilor_state"
+	ai_hiring_weight = {
+		inline_script = councilor_leader_weights
+	}
+	ai_priority = 1
+	optional = {
+		has_paragon_dlc = yes
+	}
+}
+
+councilor_duo_industry_gestalt = {
+	leader_class = { official }
+	possible = {
+		has_country_flag = duo_role_industrialist
+		is_gestalt = yes
+	}
+	is_leader_possible = {
+		leader_class = official
+	}
+	modifier = {
+		planet_jobs_energy_produces_mult = @duo_head_of_industry
+		planet_jobs_minerals_produces_mult = @duo_head_of_industry
+		planet_jobs_food_produces_mult = @duo_head_of_industry
+		planet_jobs_alloys_produces_mult = @duo_head_of_industry
+		planet_chemists_volatile_motes_produces_mult = @duo_head_of_industry
+		planet_translucers_rare_crystals_produces_mult = @duo_head_of_industry
+		planet_refiners_exotic_gases_produces_mult = @duo_head_of_industry
+	}
+	icon = "GFX_icon_councilor_state"
+	optional = { always = no }
+	ai_hiring_weight = {
+		inline_script = councilor_leader_weights
+	}
+}

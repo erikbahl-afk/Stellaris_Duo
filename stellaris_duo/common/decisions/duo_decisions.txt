@@ -1,0 +1,28 @@
+# Stellaris Duo decisions (build step 4).
+
+# Handover (unit 4.2): give this colony's whole system to the partner (DESIGN.md "Handover").
+decision_duo_handover = {
+	owned_planets_only = yes
+	icon = decision_deal
+
+	potential = {
+		has_global_flag = duo_active
+		exists = owner
+		owner = { has_country_flag = duo_paired }
+		is_capital = no
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = decision_duo_handover_fail
+			duo_can_hand_over_system = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = decision_duo_handover_effect
+		hidden_effect = { duo_handover_system = yes }
+	}
+
+	ai_weight = { weight = 0 }
+}

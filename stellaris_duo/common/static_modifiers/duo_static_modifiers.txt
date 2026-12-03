@@ -12,6 +12,8 @@ duo_role_industrialist = {
 	planet_jobs_ruler_unity_produces_mult = @duo_penalty_exemption
 	# Research lock (round 1, amended in round 8): no random research options.
 	num_tech_alternatives_add = @duo_tech_alternatives_lock
+	# Unit 4.5: economy-based diplomatic weight, counted on joint books, is halved.
+	diplo_weight_economy_mult = @duo_diplo_weight_economy
 }
 
 # Scholar: basic resources, alloys and refined rare resources from jobs are out of role.
@@ -25,6 +27,8 @@ duo_role_scholar = {
 	planet_chemists_volatile_motes_produces_mult = @duo_penalty
 	planet_translucers_rare_crystals_produces_mult = @duo_penalty
 	planet_refiners_exotic_gases_produces_mult = @duo_penalty
+	# Unit 4.5: economy-based diplomatic weight, counted on joint books, is halved.
+	diplo_weight_economy_mult = @duo_diplo_weight_economy
 }
 
 # Research forwarding lines. Each is added with a variable multiplier equal to the
@@ -45,9 +49,6 @@ duo_pool_debt = {
 	icon = "gfx/interface/icons/modifiers/mod_country_resource_max_add.dds"
 }
 
-# Research block on the Industrialist (Parked item 9, option (c)): while it researches a tech that
-# is not one of its own options (the options drawn before the role popup, or one from an event),
-# research in that field makes no progress.
 # Planet modifiers on the two capitals (day-1 setup, OVERNIGHT unit 3.6): rural district slots.
 duo_capital_industrialist = {
 	district_generator_max_add = @duo_capital_rural_slots_industrialist
@@ -60,6 +61,9 @@ duo_capital_scholar = {
 	district_farming_max_add = @duo_capital_rural_slots_scholar
 }
 
+# Research block on the Industrialist (Parked item 9, option (c)): while it researches a tech that
+# is not one of its own options (the options drawn before the role popup, or one from an event),
+# research in that field makes no progress.
 duo_research_block_physics = {
 	country_physics_tech_research_speed = @duo_research_block
 }
@@ -68,4 +72,10 @@ duo_research_block_society = {
 }
 duo_research_block_engineering = {
 	country_engineering_tech_research_speed = @duo_research_block
+}
+
+# Research options per field, given back to every empire but the Industrialist (the base count
+# is 0 in common/defines/duo_defines.txt). Permanent.
+duo_tech_alternatives_base = {
+	num_tech_alternatives_add = @duo_tech_alternatives_base
 }
