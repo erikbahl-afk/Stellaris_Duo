@@ -14,6 +14,11 @@
 # -3 or lower leaves zero new options per draw (probe 2026-12-03).
 @duo_tech_alternatives_lock = -20
 
+# Research speed on the Industrialist while it researches a tech that is not its own option (the
+# options drawn before the role popup, or one from an event). -10 leaves no progress whatever its
+# other research speed bonuses.
+@duo_research_block = -10
+
 # Research forwarding: each empire receives the partner's own research output as a
 # budget line, refreshed monthly (round 2 item 7, round 7 item 2).
 @duo_switch_research_forwarding = 1

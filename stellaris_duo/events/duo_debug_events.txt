@@ -120,6 +120,12 @@ country_event = {
 		event_target:duo_scholar = { export_resource_stockpile_to_variable = { resource = society_research variable = duo_test_soc0 } }
 		event_target:duo_industrialist = { add_resource = { society_research = 500 } }
 		event_target:duo_scholar = { duo_forward_research_stock = { FIELD = society } }
+		# Option B setup: the Industrialist holds Eco Simulation, the prerequisite of Gene Crops
+		# (a tech the Wilderness origin forbids). duo_debug.28 checks the option.
+		if = {
+			limit = { event_target:duo_industrialist = { NOT = { has_technology = tech_gene_crops } NOT = { has_technology = tech_eco_simulation } } }
+			event_target:duo_industrialist = { give_technology = { tech = tech_eco_simulation message = no } }
+		}
 		# Step 2, the pool: duo_debug.22 tomorrow, after the first sync has run.
 		country_event = { id = duo_debug.22 days = 1 }
 		country_event = { id = duo_debug.21 days = 1 }
@@ -139,7 +145,17 @@ country_event = {
 		event_target:duo_scholar = {
 			log = "duo test retool: scholar capital done=[This.duo_rt_done] swapped=[This.duo_rt_swapped]"
 			capital_scope = {
+				# A capital with no city, hive or nexus district is skipped by design (logged at pairing).
 				if = {
+					limit = {
+						owner = { check_variable = { which = duo_rt_done value = 0 } }
+						num_districts = { type = district_city value = 0 }
+						num_districts = { type = district_hive value = 0 }
+						num_districts = { type = district_nexus value = 0 }
+					}
+					log = "duo test retool_scholar: SKIPPED (capital has no urban district)"
+				}
+				else_if = {
 					limit = {
 						owner = { check_variable = { which = duo_rt_done value = 1 } }
 						owner = { check_variable = { which = duo_rt_swapped value > 0 } }
@@ -165,6 +181,15 @@ country_event = {
 			log = "duo test retool: industrialist capital done=[This.duo_rt_done] factory=[This.duo_rt_factory]"
 			capital_scope = {
 				if = {
+					limit = {
+						owner = { check_variable = { which = duo_rt_done value = 0 } }
+						num_districts = { type = district_city value = 0 }
+						num_districts = { type = district_hive value = 0 }
+						num_districts = { type = district_nexus value = 0 }
+					}
+					log = "duo test retool_industrialist: SKIPPED (capital has no urban district)"
+				}
+				else_if = {
 					limit = {
 						owner = { check_variable = { which = duo_rt_done value = 1 } }
 						num_zones = { type = zone_research_unity value = 0 }
@@ -218,6 +243,58 @@ country_event = {
 			else = { log = "duo test wormhole_closed_to_others: FAIL" }
 		}
 		else = { log = "duo test wormhole_closed_to_others: SKIPPED (no third empire, or the homes are neighbours)" }
+		# Option B (Parked item 4): a tech the Scholar's path forbids becomes a permanent option for
+		# the Industrialist. The Scholar is made a Wilderness empire for this check only.
+		if = {
+			limit = {
+				event_target:duo_scholar = { has_origin = origin_default NOT = { has_technology = tech_gene_crops } }
+				event_target:duo_industrialist = { has_technology = tech_eco_simulation NOT = { has_technology = tech_gene_crops } NOT = { has_tech_option = tech_gene_crops } }
+			}
+			event_target:duo_scholar = { set_origin = origin_wilderness }
+			event_target:duo_industrialist = { duo_industrialist_bound_options = yes }
+			if = {
+				limit = { event_target:duo_industrialist = { has_tech_option = tech_gene_crops } }
+				log = "duo test path_forbidden_option: PASS"
+			}
+			else = { log = "duo test path_forbidden_option: FAIL" }
+			event_target:duo_scholar = { set_origin = origin_default }
+		}
+		else = { log = "duo test path_forbidden_option: SKIPPED" }
+		# Research block (Parked item 9, option (c)): the daily check in duo.40 has put the block on
+		# each field where the AI Industrialist researches a tech that is not its own option, and
+		# only there. Its first options were drawn before the pairing, so at least one is expected.
+		# This event can run before duo.40 on the same day, so the check is run here first.
+		event_target:duo_industrialist = {
+			duo_update_research_block = yes
+			if = {
+				limit = {
+					OR = {
+						duo_industrialist_researching_unbound_physics = yes
+						duo_industrialist_researching_unbound_society = yes
+						duo_industrialist_researching_unbound_engineering = yes
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							AND = { duo_industrialist_researching_unbound_physics = yes has_modifier = duo_research_block_physics }
+							AND = { duo_industrialist_researching_unbound_physics = no NOT = { has_modifier = duo_research_block_physics } }
+						}
+						OR = {
+							AND = { duo_industrialist_researching_unbound_society = yes has_modifier = duo_research_block_society }
+							AND = { duo_industrialist_researching_unbound_society = no NOT = { has_modifier = duo_research_block_society } }
+						}
+						OR = {
+							AND = { duo_industrialist_researching_unbound_engineering = yes has_modifier = duo_research_block_engineering }
+							AND = { duo_industrialist_researching_unbound_engineering = no NOT = { has_modifier = duo_research_block_engineering } }
+						}
+					}
+					log = "duo test research_block_applied: PASS"
+				}
+				else = { log = "duo test research_block_applied: FAIL" }
+			}
+			else = { log = "duo test research_block_applied: SKIPPED (the Industrialist researches only its own options)" }
+		}
 		# Free pact: the flag is set, and the condition the diplomacy_economy override adds holds for
 		# the pair (duo_debug.29 runs it with the Industrialist as FROM, as the override does).
 		event_target:duo_industrialist = { event_target:duo_scholar = { country_event = { id = duo_debug.29 } } }

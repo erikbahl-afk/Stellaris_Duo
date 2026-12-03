@@ -7,8 +7,9 @@ stellaris_duo/common/scripted_effects/duo_tech_mirror_generated.txt with four sc
   duo_mirror_to_industrialist  scope: the Industrialist. the receiver lacks, if the receiver may hold it.
   duo_mirror_repeatable_to_industrialist  scope: the Scholar, from on_tech_increased. Gives the
                                repeatable just researched to the Industrialist (one level).
-  duo_industrialist_bound_options  scope: the Industrialist. Adds each tech bound to the
-                               Industrialist's own path as a permanent research option.
+  duo_industrialist_bound_options  scope: the Industrialist. Adds each tech the Industrialist may
+                               hold and the Scholar may not (bound to the Industrialist's path,
+                               or forbidden by the Scholar's) as a permanent research option.
   duo_audit_to_scholar, duo_audit_to_industrialist  debug: count (variable duo_audit_miss) the
                                techs the mirror should have given but the receiver lacks.
 
@@ -18,6 +19,7 @@ stellaris_duo/common/scripted_effects/duo_tech_mirror_generated.txt with four sc
   excluded -> can_research_technology and none of the excluding requirements (user decision
               2026-12-03: the mirror skips techs a path forbids)
   crisis, n/a -> never mirrored
+Each status also inherits the exclusions of the tech's prerequisites (class Exclusions).
 Repeatables are left out of the has_technology scan and mirrored one level at a time.
 
 Usage: python gen_mirror.py <vanilla_root> <repo_root>
@@ -61,21 +63,61 @@ def split_atoms(cell):
     return sorted(set(out))
 
 
+class Exclusions:
+    """Path exclusions, inherited through prerequisites (follow-on fix, 2026-12-03).
+
+    A tech whose prerequisite a path forbids is out of reach for that path in vanilla, even when
+    the tech itself is shared. So a receiver may hold it only if it holds the prerequisite or is
+    not forbidden the prerequisite: OR = { has_technology = X <X's exclusion> }. The prerequisite
+    itself may have been granted by script (some origins get a forbidden tech that way), which
+    the has_technology branch allows for. Bound prerequisites are not inherited here: the
+    binding table's chain test (chain_from) already covers them.
+    """
+
+    def __init__(self, rows, techs):
+        self.rows = {r['tech']: r for r in rows}
+        self.techs = techs
+        self.memo = {}
+
+    def own(self, key, p):
+        row = self.rows.get(key)
+        if not row or row['%s_status' % p] != 'excluded':
+            return []
+        atoms = split_atoms(row['%s_excluded_for' % p])
+        return ['NOR = { %s }' % ' '.join(atoms)] if atoms else []
+
+    def inherited(self, key, p):
+        if (key, p) in self.memo:
+            return self.memo[(key, p)]
+        self.memo[(key, p)] = []  # cycle guard
+        parts = []
+        if key in self.techs:
+            for x in prerequisites(self.techs[key][0]):
+                xp = self.own(x, p) + self.inherited(x, p)
+                if xp:
+                    parts.append('OR = { has_technology = %s %s }' % (x, ' '.join(xp)))
+        self.memo[(key, p)] = parts
+        return parts
+
+
+EXCL = None  # set in main()
+
+
 def profile_condition(row, profile):
     """Return None for 'never', [] for 'no extra condition', or a list of trigger lines."""
     status = row['%s_status' % profile]
+    inherited = EXCL.inherited(row['tech'], profile) if EXCL else []
     if status == 'shared':
-        return []
+        return inherited
     if status == 'bound':
         atoms = split_atoms(row['%s_requires_one_of' % profile])
         if not atoms:
             return None
-        return ['OR = { %s }' % ' '.join(atoms)] if len(atoms) > 1 else atoms
+        return (['OR = { %s }' % ' '.join(atoms)] if len(atoms) > 1 else atoms) + inherited
     if status == 'excluded':
         atoms = split_atoms(row['%s_excluded_for' % profile])
-        if not atoms:
-            return []
-        return ['NOR = { %s }' % ' '.join(atoms)]
+        own = ['NOR = { %s }' % ' '.join(atoms)] if atoms else []
+        return own + inherited
     return None
 
 
@@ -147,14 +189,16 @@ def repeatable_effect(techs):
 
 
 def bound_options_effect(rows, techs):
-    """Industrialist scope. A tech bound to a path the Industrialist holds and the Scholar does not."""
+    """Industrialist scope. Every tech the Industrialist may hold and the Scholar may not, as a
+    permanent research option once the Industrialist holds the prerequisites: techs bound to the
+    Industrialist's path (unit 1.6), and techs the Scholar's path forbids, directly or through a
+    prerequisite (Parked item 4, option B, decided 2026-12-03). The Industrialist cannot draw
+    research options, so without this a tech the Scholar's path forbids would reach neither."""
     lines = ['duo_industrialist_bound_options = {']
     n = 0
     for row in rows:
         key = row['tech']
         if key not in techs or is_repeatable(techs[key][0]):
-            continue
-        if not any(row['%s_status' % p] == 'bound' for p in PROFILES):
             continue
         cond = receiver_condition(row)
         if not cond:
@@ -170,12 +214,44 @@ def bound_options_effect(rows, techs):
     return lines, n
 
 
+def unbound_research_triggers(rows, techs):
+    """Industrialist scope, one trigger per field: it is researching a tech that is not one of its
+    own options (Parked item 9, option (c), decided 2026-12-03). The role popup says the
+    Industrialist "researches only the technologies bound to its own path"; the options the game
+    draws before the popup, and any option from an event, are blocked by zero research speed in
+    that field while they are being researched (duo_update_research_block)."""
+    by_row = {r['tech']: r for r in rows}
+    out = []
+    for field in ('physics', 'society', 'engineering'):
+        lines = ['duo_industrialist_researching_unbound_%s = {' % field, '\tOR = {']
+        n = 0
+        for key in sorted(techs):
+            block = techs[key][0]
+            area = pdx.get(block, 'area')
+            if area is None or pdx.unquote(str(area)) != field:
+                continue
+            row = by_row.get(key)
+            cond = receiver_condition(row) if row and not is_repeatable(block) else None
+            if cond:
+                cond_s = ' '.join(cond)
+                lines.append('\t\tAND = { is_researching_technology = %s NOT = { AND = { %s '
+                             'event_target:duo_scholar = { NOT = { %s } } } } }' % (key, cond_s, cond_s))
+            else:
+                lines.append('\t\tis_researching_technology = %s' % key)
+            n += 1
+        lines += ['\t}', '}', '']
+        out += lines
+    return out
+
+
 def main():
     vanilla, repo = sys.argv[1], sys.argv[2]
     res = pdx.InlineResolver(vanilla)
     techs = techgates.load_techs(vanilla, res)
     with open(os.path.join(repo, 'data', 'bound_techs.csv'), newline='', encoding='utf-8') as f:
         rows = sorted(csv.DictReader(f), key=lambda r: r['tech'])
+    global EXCL
+    EXCL = Exclusions(rows, techs)
 
     out = ['# Generated by tools/gen_mirror.py from the vanilla technology files and data/bound_techs.csv.',
            '# Do not edit by hand: re-run the generator after a game patch or a change to the table.', '']
@@ -200,6 +276,12 @@ def main():
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(out))
     print(path)
+    tpath = os.path.join(repo, 'stellaris_duo', 'common', 'scripted_triggers', 'duo_research_triggers_generated.txt')
+    os.makedirs(os.path.dirname(tpath), exist_ok=True)
+    with open(tpath, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(['# Generated by tools/gen_mirror.py. Do not edit by hand.', '']
+                          + unbound_research_triggers(rows, techs)))
+    print(tpath)
     for k, v in counts.items():
         print('%-28s %d' % (k, v))
 

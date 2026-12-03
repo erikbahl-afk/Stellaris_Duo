@@ -44,3 +44,16 @@ duo_research_line_engineering = {
 duo_pool_debt = {
 	icon = "gfx/interface/icons/modifiers/mod_country_resource_max_add.dds"
 }
+
+# Research block on the Industrialist (Parked item 9, option (c)): while it researches a tech that
+# is not one of its own options (the options drawn before the role popup, or one from an event),
+# research in that field makes no progress.
+duo_research_block_physics = {
+	country_physics_tech_research_speed = @duo_research_block
+}
+duo_research_block_society = {
+	country_society_tech_research_speed = @duo_research_block
+}
+duo_research_block_engineering = {
+	country_engineering_tech_research_speed = @duo_research_block
+}

@@ -54,7 +54,12 @@ python -I tools/gen_vanilla_overrides.py <vanilla_root> <install> <repo>
   two-way sync runs again every month, so a partner that qualifies later still receives it.
   Repeatables pass one level at a time, Scholar to Industrialist only.
 - **Bound techs.** Each month the Industrialist gets every tech bound to a path it holds (and
-  the Scholar does not) as a permanent research option, once it holds the prerequisites.
+  the Scholar does not) as a permanent research option, once it holds the prerequisites. The
+  same goes for a tech the Scholar's path forbids and the Industrialist's does not.
+- **Research block.** On any day the Industrialist researches a tech that is not one of its own
+  options (the options the game drew before the role popup, or one from an event), that field's
+  research speed is −1000% (modifier "Duo: Not Our Research"): no progress. The Scholar can
+  research it for both.
 - **Research forwarding.** On the 2nd of each month each empire receives a research line per
   field equal to the partner's own output (income read from the engine minus the line already
   injected). One-off research the Industrialist receives (anomalies, debris, events) lands in
@@ -99,7 +104,8 @@ the pool is above one empire's storage).
 ## Known limits (step 1)
 
 - The three research options per field that the game draws before the role popup stay on the
-  Industrialist's screen; what it researches from them is mirrored.
+  Industrialist's screen; researching one makes no progress (the research block). An AI
+  Industrialist keeps them selected anyway.
 - One-off research reaches the Scholar on the 2nd of the next month, not at once. Until then the
   Industrialist's own research (if it has an option left) can spend part of it.
 - The research lines are shown in the tooltip as "Base".
@@ -120,7 +126,8 @@ the pool is above one empire's storage).
 ## Known limits (step 3)
 
 - The re-tool handles capitals with a city, hive or nexus district; habitats, ring worlds, arks
-  and Wilderness capitals are left as they are.
+  and Wilderness capitals are left as they are. Nomadic empires' capitals have none of the three
+  either (two of three random AI stand-ins in testing).
 - The Scholar's re-tooled capital staffs many artisans at once and runs a large mineral and food
   deficit on day 1; the Industrialist has to build mining and farming districts early.
 - If a home system already holds a natural wormhole, the link may use that one.

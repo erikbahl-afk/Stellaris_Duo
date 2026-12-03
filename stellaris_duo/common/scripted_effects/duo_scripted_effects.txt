@@ -133,6 +133,9 @@ duo_forward_research_stock = {
 	event_target:duo_industrialist = {
 		export_resource_stockpile_to_variable = { resource = $FIELD$_research variable = duo_stock_$FIELD$ }
 	}
+	# Read by the debug log in duo.11. A parameter inside a log string is not substituted cleanly
+	# (error.log 2026-12-03), so the log names the three variables there.
+	set_variable = { which = duo_fwd_$FIELD$ value = 0 }
 	if = {
 		limit = { event_target:duo_industrialist = { check_variable = { which = duo_stock_$FIELD$ value > 0 } } }
 		set_variable = { which = duo_fwd_$FIELD$ value = event_target:duo_industrialist.duo_stock_$FIELD$ }
@@ -141,6 +144,46 @@ duo_forward_research_stock = {
 			set_variable = { which = duo_fwd_$FIELD$ value = duo_stock_$FIELD$ }
 			multiply_variable = { which = duo_fwd_$FIELD$ value = -1 }
 			add_resource = { $FIELD$_research = 1 mult = duo_fwd_$FIELD$ }
+		}
+	}
+}
+
+# Scope: the Industrialist, daily (from duo.40). Research block for one field (Parked item 9,
+# option (c)): zero research speed while it researches a tech that is not one of its own options.
+duo_update_research_block_field = {
+	if = {
+		limit = { duo_industrialist_researching_unbound_$FIELD$ = yes }
+		if = {
+			limit = { NOT = { has_modifier = duo_research_block_$FIELD$ } }
+			add_modifier = { modifier = duo_research_block_$FIELD$ days = -1 }
+			set_variable = { which = duo_rb_$FIELD$ value = 1 }
+			set_country_flag = duo_rb_changed
+		}
+	}
+	else_if = {
+		limit = { has_modifier = duo_research_block_$FIELD$ }
+		remove_modifier = duo_research_block_$FIELD$
+		set_variable = { which = duo_rb_$FIELD$ value = 0 }
+		set_country_flag = duo_rb_changed
+	}
+}
+
+duo_update_research_block = {
+	if = {
+		limit = { NOT = { is_variable_set = duo_rb_physics } }
+		set_variable = { which = duo_rb_physics value = 0 }
+		set_variable = { which = duo_rb_society value = 0 }
+		set_variable = { which = duo_rb_engineering value = 0 }
+	}
+	duo_update_research_block_field = { FIELD = physics }
+	duo_update_research_block_field = { FIELD = society }
+	duo_update_research_block_field = { FIELD = engineering }
+	if = {
+		limit = { has_country_flag = duo_rb_changed }
+		remove_country_flag = duo_rb_changed
+		if = {
+			limit = { has_global_flag = duo_debug }
+			log = "duo research block physics/society/engineering: \\[This.duo_rb_physics]/\\[This.duo_rb_society]/\\[This.duo_rb_engineering]"
 		}
 	}
 }

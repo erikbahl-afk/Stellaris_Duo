@@ -143,6 +143,7 @@ country_event = {
 			if = {
 				limit = { has_global_flag = duo_debug }
 				log = "duo research lines: scholar gets [This.duo_line_physics]/[This.duo_line_society]/[This.duo_line_engineering]"
+				log = "duo research stock forwarded: [This.duo_fwd_physics]/[This.duo_fwd_society]/[This.duo_fwd_engineering]"
 				event_target:duo_industrialist = {
 					log = "duo research lines: industrialist gets [This.duo_line_physics]/[This.duo_line_society]/[This.duo_line_engineering]"
 				}
@@ -229,6 +230,8 @@ country_event = {
 			event_target:duo_industrialist = { remove_modifier = duo_pool_debt }
 		}
 		remove_global_flag = duo_payday
+		# Research block on the Industrialist (Parked item 9, option (c)), checked daily.
+		event_target:duo_industrialist = { duo_update_research_block = yes }
 		set_country_flag = duo_pool_started
 		country_event = { id = duo.40 days = 1 }
 	}
