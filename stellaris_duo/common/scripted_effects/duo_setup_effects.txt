@@ -6,8 +6,10 @@
 #                                     generated common/diplomacy_economy override)
 #                 duo_wormhole_built  the pair's wormhole exists
 #   global event targets duo_home_scholar, duo_home_industrialist (home systems)
-#   country variables duo_rt_done (the capital was re-tooled), duo_rt_swapped (rural districts the
-#                 Scholar's capital swapped for urban ones), duo_rt_factory (a factory was moved)
+#   country variables duo_rt_done (the capital was re-tooled), duo_rt_swapped (districts swapped:
+#                 rural to urban on the Scholar's capital, urban to rural on the Industrialist's),
+#                 duo_rt_factory (a factory was moved), duo_rt_turn (scratch)
+#   planet modifiers duo_capital_scholar, duo_capital_industrialist (rural district slots)
 
 # ---------------------------------------------------------------------------------------------
 # Homeworld re-tool (round 5 item 2: "out-of-role buildings and districts are replaced by in-role
@@ -69,13 +71,36 @@ duo_retool_scholar_urban = {
 	}
 }
 
-# Planet scope (the Industrialist's capital). URBAN as above. Archives become a housing zone,
-# and a mixed industry zone becomes a foundry zone with Civilian Industries swapped for a
-# foundry. Rural districts are in role and stay.
+# Planet scope (the Industrialist's capital). URBAN as above. Revised by the user (2026-12-03,
+# OVERNIGHT unit 3.6): Archives become a second foundry zone, a mixed industry zone becomes a
+# foundry zone with Civilian Industries swapped for a foundry, and every urban district level
+# but one becomes a rural district (mining, then farming if the empire uses food, then
+# generator, in turn). Zone slots do not depend on the level (common/zone_slots), so the zones
+# stay. Rural districts are in role and stay.
 duo_retool_industrialist_urban = {
 	if = {
 		limit = { num_zones = { type = zone_research_unity value > 0 } }
-		add_zone = { district = $URBAN$ zone = zone_urban zone_slot = 1 replace = yes }
+		add_zone = { district = $URBAN$ zone = zone_foundry zone_slot = 1 replace = yes }
+	}
+	while = {
+		limit = { num_districts = { type = $URBAN$ value > 1 } }
+		remove_district = $URBAN$
+		owner = {
+			set_variable = { which = duo_rt_turn value = duo_rt_swapped }
+			modulo_variable = { which = duo_rt_turn value = 3 }
+		}
+		if = {
+			limit = { owner = { check_variable = { which = duo_rt_turn value = 1 } country_uses_food = yes } }
+			add_district = { district_type = district_farming ignore_cap = yes }
+		}
+		else_if = {
+			limit = { owner = { check_variable = { which = duo_rt_turn value = 2 } } }
+			add_district = { district_type = district_generator ignore_cap = yes }
+		}
+		else = {
+			add_district = { district_type = district_mining ignore_cap = yes }
+		}
+		owner = { change_variable = { which = duo_rt_swapped value = 1 } }
 	}
 	if = {
 		limit = { num_zones = { type = zone_industrial value > 0 } }
@@ -100,6 +125,9 @@ duo_retool_capital = {
 		set_variable = { which = duo_rt_swapped value = 0 }
 		set_variable = { which = duo_rt_factory value = 0 }
 	}
+	# Rural district slots (OVERNIGHT unit 3.6): more on the Industrialist's capital, fewer on the
+	# Scholar's (tunables @duo_capital_rural_slots_*). Applied to any capital, re-tooled or not.
+	add_modifier = { modifier = duo_capital_$ROLE$ days = -1 }
 	if = {
 		limit = { has_district = district_city }
 		duo_retool_$ROLE$_urban = { URBAN = district_city }

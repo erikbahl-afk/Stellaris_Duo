@@ -76,8 +76,10 @@ python -I tools/gen_vanilla_overrides.py <vanilla_root> <install> <repo>
   trade income is moved to the Scholar, whose trade policy converts it once.
 - **Day-1 setup** (once, at pairing). Re-tool: the Scholar's capital swaps its rural districts
   for urban district levels and its mixed industry zone for a consumer goods zone; the
-  Industrialist's capital swaps Archives for a housing zone, and its industry zone and Civilian
-  Industries for a foundry zone and foundry. Wormhole: a "Duo Wormhole" links the two home
+  Industrialist's capital swaps Archives for a second foundry zone, its industry zone and Civilian
+  Industries for a foundry zone and foundry, and every city level but one for a rural district.
+  The Industrialist's capital gets two more slots of each rural district type, the Scholar's two
+  fewer. Wormhole: a "Duo Wormhole" links the two home
   systems; the pair can use it at once, anyone else needs Wormhole Stabilization. Free pact: the
   players form the defensive pact themselves (no effect can), and it costs no influence.
 
@@ -87,6 +89,7 @@ Enable the mod, start a game, open the console and run:
 
 ```
 event duo_debug.4     pair with an AI stand-in (player = Scholar) and run the self-test
+event duo_debug.5     the same with player = Industrialist
 event duo_debug.1     pair with an AI stand-in, player = Scholar
 event duo_debug.2     pair with an AI stand-in, player = Industrialist
 event duo_debug.3     pair with an AI stand-in and show the role popup
@@ -129,7 +132,10 @@ the pool is above one empire's storage).
   and Wilderness capitals are left as they are. Nomadic empires' capitals have none of the three
   either (two of three random AI stand-ins in testing).
 - The Scholar's re-tooled capital staffs many artisans at once and runs a large mineral and food
-  deficit on day 1; the Industrialist has to build mining and farming districts early.
+  deficit on day 1; the Industrialist has to build mining and farming districts early (its
+  capital has two more slots of each rural type, and the Scholar's two fewer).
+- The Industrialist's re-tooled capital keeps one city level and two foundry zones, so it starts
+  short of housing (−400 on a UNE start, −3 stability from overcrowding).
 - If a home system already holds a natural wormhole, the link may use that one.
 - The free pact is not tested in game (an AI stand-in cannot be made to sign a pact); only its
   condition is.

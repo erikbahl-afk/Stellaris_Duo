@@ -33,12 +33,16 @@
 
 # Day-1 setup (step 3), run once at pairing. Re-tool: the Scholar's capital swaps its rural
 # districts for urban ones and its industry zone for a consumer goods zone; the Industrialist's
-# capital swaps Archives for housing and its industry zone and Civilian Industries for a foundry.
+# capital swaps Archives for a second foundry, its industry zone and Civilian Industries for a
+# foundry, and every urban district level but one for a rural district.
 # Wormhole: links the two home systems, usable by the pair from day 1. Free pact: the pair's
 # defensive pact (formed by the players) costs no influence.
 @duo_switch_retool = 1
 @duo_switch_wormhole = 1
 @duo_switch_free_pact = 1
+# Rural district slots added to each capital at pairing (per type: generator, mining, farming).
+@duo_capital_rural_slots_industrialist = 2
+@duo_capital_rural_slots_scholar = -2
 
 # Influence is pooled like every other stockpiled resource, with no factor (decided 2026-12-03).
 

@@ -48,6 +48,18 @@ duo_pool_debt = {
 # Research block on the Industrialist (Parked item 9, option (c)): while it researches a tech that
 # is not one of its own options (the options drawn before the role popup, or one from an event),
 # research in that field makes no progress.
+# Planet modifiers on the two capitals (day-1 setup, OVERNIGHT unit 3.6): rural district slots.
+duo_capital_industrialist = {
+	district_generator_max_add = @duo_capital_rural_slots_industrialist
+	district_mining_max_add = @duo_capital_rural_slots_industrialist
+	district_farming_max_add = @duo_capital_rural_slots_industrialist
+}
+duo_capital_scholar = {
+	district_generator_max_add = @duo_capital_rural_slots_scholar
+	district_mining_max_add = @duo_capital_rural_slots_scholar
+	district_farming_max_add = @duo_capital_rural_slots_scholar
+}
+
 duo_research_block_physics = {
 	country_physics_tech_research_speed = @duo_research_block
 }

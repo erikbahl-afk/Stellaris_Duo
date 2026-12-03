@@ -5,6 +5,8 @@ namespace = duo_debug
 #   event duo_debug.1   pair with an AI stand-in; the player becomes the Scholar
 #   event duo_debug.2   pair with an AI stand-in; the player becomes the Industrialist
 #   event duo_debug.3   pair with an AI stand-in and show the role popup to the player
+#   event duo_debug.4   pair (the player becomes the Scholar) and run the self-test
+#   event duo_debug.5   pair (the player becomes the Industrialist) and run the self-test
 #   event duo_debug.10  print the pair's state to game.log
 # The stand-in is an AI empire of the same broad type, the nearest one if possible.
 
@@ -62,6 +64,23 @@ country_event = {
 		if = {
 			limit = { exists = event_target:duo_debug_standin }
 			duo_assign_self_scholar = yes
+			country_event = { id = duo_debug.20 }
+		}
+	}
+}
+
+# duo_debug.5  As duo_debug.4, but the player becomes the Industrialist (tests the Industrialist's
+# re-tool on a known capital; random AI stand-ins are often nomadic, with no city district).
+country_event = {
+	id = duo_debug.5
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = duo_roles_set } }
+	immediate = {
+		duo_debug_pick_standin = yes
+		if = {
+			limit = { exists = event_target:duo_debug_standin }
+			duo_assign_self_industrialist = yes
 			country_event = { id = duo_debug.20 }
 		}
 	}
@@ -159,6 +178,7 @@ country_event = {
 					limit = {
 						owner = { check_variable = { which = duo_rt_done value = 1 } }
 						owner = { check_variable = { which = duo_rt_swapped value > 0 } }
+						has_modifier = duo_capital_scholar
 						num_districts = { type = district_generator value = 0 }
 						num_districts = { type = district_mining value = 0 }
 						num_districts = { type = district_farming value = 0 }
@@ -178,7 +198,7 @@ country_event = {
 		}
 		# Re-tool, Industrialist: no Archives, a foundry zone, and Civilian Industries became a foundry.
 		event_target:duo_industrialist = {
-			log = "duo test retool: industrialist capital done=[This.duo_rt_done] factory=[This.duo_rt_factory]"
+			log = "duo test retool: industrialist capital done=[This.duo_rt_done] factory=[This.duo_rt_factory] urban_to_rural=[This.duo_rt_swapped]"
 			capital_scope = {
 				if = {
 					limit = {
@@ -192,8 +212,10 @@ country_event = {
 				else_if = {
 					limit = {
 						owner = { check_variable = { which = duo_rt_done value = 1 } }
+						owner = { check_variable = { which = duo_rt_swapped value > 0 } }
+						has_modifier = duo_capital_industrialist
 						num_zones = { type = zone_research_unity value = 0 }
-						num_zones = { type = zone_foundry value > 0 }
+						num_zones = { type = zone_foundry value > 1 }
 						NOT = { has_building = building_factory_1 }
 						OR = {
 							owner = { NOT = { check_variable = { which = duo_rt_factory value = 1 } } }
