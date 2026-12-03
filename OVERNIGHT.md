@@ -14,7 +14,7 @@ Set by the user on 2026-12-03.
 | Five-hour usage window | Never above 95%. No new work unit starts at 90% or above. |
 | Weekly usage | No weekly ceiling (the user's choice). Only the five-hour rule applies. |
 | Decisions | Where the table "What the hook check can still change" in `DESIGN.md` lists a fallback, take it. Where it says "comes back to the user", park the feature and build around it. Generated veto lists are used as they are and stay editable. |
-| Open design items | The user is answering the even-split question and the four assumptions awaiting confirmation. Until `DESIGN.md` records the answers, work on option (a) and the assumptions as written, and flag both in the report. |
+| Open design items | None. On 2026-12-03 the user chose option (a) for the even split and confirmed the four assumptions that followed round 8. `DESIGN.md` records both. |
 | Models | The main loop runs on the model the user selected for the session. File sweeps, table extraction and log triage go to subagents on the smallest model that can do the job, at medium or low effort (approved by the user). The most capable model is used only as a one-shot subagent, and only when a finding would overturn a decision in `DESIGN.md`, two cheaper reads disagree, or a bug has survived two fixes. At most three subagents run at once. |
 | Tests tonight | One client only. The partner empire is an AI stand-in reached through the debug pairing. Nothing about multiplayer sync is claimed from these runs. |
 
