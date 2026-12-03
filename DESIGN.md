@@ -1,7 +1,7 @@
 # Stellaris Duo — design spec
 
-- **Status:** pre-build interview, round 7 open (follow-ups on the division of resources and on interactions). No mod code yet; waiting on access to the game files.
-- **Last updated:** 2026-12-03, round 7 questions asked.
+- **Status:** pre-build interview, round 8 open (path-bound technologies and Cosmogenesis). No mod code yet; waiting on access to the game files.
+- **Last updated:** 2026-12-03, after round 7.
 - **Target game version:** Stellaris 4.6.x (4.6.1 is live as of 2026-12-02). The game version is pinned per campaign and the mod is updated between campaigns.
 - **DLC:** the host owns everything except Willpower.
 - **Other mods in the playset:** none.
@@ -15,10 +15,10 @@ Two human players run two separate empires that are permanently linked. They sha
 
 | Role | Makes |
 | --- | --- |
-| **Industrialist** | Basic resources (energy, minerals, food), rare resources (motes, gas, crystals), alloys |
+| **Industrialist** | Basic resources (energy, minerals, food), refined rare resources (motes, gas, crystals), alloys |
 | **Scholar** | Research, unity, consumer goods, trade |
 
-Everything either one makes goes to both. The Industrialist was called the Producer in rounds 1 to 4.
+Everything either one makes goes to both. Rare resources extracted from a deposit pay full in either empire (round 7). The Industrialist was called the Producer in rounds 1 to 4.
 
 ## Decisions
 
@@ -117,6 +117,18 @@ Everything either one makes goes to both. The Industrialist was called the Produ
 
 After round 6 the user asked whether two computers could be driven for testing, and what debugging would cost in plan usage. Both are answered in the test plan below.
 
+### Round 7
+
+| # | Topic | Decision |
+| --- | --- | --- |
+| 1 | Rare resources | Split by production method: extraction from a deposit pays full in either empire, refining from minerals is Industrialist only. |
+| 2 | Special projects | The Industrialist gets hidden project capacity equal to the Scholar's research output in each field. Technologies stay locked. |
+| 3 | Technologies neither can research | Not settled. The user wants the gated technologies looked at in detail, since some should stay with one empire (round 8). |
+| 4 | Influence | Stays pooled, with a factor in the tunables file. |
+| 5 | Naval capacity | Stays per empire. |
+| 6 | Tradition and edict costs | Stay vanilla, scaling with each empire's own size. |
+| 7 | Assumptions | Every assumption from the round 7 list and from the testing message is confirmed, except crisis perks: Cosmogenesis is to be looked at specifically (round 8). |
+
 ## Confirmed defaults
 
 - The pool syncs daily, not monthly.
@@ -155,13 +167,13 @@ After round 6 the user asked whether two computers could be driven for testing, 
 - A capital cannot be handed over.
 - Vanilla icons are reused. No custom art.
 - Console-only debug commands exist to pair with an AI, resync the pool, and print the ledger.
-- The tunables file holds the penalty size, the sync interval, the diplomatic weight factor, and on/off switches for the pact refund, the wormhole, research forwarding and the megastructure lock.
+- The tunables file holds the penalty size, the sync interval, the diplomatic weight factor, the influence factor, and on/off switches for the pact refund, the wormhole, research forwarding and the megastructure lock.
 - Both mods change the checksum. Achievements are off, and both players need identical files.
 - The spacing mod changes every galaxy size by the same rule, but only medium is tested.
 
-## Assumptions accepted without comment in round 6
+## Assumptions confirmed in round 7
 
-These were listed after round 5. The round 6 reply answered the open questions and did not veto them, so they are treated as accepted. Any of them can still be vetoed.
+The first group was listed after round 5. The second group was listed after round 6 and in round 7. The user confirmed all of them in the round 7 reply, apart from the crisis perks line.
 
 - **Workshop flow.** Two copies live on the uploader's machine: a dev folder for work in progress and a campaign folder that matches the Workshop item. The user uploads through the launcher, or says so each time. Visibility is set to unlisted on the Workshop page. The uploader does not subscribe to their own item; the partner does.
 - **No mid-campaign uploads.** Nothing is uploaded during a campaign unless both players agree. This is how Workshop distribution coexists with pinning.
@@ -172,7 +184,7 @@ These were listed after round 5. The round 6 reply answered the open questions a
 - **Displaced scientist.** When the Head of Industry seat replaces the Industrialist's Head of Research seat, its starting research head is released to the leader pool.
 - **Leader traits.** Leader traits are not changed.
 
-## New assumptions (awaiting confirmation)
+Second group:
 
 - **Test depth.** The standard tier in the test plan is the target.
 - **Two-client testing.** If the second computer exists when the build reaches step 6, sync tests run there. If not, they wait for a session with the partner.
@@ -185,12 +197,12 @@ These were listed after round 5. The round 6 reply answered the open questions a
 - **Pops.** There is no way to move pops between the two empires beyond what vanilla offers. A migration treaty costs what it costs in vanilla.
 - **Research queue.** The Scholar alone chooses what is researched for both. There is no request feature.
 - **Planet automation.** Automation is not taught about roles and may build out-of-role districts. The players use designations or turn it off.
-- **Crisis perks.** Becoming the crisis gets no handling. The players avoid it.
+- **Crisis perks.** Not confirmed. Cosmogenesis is looked at in round 8.
 - **Score and AI estimates.** Victory score and the AI's view of each empire's economy count the joint income twice. Only diplomatic weight is corrected.
 - **Offensive wars.** The partner joins an offensive war through the vanilla invitation. Nothing is automatic.
 - **First contact.** The two empires have communications with each other from day 1.
 
-## Rare resources (round 7, open)
+## Rare resources (decided in round 7)
 
 What the sources say about 4.3 and later, at medium confidence. They are search summaries of the 4.3 open beta notes from early 2026 and of fan guides for 4.5 and 4.6; the pages themselves could not be opened from the session.
 
@@ -204,7 +216,7 @@ Consequences for the pair:
 - Extraction lives on districts only the Industrialist builds, and the Industrialist holds most of the territory, so it makes most rare resources under any rule.
 - Under the current rule a deposit on a Scholar planet is close to dead: the unworked yield was cut in 4.3 and the jobs take the −90%. The only remedy is handing over the whole system.
 
-Proposal (question 1 below): split by production method, not by resource.
+Decided: split by production method, not by resource.
 
 | Source | Rule |
 | --- | --- |
@@ -214,6 +226,55 @@ Proposal (question 1 below): split by production method, not by resource.
 | Market, enclaves, events | Unchanged, into the pool. |
 
 If the game files cannot tell extraction jobs from refining jobs, every rare-resource job becomes neutral.
+
+## Path-bound technologies (round 8, open)
+
+Most of an ascension path sits in its tradition tree, and traditions were never shared (round 1). So a path is already mostly bound to the empire that took it. What is left is the technologies that only one empire is allowed to hold. The exact list is generated from the 4.6 files and shown for veto; the groups below are what is known now.
+
+| Group | What gates it | Known examples | Confidence |
+| --- | --- | --- | --- |
+| Ship type | Biological or mechanical ships, fixed at empire creation | Bioship growth techs and biological weapons | Medium to high (a 4.6 guide) |
+| Ascension path | The path's perk or tradition tree | Psionics past Psionic Theory; path techs of the genetic, cybernetic, synthetic and machine paths | Low to medium on which techs |
+| Crisis path | The crisis perk and level | Cosmogenesis level techs, fallen empire buildings and ships, Applied Infinity Thesis, Nascent Universes | Medium |
+| Origin, civic, species | The matching pick | A handful, plus starting techs | Medium |
+| Territory and encounters | What an empire owns or has met | Mega-engineering, leviathan and enclave techs | Not a real gate: the Scholar can hold these, and the tech-draw rule already covers them |
+
+Entry techs such as Psionic Theory or Synthetic Workers are ordinary research and are mirrored like any other.
+
+Proposal (questions 1 and 2 below):
+
+- **Receiving.** A tech passes to the partner only if the partner meets that tech's own conditions in the game files. Two empires on the same path share its techs; on different paths each keeps its own.
+- **Researching.** The Scholar researches its own path techs normally. The Industrialist's path techs, and nothing else, appear in its research screen, and it researches them with the project capacity from round 7. This replaces the hidden timer offered in round 7.
+- **Overrides.** The tunables file carries two lists for single techs: always share and never share.
+- **Ship type.** Both players pick the same ship type, as they do the same broad empire type. Otherwise the Industrialist's whole ship line would be path-bound.
+
+## Cosmogenesis (round 8, open)
+
+What the sources say, at medium confidence. They are search summaries of the Paradox wiki, the 2024 developer diary and player reports. The game version behind each is unclear, and the wiki now files crisis paths under "Ambition", so 4.6 may have changed the framing.
+
+- It is an ascension perk with five levels. It cannot be taken by a subject, the Custodian or the Emperor, and the last level requires independence.
+- Progress needs Advanced Logic, which comes from research and crisis objectives, and a series of very expensive technologies.
+- Its unlocks arrive as research options: fallen empire buildings (Sky Dome, Justice Complex and Shrinkspace Depot at level 1), battlecruisers at level 3, later Applied Infinity Thesis and Nascent Universes.
+- The Synaptic Lathe is its megastructure. It makes research and burns out the pops working in it.
+- At the top level every fallen empire declares total war on the crisis empire, and other empires' opinion of it drops by 200.
+- The ending: the Horizon Needle takes on every colony and the capital and dives into a black hole. The empire is gone and the game reports a victory.
+
+What that means for the pair:
+
+- Only the Scholar can drive it. It runs on research, which the Industrialist does not have.
+- The Synaptic Lathe is already Scholar only in the megastructure lock, and Advanced Logic is a crisis currency and stays out of the pool.
+- The level techs occupy the pair's only research queue, so the Industrialist's techs wait.
+- Under the path-bound rule the building and ship unlocks stay with the Scholar. Fallen empire buildings that make basic resources or alloys would be out of role there, and the ships would be built under the Scholar's small naval capacity.
+- The fallen empires' total war reaches the Industrialist through the defensive pact.
+- The Lathe is fed with pops, and the Industrialist is the one that conquers them. With no pop transfer, a conquered system is handed over, its pops are resettled, and the system can be handed back.
+- The ending removes the Scholar, which ends the pair.
+
+## New assumptions (awaiting confirmation)
+
+- **Path-tech list.** The list of path-bound technologies is generated from the game files and shown for veto before the build.
+- **Feeding the Lathe.** Pops reach the Scholar's Synaptic Lathe by handing over a system. No pop transfer is added for it.
+- **Fallen empire war.** The total war that Cosmogenesis triggers gets no handling. The pact pulls the Industrialist in.
+- **Other crisis perks.** Galactic Nemesis and any other crisis perk get no handling, and the players avoid them.
 
 ## Megastructure lock
 
@@ -255,7 +316,7 @@ The cases below are not choices, so they need a rule.
 | Research and economy modifiers picked up from events, relic passives and enclaves | Either | Copied to the partner so they land where the stat lives (round 6). |
 | Tech options drawn from the Scholar's situation only | The pair | Offer the Scholar techs the Industrialist qualifies for. |
 | Empire size raising tech cost | Industrialist | Accepted: the Industrialist sprawls for free. |
-| Research screen | Industrialist | Stays empty. |
+| Research screen | Industrialist | Stays empty, unless round 8 adds path-bound technologies to it. |
 | Trade policy | Industrialist | Locked to "handled by partner". |
 
 Council facts, from 2023 developer material and unverified for 4.6: the Head of Research gives 2% research speed per level, an empty seat costs 25% research speed, and with Galactic Paragons the default seats can be swapped out.
@@ -402,6 +463,7 @@ Known limits:
 - Block the Industrialist from researching technologies, for example by reducing its research alternatives to zero.
 - The Industrialist probably still needs some hidden research capacity, because special projects are tied to a research department.
 - The Industrialist's research income is forwarded to the Scholar as a budget line.
+- Project capacity (round 7): the Industrialist carries a research line equal to the Scholar's own output in each field. With technologies locked it can only be spent on special projects. Each side's own output is read net of the line injected from the other, so the two lines cannot feed each other.
 - Research options are forwarded by polling a tech list generated from the game files: for each tech the Industrialist has as an option and the Scholar lacks, add it to the Scholar with `add_research_option`.
 - `add_research_option` is reported to fail when the empire is not allowed to research the tech. The same-type pairing rule removes most of this problem; the tech files should still be scanned for gates that can differ inside one empire type, and for gates that depend on territory.
 
@@ -455,6 +517,9 @@ Known limits:
 - Whether extraction jobs and refining jobs for rare resources have separate job categories, and whether refinery buildings still exist in 4.6
 - How empire size scales tradition and edict costs in 4.6
 - A flat influence income modifier at country level
+- Whether a permanent research option still appears when the number of research alternatives is zero
+- Which technologies are gated by ship type, ascension path, crisis path, origin, civic or species, and a way to test those gates for a given empire
+- Whether Cosmogenesis buildings and ships check the technology, the perk or the crisis level, and whether fallen empire buildings produce through jobs
 
 ## Companion mod: even empire spacing
 
@@ -477,16 +542,16 @@ The request: spread every empire, fallen empire and marauder evenly at galaxy cr
 - **Knowledge gap.** Scripting details here are from knowledge of the game up to about 4.2. Patches 4.3 to 4.6 changed the economy, pops, factions and ideologies. 4.3 also moved rare-resource production into district specializations and overhauled naval capacity (ship sizes about five times larger, base capacity 50, anchorages with trade upkeep); these points come from search summaries at medium confidence.
 - **Test automation.** Desktop control of the game, launching it without the launcher, and coordination between two sessions are all unverified.
 
-## Open questions (round 7)
+## Open questions (round 8)
 
-Round 6 answered the previous set, all with option A. The recommended option is marked in each question below. None of them blocks the hook check.
+Round 7 settled rare resources, special projects, influence, naval capacity and tradition costs. The recommended option is marked in each question below. None of them blocks the hook check.
 
-1. **Rare resources.** (a) Split by production method as proposed above, recommended. (b) Neutral: no penalty on any rare-resource job. (c) Keep them Industrialist only; Scholar-side deposits are handed over or wasted.
-2. **Special projects in the Industrialist.** Projects with a research cost are tied to a research department, and the Industrialist has almost no research of its own. (a) The Industrialist gets hidden project capacity equal to the Scholar's research output in each field, with technologies still locked, recommended. (b) Projects run on the Industrialist's own leftover research and can take decades. (c) No handling.
-3. **Technologies neither empire can research.** The Industrialist may qualify for a tech the Scholar is not allowed to hold, for example one gated by an ascension path. (a) A hidden timer runs at the Scholar's research rate in that field and grants the tech to both when it reaches the tech's cost, recommended. (b) Granted to both at once. (c) Lost; the players avoid such picks.
-4. **Influence.** Two influence incomes fund one expanding empire, which roughly doubles the early outpost pace. (a) Keep it pooled, with a factor in the tunables file, recommended. (b) Pool it but remove the Scholar's base income. (c) Take influence out of the pool.
-5. **Naval capacity.** It is per empire, so a compact Scholar has a small fleet, which sits badly with "both field full fleets". (a) Leave it: the Industrialist is the muscle, and the Scholar goes over capacity at the pool's expense if it wants more, recommended. (b) Split the pair's combined capacity evenly. (c) Give each empire the combined total.
-6. **Tradition and edict costs.** Unity is pooled but these costs scale with each empire's own size, so the pair's unity goes furthest in the Scholar. (a) Leave it as the remaining price of sprawl, recommended. (b) Both pay at the pair's average size. (c) Both pay at the Scholar's size.
+1. **Path-bound technologies.** (a) The game's own gate decides who receives a tech, and the Industrialist researches its own path techs in its research screen with the round 7 project capacity, recommended. (b) The same gate, but the Industrialist's path techs arrive by hidden timer. (c) Everything is mirrored regardless of path. (d) The Industrialist's path techs are lost.
+2. **Ship type.** (a) Both players pick the same ship type, with a warning on a mismatch, recommended. (b) No rule; the Industrialist researches its own ship line under 1a.
+3. **Starting techs from origins and civics.** (a) Mirrored on day 1 as now, a small double benefit, recommended. (b) Not mirrored.
+4. **Who may go Cosmogenesis.** (a) The Scholar only, by agreement, with crisis techs left out of the Industrialist's research exception, recommended. (b) Either. (c) Neither.
+5. **Cosmogenesis unlocks.** (a) The fallen empire building and ship unlocks are shared with the Industrialist if the files allow it, so the Scholar climbs the levels and the Industrialist builds, recommended. (b) They stay with the Scholar like any path tech.
+6. **Cosmogenesis ending.** (a) Launching the Horizon Needle is the end of the campaign, with no handling, recommended. (b) Something else.
 
 ## Needed from the user before the build
 
