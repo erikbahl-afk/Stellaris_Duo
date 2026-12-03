@@ -1,6 +1,6 @@
 # Stellaris Duo — design spec
 
-- **Status:** pre-build interview finished (rounds 1 to 8). No open questions. Nothing here is verified against the 4.6 files yet. No mod code yet; waiting on access to the game files.
+- **Status:** pre-build interview finished (rounds 1 to 8). No open questions. Two assumptions from a later request await confirmation. Nothing here is verified against the 4.6 files yet. No mod code yet; waiting on access to the game files.
 - **Last updated:** 2026-12-03, after round 8.
 - **Target game version:** Stellaris 4.6.x (4.6.1 is live as of 2026-12-02). The game version is pinned per campaign and the mod is updated between campaigns.
 - **DLC:** the host owns everything except Willpower.
@@ -138,6 +138,8 @@ After round 6 the user asked whether two computers could be driven for testing, 
 | 3 | Starting techs from origins and civics | Mirrored on day 1. |
 | 4 to 6 | Cosmogenesis | Left out of the first version. The three questions about it are dropped. |
 | 7 | Assumptions | Every assumption listed in round 8 is confirmed. |
+
+After round 8 the user asked for one more check once the files are available: that trade from branch offices still arrives as trade and is not converted by the trade policy. See the trade policy section.
 
 ## Confirmed defaults
 
@@ -310,7 +312,7 @@ What it would mean for a pair:
 
 ## Assumptions confirmed in round 8
 
-The user confirmed all of these in the round 8 reply. No assumption is waiting for an answer.
+The user confirmed all of these in the round 8 reply.
 
 - **Bound-tech table.** The table of bound technologies is generated from the game files and shown for veto before the build.
 - **Binding rule.** A chosen path binds, situation does not, and chains follow, as set out in the path-bound section.
@@ -319,6 +321,13 @@ The user confirmed all of these in the round 8 reply. No assumption is waiting f
 - **The Industrialist's bound techs.** They are offered as soon as the Industrialist qualifies, cost what vanilla charges at its own size, and run beside the Scholar's queue.
 - **Crisis perks.** No crisis perk is handled in the first version: Cosmogenesis, Galactic Nemesis or any other. The players do not take one in a Duo campaign, and the mod does not block them. A campaign where one is taken anyway is untested.
 - **Everything else is vanilla.** Anything this spec does not mention behaves as vanilla does for two separate empires in a defensive pact. Examples: Galactic Community votes, the Custodian and the Imperium, subjects, espionage, war goals and claims.
+
+## New assumptions (awaiting confirmation)
+
+Both come from the branch office check the user asked for after round 8.
+
+- **Conversion follows vanilla.** Trade that vanilla leaves unconverted, such as branch office trade if the check confirms it, stays unconverted in the pair, whichever empire holds the branch offices. Only trade that vanilla would convert goes through the Scholar's policy.
+- **Branch office income and roles.** Income from branch offices and their corporate buildings is not pop job output, so it takes no role penalty in either empire. A megacorp's own trade jobs are pop jobs and take the penalty in the Industrialist.
 
 ## Megastructure lock
 
@@ -342,6 +351,10 @@ The Synaptic Lathe is classified by the same rule, but Cosmogenesis itself is no
 What the sources say about 4.x, at medium confidence: a trade policy converts half of an empire's net trade into other resources and leaves the other half as trade. Wealth Creation gives energy, Consumer Benefits gives consumer goods, Marketplace of Ideas gives unity, Trade League gives a mix, and Mutual Aid includes minerals and food.
 
 Conversion is worked out per empire from its own net trade, so with joint books both empires would convert the same trade. The pair therefore has one policy, set by the Scholar, and the Industrialist's conversion is switched off.
+
+**Branch offices.** The user reports that trade from branch offices is not converted by the policy and arrives as trade. Public sources neither confirm nor contradict this (searched 2026-12-03). The 4.0 developer diary, written before release, says only that half of net trade after logistical upkeep is converted, and that trade which would overflow storage is converted as well. The hook check tests both points on 4.6. If the files do not settle them, they become in-game tests with a megacorp save during the treasury step.
+
+The pair follows vanilla here (an assumption, awaiting confirmation). Trade that vanilla leaves unconverted stays unconverted in the pair, whichever empire holds the branch offices. If 4.6 turns out to convert branch office trade, it is converted like any other trade and the user is told.
 
 ## Handover
 
@@ -496,7 +509,7 @@ A negative `P` is shared debt. Both stockpiles sit at zero until joint income re
 
 **Fallback.** If the budget line cannot be built, the ledger runs alone (`D` is zero) and a separate panel shows the joint net.
 
-**Trade is a special case.** Policy conversion acts on net trade, so the budget line for trade has to account for it. The Industrialist is given a no-conversion policy. The exact handling depends on whether the engine reports net trade before or after conversion.
+**Trade is a special case.** Policy conversion acts on net trade, so the budget line for trade has to account for it. The Industrialist is given a no-conversion policy. The exact handling depends on whether the engine reports net trade before or after conversion. If the engine exempts some trade from conversion, as the user reports for branch offices, the mod has to read the two kinds apart: the Industrialist's exempt trade reaches the pool unconverted, and its convertible trade is converted once, at the Scholar's policy.
 
 Known limits:
 
@@ -552,6 +565,8 @@ Known limits:
 - How special projects consume research in 4.6
 - `spawn_natural_wormhole`, wormhole linking, and `common/bypass` definitions
 - Which jobs and pop categories produce trade in 4.6, and how `common/trade_conversions` works
+- Whether trade from branch offices bypasses policy conversion and arrives as trade, and how the engine tells that trade apart from convertible trade (requested by the user after round 8)
+- Whether trade income above the storage cap is converted through the policy, and what happens to it under a no-conversion policy
 - Whether a planet transferred by script stays with its new owner when the starbase belongs to someone else, and how to transfer a whole system
 - An effect that forms a defensive pact, and the pact's upkeep value
 - `diplo_weight_economy_mult`, and how economic relative power is computed
@@ -611,6 +626,7 @@ Every decision in this spec was made without the 4.6 files. The points below dep
 | Forwarding lump-sum research from the Industrialist | Reading research stockpiles | Those points are lost. |
 | Even spacing of fallen empires and marauders | Placement settings in the map files | The spacing mod covers regular empires only (round 4). |
 | Halving economy-based power as the AI sees it | A modifier for it | It stays inflated. Diplomatic weight is still corrected. |
+| Branch office trade arriving unconverted | 4.6 exempting it from policy conversion, in a way script can tell apart | If 4.6 converts it, it is converted like any other trade and the user is told. If script cannot tell it apart, it comes back to the user. |
 
 ## Open questions
 
