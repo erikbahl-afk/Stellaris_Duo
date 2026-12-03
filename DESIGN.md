@@ -1,6 +1,6 @@
 # Stellaris Duo — design spec
 
-- **Status:** pre-build interview finished (rounds 1 to 8). No open questions. Two assumptions from a later request await confirmation. Nothing here is verified against the 4.6 files yet. No mod code yet; waiting on access to the game files.
+- **Status:** pre-build interview finished (rounds 1 to 8), with two follow-ups since. One question is open (whether an even split of planets and pops should be viable) and three assumptions await confirmation. Nothing here is verified against the 4.6 files yet. No mod code yet; waiting on access to the game files.
 - **Last updated:** 2026-12-03, after round 8.
 - **Target game version:** Stellaris 4.6.x (4.6.1 is live as of 2026-12-02). The game version is pinned per campaign and the mod is updated between campaigns.
 - **DLC:** the host owns everything except Willpower.
@@ -140,6 +140,8 @@ After round 6 the user asked whether two computers could be driven for testing, 
 | 7 | Assumptions | Every assumption listed in round 8 is confirmed. |
 
 After round 8 the user asked for one more check once the files are available: that trade from branch offices still arrives as trade and is not converted by the trade policy. See the trade policy section.
+
+The user then asked who falls behind if both players hold the same number of planets and pops, and how Arc Furnaces and megastructures change that. See the role balance section.
 
 ## Confirmed defaults
 
@@ -324,10 +326,11 @@ The user confirmed all of these in the round 8 reply.
 
 ## New assumptions (awaiting confirmation)
 
-Both come from the branch office check the user asked for after round 8.
+The first two come from the branch office check the user asked for after round 8. The third comes from the role balance analysis.
 
 - **Conversion follows vanilla.** Trade that vanilla leaves unconverted, such as branch office trade if the check confirms it, stays unconverted in the pair, whichever empire holds the branch offices. Only trade that vanilla would convert goes through the Scholar's policy.
 - **Branch office income and roles.** Income from branch offices and their corporate buildings is not pop job output, so it takes no role penalty in either empire. A megacorp's own trade jobs are pop jobs and take the penalty in the Industrialist.
+- **Balance levers wait for numbers.** The hook check produces the role balance sheet. No balancing lever is added to the mod before that, and the day-1 gap comes back to the user with its size and the options.
 
 ## Megastructure lock
 
@@ -345,6 +348,57 @@ The rule: a megastructure is locked to a role when its main output is one of tha
 | | | Grand Archive |
 
 The Synaptic Lathe is classified by the same rule, but Cosmogenesis itself is not handled in the first version.
+
+## Role balance (analysis after round 8)
+
+The question: if both players hold the same number of planets and pops, who falls behind, and how do Arc Furnaces and megastructures change it?
+
+The answer: the Industrialist is the bottleneck at an even split, from day 1 until about mid-game, and megastructures reverse that. The direction is at medium confidence. The numbers are a rough model built on job values from before 4.0 and are at low confidence, because 4.3 rebased the economy. The balance sheet below replaces them once the files are available.
+
+### Why the Industrialist falls behind
+
+- **Its output is upkeep for both empires.** Food for every pop, energy for every building and both fleets, minerals for the Scholar's consumer goods and for alloys. A shortfall is a deficit for both. Research and unity have no floor: a shortfall there only means slower progress. The Scholar's floors are consumer goods for both empires and enough trade for logistics.
+- **Half the resource districts are dead.** Mining, generator and farming districts are capped by planet features. At an even planet split, the ones on the Scholar's planets run at −90%, so the pair lives on half its natural capacity. The Scholar's jobs are city jobs with no such cap.
+- **Day 1 is an even split.** Both players have one planet, and the re-tool removes the Scholar's basic districts, so the pair starts below break-even on basic resources. 4.x softens this: a 4.0 developer update gave each homeworld 2,000 extra pops, mostly idle Civilians, so the Industrialist can staff new districts quickly. District slots, build cost and the pooled starting stockpiles decide how long the squeeze lasts.
+
+### Rough break-even
+
+Industrialist working pops needed per Scholar pop, with the Scholar running about 45% researchers:
+
+| Phase | Ratio | Notes |
+| --- | --- | --- |
+| Early, base job output | About 2 or more | At base output, basic upkeep for two empires takes about all of one empire's pops, before any alloys. |
+| Mid, about +50% basic output plus orbital stations | About 1 | 4.3 cut output bonuses, so this point probably comes later than it used to. |
+| Late, with a Dyson Sphere and a Matter Decompressor | Well under 1 | The Industrialist's spare pops go to alloys. |
+
+The Scholar is never the one that cannot keep up. In the worst case it has more pops than the pair can afford to put into research.
+
+### Arc Furnaces and megastructures
+
+From the 3.12 developer diary and older sources. The 4.6 numbers, costs and build limits are unknown.
+
+- **Arc Furnace.** Each stage adds deposits to every planet and asteroid in its system. Stations work them, not pops. It covers minerals and alloys, the Industrialist's two largest pop sinks. In 3.12 an empire could build five in total, or six with the Arc Welders origin.
+- **Dyson Swarm.** It multiplies its star's own deposit, up to 30 times, and can later become a Dyson Sphere.
+- **Dyson Sphere and Matter Decompressor.** Older versions paid thousands of energy and minerals a month (4,000 energy at the last Dyson Sphere stage in a 2019 developer diary).
+- **Science Nexus and Mega Art Installation.** They add research and unity. They do nothing for the Scholar's floors.
+- **Net effect.** Megastructures only ever relieve the Industrialist's floors. They move the pair from "the Industrialist is the bottleneck" to "the Industrialist has slack". They cost alloys and influence up front, both from the pool.
+
+### Consequences
+
+- An even split is the wrong target. A working shape is roughly two Industrialist planets for each Scholar planet early, drifting toward even by mid-game (low confidence).
+- Kilostructure sites belong inside the Industrialist's borders. The megastructure lock stops the Scholar from building on them, and a system with no colony cannot be handed over in v1.
+- Megastructure perks are per empire. The Industrialist needs Galactic Wonders itself, and techs that hang off that perk are bound to it under the round 8 rule.
+- Relief already in the design: policy conversion of the Scholar's trade into basic resources, unpenalized stations and starbases in both empires, handover, and a vanilla migration treaty.
+
+### Balance sheet (hook check deliverable)
+
+Computed from the 4.6 job, district and megastructure files:
+
+- the break-even pop ratio on day 1 after the re-tool, and at +25%, +50% and +100% basic output
+- the same with each Arc Furnace, Dyson Swarm, Dyson Sphere and Matter Decompressor stage
+- a day-1 dry run: whether the starting stockpiles and Civilians bridge the gap, and for how long
+
+No balancing lever is added before these numbers exist (an assumption, awaiting confirmation).
 
 ## Trade policy
 
@@ -404,7 +458,7 @@ The modifier copy works by presence, not duration: each month, if one empire has
 
 | Step | Contents |
 | --- | --- |
-| 0. Hook check | Read the game files and confirm every script hook listed below. Report what is impossible and revise this spec. No gameplay yet. |
+| 0. Hook check | Read the game files and confirm every script hook listed below. Report what is impossible and revise this spec. Compute the role balance sheet. No gameplay yet. |
 | 1. Core link | Pairing, day-1 role popup, −90% penalties, research lock, tech mirror with binding, the Industrialist's bound techs, research forwarding. |
 | 2. Treasury | Mirrored pool and overdraft first, then the joint income line, then the trade special case. |
 | 3. Day-1 setup | Homeworld re-tool, wormhole, free pact. |
@@ -567,6 +621,7 @@ Known limits:
 - Which jobs and pop categories produce trade in 4.6, and how `common/trade_conversions` works
 - Whether trade from branch offices bypasses policy conversion and arrives as trade, and how the engine tells that trade apart from convertible trade (requested by the user after round 8)
 - Whether trade income above the storage cap is converted through the policy, and what happens to it under a no-conversion policy
+- For the role balance sheet: job outputs and upkeeps, the starting homeworld's jobs and Civilians, district caps, and the outputs, costs and build limits of Arc Furnaces, Dyson Swarms, Dyson Spheres and Matter Decompressors
 - Whether a planet transferred by script stays with its new owner when the starbase belongs to someone else, and how to transfer a whole system
 - An effect that forms a defensive pact, and the pact's upkeep value
 - `diplo_weight_economy_mult`, and how economic relative power is computed
@@ -606,6 +661,7 @@ The request: spread every empire, fallen empire and marauder evenly at galaxy cr
 - **Multiplayer stability.** 4.5.4 (2026-11-11) was mostly desync fixes and the 4.6 dev diaries are still about multiplayer stability. Engine desyncs will be hard to tell apart from mod desyncs.
 - **Knowledge gap.** Scripting details here are from knowledge of the game up to about 4.2. Patches 4.3 to 4.6 changed the economy, pops, factions and ideologies. 4.3 also moved rare-resource production into district specializations and overhauled naval capacity (ship sizes about five times larger, base capacity 50, anchorages with trade upkeep); these points come from search summaries at medium confidence.
 - **Test automation.** Desktop control of the game, launching it without the launcher, and coordination between two sessions are all unverified.
+- **Early-game load.** At an even split of planets and pops the Industrialist cannot carry basic upkeep for both empires, and day 1 is an even split. See the role balance section.
 - **Tech binding.** The table of bound technologies is built by reading conditions out of the tech files. Requirements written as draw weights are easy to misread, so the table needs a manual pass after every patch.
 
 ## What the hook check can still change
@@ -626,11 +682,16 @@ Every decision in this spec was made without the 4.6 files. The points below dep
 | Forwarding lump-sum research from the Industrialist | Reading research stockpiles | Those points are lost. |
 | Even spacing of fallen empires and marauders | Placement settings in the map files | The spacing mod covers regular empires only (round 4). |
 | Halving economy-based power as the AI sees it | A modifier for it | It stays inflated. Diplomatic weight is still corrected. |
+| A survivable day 1 | Starting stockpiles and Civilians bridging the gap in basic resources after the re-tool | Comes back to the user with the size of the gap and the options. |
 | Branch office trade arriving unconverted | 4.6 exempting it from policy conversion, in a way script can tell apart | If 4.6 converts it, it is converted like any other trade and the user is told. If script cannot tell it apart, it comes back to the user. |
 
 ## Open questions
 
-None. Rounds 1 to 8 settled everything that can be decided without the game files.
+Rounds 1 to 8 settled everything else that can be decided without the game files. One question came out of the role balance analysis.
+
+1. **Even split.** Should two empires with the same number of planets and pops be able to hold up both ends?
+   - (a) No. The uneven shape is intended: the Industrialist is the larger empire. The mod only has to make day 1 survivable. Recommended.
+   - (b) Yes. The roles are rebalanced until equal-size empires hold. That reopens earlier decisions. The likely levers are an output bonus on the Industrialist's basic jobs (round 2 chose penalties only) or a softer penalty on basic resources in the Scholar (round 2 chose −90%).
 
 ## Needed from the user before the build
 
