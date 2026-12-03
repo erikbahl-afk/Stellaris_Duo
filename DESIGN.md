@@ -1,7 +1,7 @@
 # Stellaris Duo — design spec
 
-- **Status:** pre-build interview complete as far as it can go without the game files. No mod code yet; waiting on access to the game files.
-- **Last updated:** 2026-12-03, after interview round 6 and the testing and usage questions.
+- **Status:** pre-build interview, round 7 open (follow-ups on the division of resources and on interactions). No mod code yet; waiting on access to the game files.
+- **Last updated:** 2026-12-03, round 7 questions asked.
 - **Target game version:** Stellaris 4.6.x (4.6.1 is live as of 2026-12-02). The game version is pinned per campaign and the mod is updated between campaigns.
 - **DLC:** the host owns everything except Willpower.
 - **Other mods in the playset:** none.
@@ -181,6 +181,39 @@ These were listed after round 5. The round 6 reply answered the open questions a
 - **Same operating system.** Both players and both test computers are assumed to run the same operating system. Mixed pairs are a reported desync risk and would need a matching test machine.
 - **Usage ceiling.** If a plan limit is reached, work pauses until it resets. Paid overflow is not assumed.
 - **Model routing.** The most capable model handles design, ledger logic and root-causing. Cheaper models handle file sweeps, log triage and test driving.
+- **Starbase output.** Starbase modules and buildings that make a role resource (hydroponics, trade hubs, refineries) stay unpenalized in both empires. They are not pop jobs, the volumes are small, and penalizing them would mean more vanilla overrides.
+- **Pops.** There is no way to move pops between the two empires beyond what vanilla offers. A migration treaty costs what it costs in vanilla.
+- **Research queue.** The Scholar alone chooses what is researched for both. There is no request feature.
+- **Planet automation.** Automation is not taught about roles and may build out-of-role districts. The players use designations or turn it off.
+- **Crisis perks.** Becoming the crisis gets no handling. The players avoid it.
+- **Score and AI estimates.** Victory score and the AI's view of each empire's economy count the joint income twice. Only diplomatic weight is corrected.
+- **Offensive wars.** The partner joins an offensive war through the vanilla invitation. Nothing is automatic.
+- **First contact.** The two empires have communications with each other from day 1.
+
+## Rare resources (round 7, open)
+
+What the sources say about 4.3 and later, at medium confidence. They are search summaries of the 4.3 open beta notes from early 2026 and of fan guides for 4.5 and 4.6; the pages themselves could not be opened from the session.
+
+- 4.3 moved most production of motes, gas and crystals into district specializations, and sharply cut what a deposit yields when no specialization is built.
+- On planets the extraction specializations sit on the basic-resource districts: crystals on mining, motes on generator, gas on agriculture. On habitats they sit on the mining and reactor districts. Each needs a matching deposit and its technology.
+- Orbital deposits are worked by mining stations, which the mod never penalizes.
+- Refinery buildings that turn minerals into rare resources existed up to 4.2. Whether they survive in 4.6 is unverified.
+
+Consequences for the pair:
+
+- Extraction lives on districts only the Industrialist builds, and the Industrialist holds most of the territory, so it makes most rare resources under any rule.
+- Under the current rule a deposit on a Scholar planet is close to dead: the unworked yield was cut in 4.3 and the jobs take the −90%. The only remedy is handing over the whole system.
+
+Proposal (question 1 below): split by production method, not by resource.
+
+| Source | Rule |
+| --- | --- |
+| Orbital deposits | Full output in either empire, as now. |
+| Extraction from a planet or habitat deposit | Full output in either empire. It is bound to where the map put the deposit, like zro and dark matter. |
+| Refining from minerals, if 4.6 still has it | Industrialist only. It can be built anywhere and scaled, so it is the part worth specializing. |
+| Market, enclaves, events | Unchanged, into the pool. |
+
+If the game files cannot tell extraction jobs from refining jobs, every rare-resource job becomes neutral.
 
 ## Megastructure lock
 
@@ -416,6 +449,12 @@ Known limits:
 - Council position definitions, whether default seats can be swapped in 4.6, and the gestalt equivalents
 - Per-resource job output modifiers and how they stack with job-specific ones
 - Cluster settings in `map/setup_scenarios`, and any defines for fallen empire and marauder placement
+- How a special project with a research cost progresses, and whether it pauses technology research in that field
+- A trigger that tells whether an empire is allowed to research a given technology
+- Reading and adding naval capacity, and whether its sources in 4.6 are flat values or multipliers
+- Whether extraction jobs and refining jobs for rare resources have separate job categories, and whether refinery buildings still exist in 4.6
+- How empire size scales tradition and edict costs in 4.6
+- A flat influence income modifier at country level
 
 ## Companion mod: even empire spacing
 
@@ -435,12 +474,19 @@ The request: spread every empire, fallen empire and marauder evenly at galaxy cr
 - **AI on a dropped empire.** The engine hands a dropped player's empire to the AI, which can spend the pool. The players pause instead.
 - **Workshop updates.** A Workshop item updates on both machines as soon as it is uploaded, so an upload during a campaign can break it.
 - **Multiplayer stability.** 4.5.4 (2026-11-11) was mostly desync fixes and the 4.6 dev diaries are still about multiplayer stability. Engine desyncs will be hard to tell apart from mod desyncs.
-- **Knowledge gap.** Scripting details here are from knowledge of the game up to about 4.2. Patches 4.3 to 4.6 changed the economy, pops, factions and ideologies.
+- **Knowledge gap.** Scripting details here are from knowledge of the game up to about 4.2. Patches 4.3 to 4.6 changed the economy, pops, factions and ideologies. 4.3 also moved rare-resource production into district specializations and overhauled naval capacity (ship sizes about five times larger, base capacity 50, anchorages with trade upkeep); these points come from search summaries at medium confidence.
 - **Test automation.** Desktop control of the game, launching it without the launcher, and coordination between two sessions are all unverified.
 
-## Open questions
+## Open questions (round 7)
 
-None. Round 6 answered the last set, all with option A. What remains needs the game files.
+Round 6 answered the previous set, all with option A. The recommended option is marked in each question below. None of them blocks the hook check.
+
+1. **Rare resources.** (a) Split by production method as proposed above, recommended. (b) Neutral: no penalty on any rare-resource job. (c) Keep them Industrialist only; Scholar-side deposits are handed over or wasted.
+2. **Special projects in the Industrialist.** Projects with a research cost are tied to a research department, and the Industrialist has almost no research of its own. (a) The Industrialist gets hidden project capacity equal to the Scholar's research output in each field, with technologies still locked, recommended. (b) Projects run on the Industrialist's own leftover research and can take decades. (c) No handling.
+3. **Technologies neither empire can research.** The Industrialist may qualify for a tech the Scholar is not allowed to hold, for example one gated by an ascension path. (a) A hidden timer runs at the Scholar's research rate in that field and grants the tech to both when it reaches the tech's cost, recommended. (b) Granted to both at once. (c) Lost; the players avoid such picks.
+4. **Influence.** Two influence incomes fund one expanding empire, which roughly doubles the early outpost pace. (a) Keep it pooled, with a factor in the tunables file, recommended. (b) Pool it but remove the Scholar's base income. (c) Take influence out of the pool.
+5. **Naval capacity.** It is per empire, so a compact Scholar has a small fleet, which sits badly with "both field full fleets". (a) Leave it: the Industrialist is the muscle, and the Scholar goes over capacity at the pool's expense if it wants more, recommended. (b) Split the pair's combined capacity evenly. (c) Give each empire the combined total.
+6. **Tradition and edict costs.** Unity is pooled but these costs scale with each empire's own size, so the pair's unity goes furthest in the Scholar. (a) Leave it as the remaining price of sprawl, recommended. (b) Both pay at the pair's average size. (c) Both pay at the Scholar's size.
 
 ## Needed from the user before the build
 
