@@ -1,0 +1,41 @@
+# =====================================================================
+#  STELLARIS DUO - TUNABLES
+#  Every number and switch the players may want to change lives here.
+#  Switches: 1 = on, 0 = off.
+# =====================================================================
+
+# Out-of-role penalty on pop job output (round 1: -90%).
+@duo_penalty = -0.9
+# Exemption that cancels the penalty for one job category (ruler-job unity, round 6).
+# Keep it equal to minus @duo_penalty.
+@duo_penalty_exemption = 0.9
+
+# Research alternatives taken from the Industrialist (the research lock). Any value of
+# -3 or lower leaves zero new options per draw (probe 2026-12-03).
+@duo_tech_alternatives_lock = -20
+
+# Research forwarding: each empire receives the partner's own research output as a
+# budget line, refreshed monthly (round 2 item 7, round 7 item 2).
+@duo_switch_research_forwarding = 1
+
+# Shared treasury (step 2). The pool keeps both stockpiles equal with a daily sync; the
+# budget line pays each empire its partner's net income, so both top bars show the joint
+# net. Trade forwarding moves the Industrialist's trade to the Scholar, whose policy converts
+# it once. The budget line and trade forwarding need the pool.
+@duo_switch_pool = 1
+@duo_switch_budget_line = 1
+@duo_switch_trade_forwarding = 1
+
+# Day-1 setup (step 3), run once at pairing. Re-tool: the Scholar's capital swaps its rural
+# districts for urban ones and its industry zone for a consumer goods zone; the Industrialist's
+# capital swaps Archives for housing and its industry zone and Civilian Industries for a foundry.
+# Wormhole: links the two home systems, usable by the pair from day 1. Free pact: the pair's
+# defensive pact (formed by the players) costs no influence.
+@duo_switch_retool = 1
+@duo_switch_wormhole = 1
+@duo_switch_free_pact = 1
+
+# Influence is pooled like every other stockpiled resource, with no factor (decided 2026-12-03).
+
+# Debug: verbose log lines and the debug pairing. Off for a campaign build.
+@duo_switch_debug = 1

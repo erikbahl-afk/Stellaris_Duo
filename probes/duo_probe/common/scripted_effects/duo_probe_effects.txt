@@ -1,0 +1,7 @@
+duo_probe_read_resource = {
+	export_resource_stockpile_to_variable = { resource = $RES$ variable = duo_s_$RES$ }
+	export_resource_income_to_variable = { resource = $RES$ variable = duo_i_$RES$ }
+	export_resource_produce_to_variable = { resource = $RES$ variable = duo_p_$RES$ }
+	export_resource_maximum_to_variable = { resource = $RES$ variable = duo_x_$RES$ }
+	log = "duo_probe A $RES$ stock=\\[This.duo_s_$RES$] income=\\[This.duo_i_$RES$] produce=\\[This.duo_p_$RES$] max=\\[This.duo_x_$RES$]"
+}

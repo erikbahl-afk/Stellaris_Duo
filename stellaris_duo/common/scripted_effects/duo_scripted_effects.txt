@@ -1,0 +1,170 @@
+# Stellaris Duo core effects (build step 1).
+#
+# State, all saved with the game:
+#   global flag  duo_active            the pair is bound
+#   global flag  duo_roles_set         roles are assigned (the popup has been answered)
+#   global event targets duo_industrialist, duo_scholar
+#   country flags duo_candidate (offered the role popup), duo_paired,
+#                 duo_role_industrialist / duo_role_scholar
+#   country variables duo_line_<field>  research line currently injected into this empire
+
+# Scope: the country that takes the Industrialist role. PARTNER is the other candidate.
+duo_assign_self_industrialist = {
+	save_global_event_target_as = duo_industrialist
+	random_country = {
+		limit = { has_country_flag = duo_candidate NOT = { is_same_value = event_target:duo_industrialist } }
+		save_global_event_target_as = duo_scholar
+	}
+	duo_bind_pair = yes
+}
+
+# Scope: the country that takes the Scholar role.
+duo_assign_self_scholar = {
+	save_global_event_target_as = duo_scholar
+	random_country = {
+		limit = { has_country_flag = duo_candidate NOT = { is_same_value = event_target:duo_scholar } }
+		save_global_event_target_as = duo_industrialist
+	}
+	duo_bind_pair = yes
+}
+
+# Needs both global event targets. Any scope.
+duo_bind_pair = {
+	set_global_flag = duo_roles_set
+	set_global_flag = duo_active
+	event_target:duo_industrialist = {
+		set_country_flag = duo_paired
+		set_country_flag = duo_role_industrialist
+		remove_country_flag = duo_candidate
+		add_modifier = { modifier = duo_role_industrialist days = -1 }
+		establish_communications_no_message = event_target:duo_scholar
+		set_variable = { which = duo_line_physics value = 0 }
+		set_variable = { which = duo_line_society value = 0 }
+		set_variable = { which = duo_line_engineering value = 0 }
+	}
+	event_target:duo_scholar = {
+		duo_read_switches = yes
+		set_country_flag = duo_paired
+		set_country_flag = duo_role_scholar
+		remove_country_flag = duo_candidate
+		add_modifier = { modifier = duo_role_scholar days = -1 }
+		establish_communications_no_message = event_target:duo_industrialist
+		set_variable = { which = duo_line_physics value = 0 }
+		set_variable = { which = duo_line_society value = 0 }
+		set_variable = { which = duo_line_engineering value = 0 }
+	}
+	# Round 8 item 3: starting techs from origins and civics are mirrored on day 1.
+	duo_sync_techs = yes
+	# Step 2: the shared treasury. The first sync (duo.40, fired now) adds both starting
+	# stockpiles to the pool, then duo.40 repeats daily. The sync runs from the event and not
+	# from here, because the engine allows only five levels of nested scripted effects.
+	event_target:duo_scholar = {
+		if = {
+			limit = { check_variable = { which = duo_sw_pool value = 1 } }
+			duo_pool_init_all = yes
+			event_target:duo_industrialist = { duo_pool_init_all = yes }
+			if = {
+				limit = { check_variable = { which = duo_sw_trade_forwarding value = 1 } }
+				event_target:duo_industrialist = {
+					if = {
+						limit = { has_global_flag = duo_debug }
+						export_resource_income_to_variable = { resource = trade variable = duo_dbg_ti }
+						export_resource_produce_to_variable = { resource = trade variable = duo_dbg_tp }
+						export_resource_income_to_variable = { resource = energy variable = duo_dbg_ei }
+						log = "duo trade at pairing, before the conversion change: industrialist income \\[This.duo_dbg_ti] produced \\[This.duo_dbg_tp] energy income \\[This.duo_dbg_ei]"
+					}
+					set_trade_conversions = { trade = 1 }
+				}
+			}
+			country_event = { id = duo.40 }
+		}
+	}
+	# Step 3: the day-1 setup (re-tool, wormhole, free pact), from an event for the nesting limit.
+	event_target:duo_scholar = { country_event = { id = duo.50 } }
+	event_target:duo_industrialist = { country_event = { id = duo.3 } }
+	event_target:duo_scholar = { country_event = { id = duo.3 } }
+	# The first research forwarding refresh comes from the next monthly pulse (duo.10, then duo.11
+	# on the 2nd). A second timer here made duo.11 run twice that day, and the second run read the
+	# income before the engine had recalculated it (solo run 2026-12-03).
+	duo_log_pairing = yes
+}
+
+# Full two-way tech sync plus the Industrialist's bound options. Any scope.
+duo_sync_techs = {
+	set_global_flag = duo_mirroring
+	event_target:duo_scholar = { duo_mirror_to_scholar = yes }
+	event_target:duo_industrialist = { duo_mirror_to_industrialist = yes }
+	# A second pass picks up techs whose prerequisites arrived in the first.
+	event_target:duo_scholar = { duo_mirror_to_scholar = yes }
+	event_target:duo_industrialist = { duo_mirror_to_industrialist = yes }
+	event_target:duo_industrialist = { duo_industrialist_bound_options = yes }
+	remove_global_flag = duo_mirroring
+}
+
+# Research forwarding for one field. Scope: the Scholar. FIELD is physics, society or engineering.
+# Own output = monthly income read from the engine minus the line currently injected.
+# The engine recalculates income only at the monthly tick (probe 2026-12-03), so this runs on
+# the 2nd, when the income read is the one computed with the line now in force.
+duo_forward_research_field = {
+	export_resource_income_to_variable = { resource = $FIELD$_research variable = duo_own_$FIELD$ }
+	subtract_variable = { which = duo_own_$FIELD$ value = duo_line_$FIELD$ }
+	if = { limit = { check_variable = { which = duo_own_$FIELD$ value < 0 } } set_variable = { which = duo_own_$FIELD$ value = 0 } }
+	event_target:duo_industrialist = {
+		export_resource_income_to_variable = { resource = $FIELD$_research variable = duo_own_$FIELD$ }
+		subtract_variable = { which = duo_own_$FIELD$ value = duo_line_$FIELD$ }
+		if = { limit = { check_variable = { which = duo_own_$FIELD$ value < 0 } } set_variable = { which = duo_own_$FIELD$ value = 0 } }
+	}
+	# Cross-assign: each empire's line is the partner's own output.
+	set_variable = { which = duo_line_$FIELD$ value = event_target:duo_industrialist.duo_own_$FIELD$ }
+	event_target:duo_industrialist = {
+		set_variable = { which = duo_line_$FIELD$ value = event_target:duo_scholar.duo_own_$FIELD$ }
+		remove_modifier = duo_research_line_$FIELD$
+		add_modifier = { modifier = duo_research_line_$FIELD$ days = -1 multiplier = duo_line_$FIELD$ }
+	}
+	remove_modifier = duo_research_line_$FIELD$
+	add_modifier = { modifier = duo_research_line_$FIELD$ days = -1 multiplier = duo_line_$FIELD$ }
+}
+
+# One-off research forwarding for one field. Scope: the Scholar. FIELD as above.
+# One-off grants (anomalies, debris, events) land in a research stockpile, which the game then
+# spends at the rate of the monthly income (probe 2026-12-03). The Industrialist's stockpile is
+# moved to the Scholar (round 2 item 7).
+duo_forward_research_stock = {
+	event_target:duo_industrialist = {
+		export_resource_stockpile_to_variable = { resource = $FIELD$_research variable = duo_stock_$FIELD$ }
+	}
+	if = {
+		limit = { event_target:duo_industrialist = { check_variable = { which = duo_stock_$FIELD$ value > 0 } } }
+		set_variable = { which = duo_fwd_$FIELD$ value = event_target:duo_industrialist.duo_stock_$FIELD$ }
+		add_resource = { $FIELD$_research = 1 mult = duo_fwd_$FIELD$ }
+		event_target:duo_industrialist = {
+			set_variable = { which = duo_fwd_$FIELD$ value = duo_stock_$FIELD$ }
+			multiply_variable = { which = duo_fwd_$FIELD$ value = -1 }
+			add_resource = { $FIELD$_research = 1 mult = duo_fwd_$FIELD$ }
+		}
+	}
+}
+
+# Country scope. Copies the switches from the tunables file into variables and global flags.
+duo_read_switches = {
+	set_variable = { which = duo_sw_research_forwarding value = @duo_switch_research_forwarding }
+	set_variable = { which = duo_sw_debug value = @duo_switch_debug }
+	set_variable = { which = duo_sw_pool value = @duo_switch_pool }
+	set_variable = { which = duo_sw_budget_line value = @duo_switch_budget_line }
+	set_variable = { which = duo_sw_trade_forwarding value = @duo_switch_trade_forwarding }
+	set_variable = { which = duo_sw_retool value = @duo_switch_retool }
+	set_variable = { which = duo_sw_wormhole value = @duo_switch_wormhole }
+	set_variable = { which = duo_sw_free_pact value = @duo_switch_free_pact }
+	if = {
+		limit = { check_variable = { which = duo_sw_debug value = 1 } }
+		set_global_flag = duo_debug
+	}
+}
+
+duo_log_pairing = {
+	if = {
+		limit = { has_global_flag = duo_debug }
+		event_target:duo_industrialist = { log = "duo pair: industrialist=\\[This.GetName]" }
+		event_target:duo_scholar = { log = "duo pair: scholar=\\[This.GetName]" }
+	}
+}

@@ -1,0 +1,45 @@
+# Stellaris Duo: the pair's wormhole (round 1 item 4, round 2 item 10).
+# The pair may use it from day 1. Everyone else needs the vanilla wormhole technology, as for
+# any natural wormhole, so an enemy holding one home system has a door into the other.
+# Fields follow the vanilla natural wormhole; spawning this type was confirmed by the probe
+# (HOOKS.md). requires_exploration = no, since the pair is told about it at once.
+
+duo_wormhole = {
+	name = DUO_WORMHOLE_GALACTIC
+	is_pathfind = yes
+	uses_action = no
+	requires_exploration = no
+	always_active = yes
+	windup_time = 0
+	winddown_time = 0
+	ftl_multiplier = 0
+	extends_sensors = yes
+	icon_frame = 12
+	remember_instances = no
+	animation_time = 1
+	galactic_map_tooltip_header = DUO_WORMHOLE_GALACTIC
+	galactic_map_tooltip_desc = DUO_WORMHOLE_DESC
+	connection_type = one_to_one
+	ftl_ship_effect = "wormhole_ftl_ship_effect_entity"
+	ftl_bypass_effect = "wormhole_ftl_bypass_effect_entity"
+	can_bypass_be_locked = yes
+
+	potential = {
+		always = yes
+	}
+
+	country_can_use = {
+		custom_tooltip = {
+			fail_text = DUO_WORMHOLE_CANNOT_USE
+			OR = {
+				AND = {
+					has_global_flag = duo_wormhole_built
+					has_country_flag = duo_paired
+				}
+				has_technology = tech_wormhole_stabilization
+			}
+		}
+	}
+
+	on_action = "on_entering_wormhole"
+}

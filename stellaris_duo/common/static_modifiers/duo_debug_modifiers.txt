@@ -1,0 +1,5 @@
+# Debug only: used by the self-test (duo_debug.20). A fixed income of zro, which no empire can
+# spend at game start, so the pool's monthly change can be checked exactly.
+duo_debug_test_income = {
+	country_base_sr_zro_produces_add = 100
+}

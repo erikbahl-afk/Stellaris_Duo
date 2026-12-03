@@ -1,0 +1,31 @@
+# Stellaris Duo on_actions. These add to the vanilla lists; nothing vanilla is replaced.
+
+on_game_start = {
+	events = {
+		duo.1
+	}
+}
+
+on_monthly_pulse = {
+	events = {
+		duo.10
+	}
+}
+
+on_yearly_pulse = {
+	events = {
+		duo.30
+	}
+}
+
+on_policy_changed = {
+	events = {
+		duo.41
+	}
+}
+
+on_tech_increased = {
+	events = {
+		duo.20
+	}
+}

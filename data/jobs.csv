@@ -1,0 +1,370 @@
+job,role,pop_category,econ_category,base_produces,base_upkeep,triggered_produces,triggered_upkeep,regular,hive,machine,tags,file
+agri_drone,industrialist,simple_drone,planet_farmers,food 6,,food -1 | alloys 1 | food -3,,yes,yes,yes,food,04_gestalt_jobs.txt
+aid_worker,no output,worker,,,,,,yes,yes,yes,amenities loyalty,08_overlord_jobs.txt
+aid_worker_drone,no output,simple_drone,,,,,,yes,yes,yes,amenities loyalty,08_overlord_jobs.txt
+alien_hunter,industrialist,worker,planet_farmers,food 2,,,,yes,yes,yes,food,06_event_jobs.txt
+alloy_drone,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+angler,no output,worker,,,,,,no,no,no,,03_worker_jobs.txt
+archaeo_drone,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+archaeo_unit,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+archaeoengineers,no output,specialist,,,,,,no,no,no,research minor_artifacts,02_specialist_jobs.txt
+archivist,scholar,specialist,planet_researchers,engineering_research 3 physics_research 3 society_research 3,consumer_goods 2,,consumer_goods 1,yes,yes,yes,research,06_event_jobs.txt
+ark_deep_sleep,no output,deep_sleep,planet_ark_deep_sleep,,,,,yes,yes,yes,,17_nomads_jobs.txt
+ark_harvester,industrialist,specialist,planet_ark_harvester,minerals 1.5,alloys 1,,,yes,yes,yes,,17_nomads_jobs.txt
+ark_harvester_gestalt,industrialist,complex_drone,planet_ark_harvester,minerals 1.5,alloys 1,,,yes,yes,yes,soldier,17_nomads_jobs.txt
+ark_waystation_trader,scholar,specialist,planet_traders,trade 5,consumer_goods 1.5,,,yes,yes,yes,trade amenities,17_nomads_jobs.txt
+ark_waystation_trader_gestalt,scholar,complex_drone,planet_traders,trade 4,,,energy 3 | minerals 3,yes,yes,yes,trade amenities,17_nomads_jobs.txt
+artificer,no output,specialist,,,,,,no,no,no,,02_specialist_jobs.txt
+artificer_prison_worker,scholar,worker,planet_artisans,consumer_goods 3.5,minerals 3,consumer_goods -3,minerals 1,yes,no,no,consumer_goods,03_worker_jobs.txt
+artisan,scholar,specialist,planet_artisans,consumer_goods 6,,consumer_goods 2 trade 2 | trade 2 | consumer_goods 1.5 | consumer_goods -3,minerals 6 | food 3 minerals -2 | food 9 | food -3 minerals 2 | minerals 1 | food 1.5,yes,no,no,consumer_goods,02_specialist_jobs.txt
+artisan_drone,scholar,complex_drone,planet_artisans,consumer_goods 10,,consumer_goods -3,minerals 10 | food 15,yes,yes,yes,consumer_goods,04_gestalt_jobs.txt
+artisan_prison_worker,scholar,worker,planet_artisans,consumer_goods 3,minerals 3,consumer_goods -3,minerals 1,yes,no,no,consumer_goods,03_worker_jobs.txt
+assimilation,no output,assimilation,planet_jobs,,,,,yes,yes,yes,assimilation,00_other_jobs.txt
+astral_drone,scholar,complex_drone,planet_researchers,astral_threads 0.3 engineering_research 0.5 physics_research 2.5 society_research 0.5,minerals 6,,minerals 3,yes,yes,yes,research astral_threads,11_astral_planes_jobs.txt
+astral_researcher,scholar,specialist,planet_researchers,astral_threads 0.3 engineering_research 0.5 physics_research 2.5 society_research 0.5,consumer_goods 2,,consumer_goods 1,yes,yes,yes,research astral_threads,11_astral_planes_jobs.txt
+astral_unit,scholar,complex_drone,planet_researchers,astral_threads 0.3 engineering_research 0.5 physics_research 2.5 society_research 0.5,energy 4,,energy 2,yes,yes,yes,research astral_threads,11_astral_planes_jobs.txt
+astrogarbage_collector,industrialist,worker,planet_miners,alloys 2,,,,yes,yes,yes,alloys,06_event_jobs.txt
+astrogarbage_collector_gestalt,industrialist,simple_drone,planet_miners,alloys 3,,,,yes,yes,yes,alloys,06_event_jobs.txt
+astrometeorologist,no output,specialist,,,,,,no,no,no,,12_cosmic_storm_jobs.txt
+astrometeorologist_hive,no output,complex_drone,,,,,,no,no,no,,12_cosmic_storm_jobs.txt
+astrometeorologist_machine,no output,complex_drone,,,,,,no,no,no,,12_cosmic_storm_jobs.txt
+augmentor,scholar (variants),specialist,planet_augmentors,,alloys 1,engineering_research 1.5 society_research 1.5 | engineering_research 1.75 society_research 1.75,alloys 0.35,yes,yes,yes,research amenities,13_machine_age_jobs.txt
+augmentor_drone,scholar (variants),complex_drone,planet_augmentors,,,engineering_research 1.75 society_research 1.75 | engineering_research 1.5 society_research 1.5,alloys 1 | alloys 3,yes,yes,yes,research amenities,13_machine_age_jobs.txt
+bath_attendant,scholar (variants),specialist,planet_bath_attendants,,consumer_goods 1,trade 2,,yes,no,no,,02_specialist_jobs.txt
+bath_attendant_hive,no output,simple_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+bath_attendant_individual_machine,no output,specialist,,,,,,no,no,no,,02_specialist_jobs.txt
+bath_attendant_machine,no output,simple_drone,planet_bath_attendants_machine,,,,minerals 4 | consumer_goods 2,yes,yes,yes,,04_gestalt_jobs.txt
+battle_thrall,no output,specialist,planet_soldiers,,alloys 1,,,yes,no,no,soldier,02_specialist_jobs.txt
+bio_trophy,scholar,bio_trophy,planet_bio_trophies,unity 1,,,,yes,yes,yes,unity,00_other_jobs.txt
+bio_trophy_unemployment,no output,bio_trophy_unemployment,unemployment_resources,,,,,yes,yes,yes,unity,00_other_jobs.txt
+biologist,scholar,specialist,planet_biologists,society_research 3,consumer_goods 1.5,society_research 0.5,consumer_goods 0.5,yes,yes,yes,research,02_specialist_jobs.txt
+brain_drone_biologist,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+brain_drone_engineer,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+brain_drone_physicist,no output,complex_drone,,,,,,no,no,no,research,04_gestalt_jobs.txt
+broken_shackles_scavenger,mixed,worker,planet_researchers,alloys 1 engineering_research 0.5 physics_research 0.5 society_research 0.5,,,,yes,yes,yes,alloys research amenities,09_first_contact_jobs.txt
+bureaucrat,scholar,specialist,planet_bureaucrats,unity 3,consumer_goods 2,trade 2 | trade 1 | society_research 0.5 unity -1 | engineering_research 1 unity -1 | unity -1 | society_research 1 trade 2 unity -2 | trade 2 unity -1 | unity -1 | trade 6 unity -1 | society_research 0.5 | engineering_research 0.1 physics_research 0.1 society_research 0.1 | unity 0.25 | trade 0.5,consumer_goods -1 | consumer_goods -1 | consumer_goods -1 | consumer_goods -1 | consumer_goods -1 trade 2,yes,yes,yes,unity,02_specialist_jobs.txt
+calculator_biologist,scholar,complex_drone,planet_biologists,society_research 3,,physics_research 4.5 society_research 1.5,energy 3 | energy 1 | minerals 4 | minerals 1.5 | sr_zro 1,yes,yes,yes,research,04_gestalt_jobs.txt
+calculator_engineer,scholar,complex_drone,planet_engineers,engineering_research 3,,engineering_research 1,energy 3 | energy 1 | minerals 4 | minerals 1.5 | nanites 1,yes,yes,yes,research,04_gestalt_jobs.txt
+calculator_physicist,mixed (variants),complex_drone,planet_physicists,,,physics_research 3 | physics_research 2 | alloys 2 minerals 4 multiplier colony.value:materiality_engine_produces_mult physics_research 3 | physics_research 1 sr_dark_matter 0.2,energy 3 | energy 1 | minerals 4 | minerals 1.5 | minerals 4 | energy 3 | sr_zro 1,yes,yes,yes,research,04_gestalt_jobs.txt
+captain,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+catalytic_drone,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+catalytic_technician,no output,specialist,,,,,,no,no,no,alloys,02_specialist_jobs.txt
+catalytic_technician_prison_worker,industrialist,worker,planet_metallurgists,alloys 1.875,food 6,alloys -1,food 3,yes,no,no,alloys,03_worker_jobs.txt
+cave_cleaner,no output,,,,,,,no,no,no,,06_event_jobs.txt
+cave_cleaner_gestalt,industrialist,simple_drone,planet_miners,minerals 5,energy 2,,,yes,yes,yes,minerals,06_event_jobs.txt
+chemist,industrialist (refining) (variants),specialist,planet_chemists,,,volatile_motes 2 | volatile_motes 2.5,minerals 10 | food 15,yes,yes,yes,strategic_resource volatile_motes,02_specialist_jobs.txt
+chemist_drone,industrialist (refining) (variants),complex_drone,planet_chemists,,,volatile_motes 2 | volatile_motes 2.5,minerals 10 | food 15,yes,yes,yes,strategic_resource volatile_motes,04_gestalt_jobs.txt
+chief_navigator,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+chief_security_officer,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+chief_supply_officer,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+chronicle_drone,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+civilian,scholar,civilian,planet_civilians,trade 1,,trade 1 | unity 1 | engineering_research 0.1 physics_research 0.1 society_research 0.1 | unity 0.25 | trade 0.5,consumer_goods 0.25,yes,no,no,,00_other_jobs.txt
+clerk,scholar,worker,planet_clerks,trade 3,,,,yes,yes,yes,amenities trade,03_worker_jobs.txt
+clip_maximizer,scholar,purge,planet_clip_maximizer,consumer_goods 5,energy 0.1,,,yes,yes,yes,consumer_goods,13_machine_age_jobs.txt
+colonist,mixed (variants),worker,planet_jobs,,,food 1 | minerals 1 | alloys 1 | energy 1 | consumer_goods 1 | engineering_research 1 physics_research 1 society_research 1 | alloys 1,,yes,yes,yes,amenities,03_worker_jobs.txt
+commanding_officer,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+coordinator,scholar,complex_drone,planet_bureaucrats,unity 3,,unity 0.5 | consumer_goods 1 | engineering_research 1 physics_research 1 society_research 1 | alloys 1,energy 2 food 2 | energy 2 minerals 2 | energy 4,yes,yes,yes,unity,04_gestalt_jobs.txt
+corrupt_drone,no output,corrupt_drone,planet_jobs,,energy 1,,,yes,yes,yes,crime,00_other_jobs.txt
+criminal,no output,criminal,planet_criminals,,,,,yes,no,no,crime,00_other_jobs.txt
+crisis_purge,no output,purge,planet_purge_jobs,,,,,yes,yes,yes,,00_other_jobs.txt
+cruise_crew_overseer,scholar,ruler,planet_entertainers,trade 2 unity 2,consumer_goods 3,,,no,no,no,unity amenities,17_nomads_jobs.txt
+cruise_crew_overseer_drone,scholar,complex_drone,planet_entertainers,trade 2 unity 2,,,minerals 8 | energy 6,yes,yes,yes,unity amenities,17_nomads_jobs.txt
+cruise_passenger,scholar,cruise_passenger,planet_cruise_passengers,unity 2,,,consumer_goods 1.5 | consumer_goods 1,no,no,no,unity cruise_passenger,17_nomads_jobs.txt
+cruise_passenger_unemployment,scholar (variants),cruise_passenger_unemployment,planet_cruise_passengers,,consumer_goods 0.33,unity 0.5,,no,no,no,unity cruise_passenger_unemployment,17_nomads_jobs.txt
+crystal_miner,no output,worker,,,,,,no,no,no,,03_worker_jobs.txt
+crystal_mining_drone,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+culture_worker,scholar,specialist,planet_culture_workers,unity 3,consumer_goods 3,engineering_research 0.25 physics_research 0.25 society_research 0.25 | engineering_research 0.5 physics_research 0.5 society_research 0.5 | engineering_research 1 physics_research 1 society_research 1 | unity 0.5 | unity 1 | unity 2 | trade 1 | trade 2 | trade 4,,yes,yes,yes,amenities unity,02_specialist_jobs.txt
+culture_worker_gestalt,scholar,complex_drone,planet_culture_workers,unity 3,,engineering_research 1 physics_research 1 society_research 1 | unity 2 | trade 4,minerals 6 | energy 6,yes,yes,yes,amenities unity,04_gestalt_jobs.txt
+cyberdome_duelist,scholar,specialist,planet_jobs,unity 1,alloys 1,,,yes,yes,yes,unity amenities,13_machine_age_jobs.txt
+cyberdome_spectator,mixed,worker,planet_cyberdome_spectator,energy 2 trade 2,,,,yes,yes,yes,energy trade,13_machine_age_jobs.txt
+death_chronicler,no output,specialist,,,,,,no,no,no,,02_specialist_jobs.txt
+deviant_drone,no output,deviant_drone,planet_jobs,,energy 1,,,yes,yes,yes,crime,00_other_jobs.txt
+dimensional_portal_researcher,scholar,specialist,planet_researchers,physics_research 6,consumer_goods 3,physics_research -3 | energy 6 | sr_dark_matter 0.2 | sr_dark_matter 1 | trade 6 | trade 12 | trade 3 | trade 2,consumer_goods 3,yes,yes,yes,research,06_event_jobs.txt
+dimensional_portal_researcher_gestalt,scholar,complex_drone,planet_researchers,physics_research 6,,energy 6 | energy 8 | energy 4 | energy 2 | physics_research -3 | energy 6 | sr_dark_matter 0.2 | sr_dark_matter 1,energy 3 | food 3 | minerals 3 | consumer_goods 3 | consumer_goods 3,yes,yes,yes,research,06_event_jobs.txt
+disconnected_drone,no output,simple_drone,planet_disconnected_drones,,,,,yes,yes,yes,,15_biogenesis_jobs.txt
+drone_energy_thrall,scholar,simple_drone,planet_energy_thralls,unity 1,,,,yes,yes,yes,unity energy_thrall,16_shroud_jobs.txt
+drone_sand_caretaker,neutral,complex_drone,planet_jobs_productive,sr_zro 1,energy 10,,,yes,yes,yes,,15_strange_worlds_jobs.txt
+drone_sand_whisperer,neutral,complex_drone,planet_jobs_productive,sr_zro 1,energy 10,,,yes,yes,yes,,15_strange_worlds_jobs.txt
+drone_space_junk_collector,industrialist,complex_drone,planet_jobs_productive,alloys 5,energy 10,,,yes,yes,yes,,15_strange_worlds_jobs.txt
+drone_wrangler,scholar,complex_drone,planet_primal_jobs,society_research 1 unity 1,,food 5 society_research -1 | society_research 0.5 unity 0.5,minerals 4 | energy 4 | alloys 1,no,no,no,research unity amenities,14_grand_archive_jobs.txt
+duelist,no output,specialist,,,,,,no,no,no,,99_swap_jobs.txt
+dystopian_enforcer,scholar (variants),ruler,planet_enforcers,,,unity 1 | unity 2.5,consumer_goods 1,yes,yes,yes,crime enforcer,01_ruler_jobs.txt
+dystopian_telepath,scholar,ruler,planet_telepaths,unity 4.5,energy 1,unity 1 | unity 2.5 | engineering_research 1 physics_research 1 society_research 1 | engineering_research 1 physics_research 1 society_research 1 | engineering_research 2 physics_research 2 society_research 2,consumer_goods 1 | energy 2,no,no,no,crime enforcer unity telepath psionic_aura,01_ruler_jobs.txt
+educator,no output,specialist,,,,,,no,no,no,,02_specialist_jobs.txt
+energy_thrall,scholar,worker,planet_energy_thralls,unity 1,,,,yes,yes,yes,unity energy_thrall,16_shroud_jobs.txt
+enforcer,scholar (variants),specialist,planet_enforcers,,,unity 1 | unity 2.5,consumer_goods 1,yes,yes,yes,crime enforcer,02_specialist_jobs.txt
+engineer,scholar,specialist,planet_engineers,engineering_research 3,consumer_goods 1.5,engineering_research 1,nanites 1,yes,yes,yes,research,02_specialist_jobs.txt
+entertainer,scholar,specialist,planet_entertainers,unity 0.5,,society_research 0.5 | unity 0.5 | unity 1.5,consumer_goods 1 | consumer_goods 1 | alloys 0.5 | alloys 0.5 | consumer_goods 1 | alloys 1,yes,yes,yes,amenities unity entertainer,02_specialist_jobs.txt
+evaluator,scholar,complex_drone,planet_evaluators,unity 2,energy 2,,,yes,yes,yes,unity,04_gestalt_jobs.txt
+event_purge,no output,purge,planet_purge_jobs,,,,,yes,yes,yes,,06_event_jobs.txt
+executive,no output,ruler,,,,,,no,no,no,,01_ruler_jobs.txt
+experiment_engineer,scholar,specialist,planet_experiment_engineer,engineering_research 1 physics_research 1 society_research 1,consumer_goods 1,,consumer_goods 0.5,yes,yes,yes,research experiment_engineer,16_shroud_jobs.txt
+experiment_engineer_drone,scholar,complex_drone,planet_experiment_engineer,engineering_research 1 physics_research 1 society_research 1,minerals 3,,minerals 1.5,yes,yes,yes,minerals research experiment_engineer,16_shroud_jobs.txt
+extradimensional_research_unit,no output,complex_drone,,,,,,no,no,no,,16_shroud_jobs.txt
+fabricator,industrialist,complex_drone,planet_metallurgists,alloys 3,,alloys 0.75 | alloys 1 | alloys 0.25 | alloys -1,minerals 6 | minerals 2 | food 9 | food 3 | minerals 2 | food 3,yes,yes,yes,alloys,04_gestalt_jobs.txt
+farmer,industrialist,worker,planet_farmers,food 6,,food -1 | trade 2 | food 2 trade 8 | alloys 1 | food -3,,yes,no,no,food,03_worker_jobs.txt
+fe_acolyte_artisan,scholar,precursor,planet_jobs,consumer_goods 6,,consumer_goods 1 | consumer_goods 2,,no,no,no,consumer_goods,07_fallen_empire_jobs.txt
+fe_acolyte_farm,industrialist,precursor,planet_farmers,food 8,,food -3,,no,no,no,food,07_fallen_empire_jobs.txt
+fe_acolyte_generator,industrialist,precursor,planet_technician,energy 6,,energy -3,,no,no,no,energy,07_fallen_empire_jobs.txt
+fe_acolyte_mine,industrialist,precursor,planet_miners,minerals 6,,minerals -2,,no,no,no,minerals,07_fallen_empire_jobs.txt
+fe_archivist,scholar,precursor,planet_jobs,engineering_research 5 physics_research 5 society_research 5,,,,yes,yes,yes,research,07_fallen_empire_jobs.txt
+fe_augur,scholar,precursor,planet_jobs,unity 5,,,,no,no,no,unity,07_fallen_empire_jobs.txt
+fe_guardian_bot,no output,precursor,,,,,,no,no,yes,crime enforcer soldier,07_fallen_empire_jobs.txt
+fe_hedonist,scholar,precursor,planet_jobs,unity 1,,,,yes,no,no,unity,07_fallen_empire_jobs.txt
+fe_maintenance_bot,no output,precursor,planet_jobs,,,,,no,no,yes,amenities,07_fallen_empire_jobs.txt
+fe_overseer,no output,precursor,,,,,,yes,yes,yes,amenities,07_fallen_empire_jobs.txt
+fe_protector,no output,precursor,,,,,,yes,yes,yes,crime enforcer soldier,07_fallen_empire_jobs.txt
+fe_sky_cardinal,no output,precursor,,,,,,no,no,no,amenities,07_fallen_empire_jobs.txt
+fe_xeno_keeper,no output,precursor,,,,,,yes,yes,yes,crime enforcer soldier amenities,07_fallen_empire_jobs.txt
+fe_xeno_ward,scholar,xeno_ward,planet_jobs,unity 1,,,,no,no,no,unity,07_fallen_empire_jobs.txt
+fotd_protectors,no output,worker,,,,,,no,no,no,crime enforcer,00_other_jobs.txt
+foundry,industrialist,specialist,planet_metallurgists,alloys 3,,alloys 0.75 | alloys 1 | alloys 0.25 | alloys -1,minerals 6 | minerals 2 | food 9 | food 3 | minerals 2 | food 3,yes,no,no,alloys,02_specialist_jobs.txt
+foundry_prison_worker,industrialist,worker,planet_metallurgists,alloys 1.5,minerals 3,alloys -1,minerals 2,yes,no,no,alloys,03_worker_jobs.txt
+gas_extraction_drone,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+gas_extractor,no output,worker,,,,,,no,no,no,,03_worker_jobs.txt
+gas_plant_engineer,industrialist (refining),specialist,planet_refiners,exotic_gases 3,minerals 10,,,yes,yes,yes,strategic_resource exotic_gases,06_event_jobs.txt
+gas_plant_engineer_gestalt,industrialist (refining),complex_drone,planet_refiners,exotic_gases 3,minerals 10,,,yes,yes,yes,strategic_resource exotic_gases,06_event_jobs.txt
+gas_refiner,industrialist (refining) (variants),specialist,planet_refiners,,,exotic_gases 2 | exotic_gases 2.5,minerals 10 | food 15,yes,yes,yes,strategic_resource exotic_gases,02_specialist_jobs.txt
+gas_refiner_drone,industrialist (refining) (variants),complex_drone,planet_refiners,,,exotic_gases 2 | exotic_gases 2.5,minerals 10 | food 15,yes,yes,yes,strategic_resource exotic_gases,04_gestalt_jobs.txt
+genomic_drone,no output,complex_drone,,,,,,no,no,no,,15_biogenesis_jobs.txt
+genomic_researcher,no output,specialist,,,,,,no,no,no,,15_biogenesis_jobs.txt
+gestation_drone,scholar,complex_drone,planet_doctors,engineering_research 1 society_research 1,alloys 1,,food 5 | minerals 5 | alloys 2,yes,yes,yes,pop_growth,04_gestalt_jobs.txt
+government_employee,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+haruspex,scholar,specialist,planet_bureaucrats,engineering_research 1.25 unity 1.5,consumer_goods 2,engineering_research -0.25 trade 2,,no,no,no,unity research amenities,13_machine_age_jobs.txt
+head_researcher,no output,ruler,,,,,,no,no,no,,01_ruler_jobs.txt
+healthcare,scholar (variants),specialist,planet_doctors,,consumer_goods 1,society_research 1.75 | society_research 1.75,consumer_goods 2,yes,yes,yes,pop_growth pop_assembly amenities,02_specialist_jobs.txt
+high_priest,no output,ruler,,,,,,no,no,no,,01_ruler_jobs.txt
+historical_curator,no output,specialist,,,,,,no,no,no,,99_swap_jobs.txt
+hive_basic_agri_drone,industrialist,simple_drone,planet_farmers,food 2,,,,no,yes,no,,05_primitive_jobs.txt
+hive_basic_agri_drone_lithoid,industrialist,simple_drone,planet_farmers,minerals 2,,,,no,no,no,,05_primitive_jobs.txt
+hive_sustenance_drone,industrialist,simple_drone,planet_farmers,food 1,,,,no,yes,no,,05_primitive_jobs.txt
+hive_sustenance_drone_lithoid,industrialist,simple_drone,planet_farmers,minerals 1,,,,no,no,no,,05_primitive_jobs.txt
+hunted_pre_sapient,industrialist,pre_sapients,planet_livestock_farmers,food 4,,food 1 | food 2,,yes,yes,yes,,05_primitive_jobs.txt
+hunted_pre_sapient_lithoid,industrialist,pre_sapients,planet_livestock_miners,minerals 2,,minerals 1 | minerals 2,,no,no,no,,05_primitive_jobs.txt
+hunter_gatherer,industrialist,worker,planet_farmers,food 1,,,,yes,no,yes,,05_primitive_jobs.txt
+hunter_gatherer_lithoid,industrialist,worker,planet_farmers,minerals 1,,,,no,no,no,,05_primitive_jobs.txt
+identity_designer,scholar,specialist,planet_pop_assemblers,engineering_research 1,alloys 2,engineering_research 1.5,,yes,yes,yes,,13_machine_age_jobs.txt
+intelligence_officer,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+knight,scholar (variants),specialist,planet_knights,,alloys 1.15 consumer_goods 0.15,unity 1 | engineering_research 1 physics_research 1 society_research 1 | advanced_logic 0.5,,yes,no,no,soldier unity research,02_specialist_jobs.txt
+knight_commander,scholar (variants),ruler,planet_knights,,alloys 200,unity 2 | engineering_research 1 physics_research 1 society_research 1 | advanced_logic 1,,yes,no,no,unity research amenities soldier,01_ruler_jobs.txt
+livestock,industrialist,worker,planet_livestock_farmers,food 4,,,,yes,yes,yes,food,00_other_jobs.txt
+livestock_infernal,industrialist,worker,planet_livestock_metallurgists,alloys 0.75,,,,no,no,no,alloys,00_other_jobs.txt
+livestock_lithoid,industrialist,worker,planet_livestock_miners,minerals 2,,,,no,no,no,,00_other_jobs.txt
+livestock_zoo_animal,no output,worker,planet_livestock_farmers,,food 1,,,yes,yes,yes,amenities,00_other_jobs.txt
+livestock_zoo_animal_infernal,no output,worker,planet_livestock_metallurgists,,alloys 0.25,,,no,no,no,amenities,00_other_jobs.txt
+livestock_zoo_animal_lithoid,no output,worker,planet_livestock_miners,,minerals 1,,,no,no,no,,00_other_jobs.txt
+livestock_zoo_beast,no output,worker,planet_livestock_farmers,,food 1,,,yes,yes,yes,amenities,00_other_jobs.txt
+livestock_zoo_beast_infernal,no output,worker,planet_livestock_metallurgists,,alloys 0.25,,,no,no,no,amenities,00_other_jobs.txt
+livestock_zoo_beast_lithoid,no output,worker,planet_livestock_miners,,minerals 1,,,no,no,no,,00_other_jobs.txt
+logistics_drone,scholar,complex_drone,planet_traders,trade 6,,trade 3,energy 2 | minerals 2 | energy 1 | minerals 1,yes,yes,yes,trade,04_gestalt_jobs.txt
+low_tech_bureaucrat,scholar,specialist,planet_bureaucrats,unity 1,consumer_goods 1,,,yes,yes,yes,unity,09_first_contact_jobs.txt
+low_tech_farmer,industrialist,worker,planet_farmers,food 4,,,,yes,yes,yes,food,09_first_contact_jobs.txt
+low_tech_laborer,mixed,worker,planet_laborer,alloys 1.5 consumer_goods 3,,,,yes,yes,yes,consumer_goods alloys,09_first_contact_jobs.txt
+low_tech_manager,scholar,specialist,planet_managers,trade 2 unity 1,consumer_goods 1,,,yes,yes,yes,trade unity,09_first_contact_jobs.txt
+low_tech_miner,industrialist,worker,planet_miners,minerals 3,,,,yes,yes,yes,minerals,09_first_contact_jobs.txt
+low_tech_priest,scholar,specialist,planet_bureaucrats,unity 1,consumer_goods 1,,,yes,yes,yes,unity,09_first_contact_jobs.txt
+low_tech_researcher,scholar,specialist,planet_researchers,engineering_research 1 physics_research 1 society_research 1,consumer_goods 1,,,yes,yes,yes,research,09_first_contact_jobs.txt
+low_tech_technician,industrialist,worker,planet_technician,energy 4,,,,yes,yes,yes,energy,09_first_contact_jobs.txt
+low_tech_warrior,no output,specialist,,,,,,yes,yes,yes,crime enforcer soldier,09_first_contact_jobs.txt
+machine_nurse,scholar,bio_trophy,planet_bio_trophies,unity 1.5,energy 1,,,yes,yes,yes,unity,06_event_jobs.txt
+maintenance_drone,scholar,maintenance_drone,planet_maintenance_drones,trade 1,,,,no,yes,yes,amenities,04_gestalt_jobs.txt
+manager,no output,specialist,,,,,,no,no,no,,02_specialist_jobs.txt
+manufactorium_complex_drone,industrialist,complex_drone,planet_metallurgists,alloys 6,minerals 5,unity 0.25 | alloys -1 | engineering_research 0.5 | society_research 0.5 | alloys 1 | alloys 1 | alloys 1,minerals 2 | minerals -2 | minerals 2 | minerals 1 | food 2 minerals -2 | minerals 1,yes,yes,yes,alloys,06_event_jobs.txt
+manufactorium_scraper,no output,,,,,,,no,no,no,,06_event_jobs.txt
+manufactorium_scraper_drone,mixed,simple_drone,planet_miners,alloys 1 engineering_research 0.25 minerals 1,,,,yes,yes,yes,minerals alloys research,06_event_jobs.txt
+manufactorium_specialist,industrialist,specialist,planet_metallurgists,alloys 5,minerals 5,unity 0.25 | unity 0.25 | unity 0.5 | alloys -1 | alloys -1 | engineering_research 0.5 | society_research 0.5 | alloys -1 | alloys 1 | alloys 1 | alloys 1,minerals 2 | minerals -1 | minerals -1 | minerals -2 | minerals 2 | minerals 1 | food 2 minerals -2 | minerals 1,yes,yes,yes,alloys,06_event_jobs.txt
+merchant,no output,ruler,,,,,,no,no,no,,01_ruler_jobs.txt
+mind_thrall,no output,worker,,,,,,yes,yes,yes,research,08_overlord_jobs.txt
+mind_thrall_drone,no output,simple_drone,,,,,,yes,yes,yes,research,08_overlord_jobs.txt
+miner,industrialist,worker,planet_miners,minerals 4,,alloys 1 minerals -2 | minerals 2 | food 3 minerals -1 | minerals -2 | alloys 0.5 minerals 1,energy 1,yes,no,no,minerals strategic_resource,03_worker_jobs.txt
+mineral_diver,no output,,,,,,,no,no,no,,06_event_jobs.txt
+mineral_diver_drone,industrialist,simple_drone,planet_miners,alloys 1 minerals 3,,,,no,yes,yes,minerals alloys,06_event_jobs.txt
+mining_drone,industrialist (variants),simple_drone,planet_miners,,,minerals 4 | alloys 1 minerals 2 | minerals -2 | alloys 0.5 minerals 1,energy 1,yes,yes,yes,minerals strategic_resource,04_gestalt_jobs.txt
+mortal_initiate,scholar,worker,planet_bureaucrats,society_research 0.5 unity 1,,,,yes,yes,yes,unity research amenities,03_worker_jobs.txt
+mote_harvester,no output,worker,,,,,,no,no,no,,03_worker_jobs.txt
+mote_harvesting_drone,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+munitions_decommissioner,mixed,specialist,planet_researchers,alloys 1 engineering_research 5,consumer_goods 2,minor_artifacts 1 | minor_artifacts 2,,yes,yes,yes,alloys research minor_artifacts,11_astral_planes_jobs.txt
+munitions_decommissioning_drone,mixed,complex_drone,planet_researchers,alloys 1 engineering_research 5,energy 4,minor_artifacts 1 | minor_artifacts 2,,yes,yes,yes,alloys research minor_artifacts,11_astral_planes_jobs.txt
+munitions_decommissioning_unit,mixed,complex_drone,planet_researchers,alloys 1 engineering_research 5,food 6,minor_artifacts 1 | minor_artifacts 2,,yes,yes,yes,alloys research minor_artifacts,11_astral_planes_jobs.txt
+munitions_decommissioning_unit_lithoid,mixed,complex_drone,planet_researchers,alloys 1 engineering_research 5,minerals 6,minor_artifacts 1 | minor_artifacts 2,,no,no,no,,11_astral_planes_jobs.txt
+myrmeku_power_farmer,industrialist,specialist,planet_technician,energy 12,alloys 0.5 minerals 2,,,yes,yes,yes,energy,06_event_jobs.txt
+myrmeku_power_farmer_gestalt,industrialist,complex_drone,planet_technician,energy 12,alloys 0.5 minerals 2,,,yes,yes,yes,energy,06_event_jobs.txt
+nanotech_research_unit,scholar,complex_drone,planet_researchers,engineering_research 3 physics_research 1 society_research 1,energy 4 nanites 1,,energy 2,yes,yes,yes,research,13_machine_age_jobs.txt
+nanotech_researcher,scholar,specialist,planet_researchers,engineering_research 3 physics_research 1 society_research 1,consumer_goods 1 nanites 1,,consumer_goods 1,yes,yes,yes,research,13_machine_age_jobs.txt
+necro_apprentice,scholar,specialist,planet_necro_apprentices,unity 0.75,,,consumer_goods 1 | minerals 1,no,no,no,unity,02_specialist_jobs.txt
+necromancer,no output,specialist,,,,,,no,no,no,,02_specialist_jobs.txt
+neural_chip,scholar,chip_slave,planet_neural_chips,advanced_logic 0.025 engineering_research 0.375 physics_research 0.375 society_research 0.375,energy 4.5,,,no,no,no,research,13_machine_age_jobs.txt
+noble,no output,ruler,,,,,,no,no,no,,01_ruler_jobs.txt
+none,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+numistic_priest,no output,specialist,,,,,,no,no,no,,02_specialist_jobs.txt
+observator_drone,no output,complex_drone,,,,,,no,no,no,,16_shroud_jobs.txt
+odd_factory_drone,industrialist,simple_drone,planet_metallurgists,alloys 4,,,,yes,yes,yes,alloys,06_event_jobs.txt
+odd_factory_worker,industrialist,worker,planet_metallurgists,alloys 4,,,,yes,yes,yes,alloys,06_event_jobs.txt
+offspring_drone,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+offworld_prospector,neutral,specialist,planet_jobs,sr_living_metal 1.5 volatile_motes 0.25,energy 2,,,yes,yes,yes,strategic_resource sr_living_metal volatile_motes,02_specialist_jobs.txt
+offworld_prospector_drone,neutral,complex_drone,planet_jobs,sr_living_metal 1.5 volatile_motes 0.25,energy 2,,,yes,yes,yes,strategic_resource sr_living_metal volatile_motes,04_gestalt_jobs.txt
+organic_battery,industrialist,worker,planet_organic_batteries,energy 4,,,,yes,yes,yes,energy,00_other_jobs.txt
+organic_exhibit,scholar,bio_trophy,planet_bio_trophies,unity 0.5,food 1,,,yes,yes,yes,unity,00_other_jobs.txt
+overlord_academic,scholar,specialist,planet_overlord_academics,engineering_research 0.5 physics_research 0.5 society_research 0.5,consumer_goods 2,,,yes,yes,yes,research,08_overlord_jobs.txt
+overlord_academic_drone,scholar,complex_drone,planet_overlord_academics,engineering_research 0.5 physics_research 0.5 society_research 0.5,,,energy 4 | minerals 6,yes,yes,yes,research,08_overlord_jobs.txt
+overlord_arborist,no output,worker,planet_overlord_arborists,,food 10,,,yes,yes,yes,food,08_overlord_jobs.txt
+overlord_arborist_drone,no output,simple_drone,planet_overlord_arborists,,food 10,,,yes,yes,yes,food,08_overlord_jobs.txt
+overlord_beholder,no output,specialist,planet_overlord_beholders,,,,alloys 2 | alloys 4 | alloys 8,yes,yes,yes,,08_overlord_jobs.txt
+overlord_beholder_drone,no output,complex_drone,planet_overlord_beholders,,,,alloys 2 | alloys 4 | alloys 8,yes,yes,yes,,08_overlord_jobs.txt
+overlord_bio_trophy,scholar,worker,planet_overlord_bio_trophies,unity 1,,,,yes,yes,yes,unity,08_overlord_jobs.txt
+overlord_bio_trophy_drone,scholar,simple_drone,planet_overlord_bio_trophies,unity 0.5,,,,yes,yes,yes,unity,08_overlord_jobs.txt
+overlord_breeder,no output,specialist,planet_overlord_breeders,,,,minerals 6 | energy 6 | food 6,yes,yes,yes,,08_overlord_jobs.txt
+overlord_breeder_drone,no output,complex_drone,planet_overlord_breeders,,,,minerals 6 | energy 6 | food 6,yes,yes,yes,,08_overlord_jobs.txt
+overlord_catalytic_drone,no output,complex_drone,planet_overlord_metallurgists,,food 9,,food 3,yes,yes,yes,alloys,08_overlord_jobs.txt
+overlord_catalytic_technician,no output,specialist,planet_overlord_metallurgists,,food 9,,,yes,no,no,alloys,08_overlord_jobs.txt
+overlord_fabricator,no output,complex_drone,planet_overlord_metallurgists,,minerals 8,,,yes,yes,yes,alloys,08_overlord_jobs.txt
+overlord_foundry_drone,no output,complex_drone,planet_overlord_metallurgists,,minerals 6,,,yes,yes,yes,alloys,08_overlord_jobs.txt
+overlord_healthcare,scholar (variants),specialist,planet_doctors,,consumer_goods 1,trade 4 | trade 2,,yes,yes,yes,,08_overlord_jobs.txt
+overlord_knight,no output,specialist,planet_knights,,,,alloys 1,yes,no,no,unity research soldier,08_overlord_jobs.txt
+overlord_knight_drone,no output,complex_drone,planet_knights,,,,alloys 1,no,yes,yes,unity research soldier,08_overlord_jobs.txt
+overlord_manager,scholar,specialist,planet_overlord_managers,trade 1 unity 2,consumer_goods 2,,,yes,yes,yes,trade unity,08_overlord_jobs.txt
+overlord_metallurgist,no output,specialist,planet_overlord_metallurgists,,minerals 6,,,yes,no,no,alloys,08_overlord_jobs.txt
+overlord_mortal_initiate,scholar,worker,planet_overlord_mortal_initiates,society_research 0.5 unity 1,,,,yes,yes,yes,unity research amenities,08_overlord_jobs.txt
+overlord_mortal_initiate_drone,scholar,simple_drone,planet_overlord_mortal_initiates,society_research 0.5 unity 1,,,,yes,yes,yes,unity research amenities,08_overlord_jobs.txt
+overlord_necromancer,no output,specialist,planet_overlord_necromancers,,,,minerals 6 | food 6,yes,yes,yes,soldier research,08_overlord_jobs.txt
+overlord_necromancer_drone,no output,complex_drone,planet_overlord_necromancers,,,,minerals 6 | food 6,yes,yes,yes,soldier research,08_overlord_jobs.txt
+overlord_offspring_drone_feeder,no output,specialist,planet_overlord_offspring_drone_feeder,,,,minerals 6 | food 6,yes,yes,yes,,08_overlord_jobs.txt
+overlord_offspring_drone_feeder_drone,no output,complex_drone,planet_overlord_offspring_drone_feeder,,,,minerals 6 | food 6,yes,yes,yes,,08_overlord_jobs.txt
+overlord_propagandist,no output,specialist,planet_overlord_propagandists,,unity 0.5,,,yes,yes,yes,,08_overlord_jobs.txt
+overlord_propagandist_drone,no output,complex_drone,planet_overlord_propagandists,,unity 0.5,,,yes,yes,yes,,08_overlord_jobs.txt
+overlord_ranger,no output,worker,,,,,,yes,yes,yes,unity,08_overlord_jobs.txt
+overlord_ranger_drone,no output,simple_drone,,,,,,yes,yes,yes,unity,08_overlord_jobs.txt
+overlord_reassigner,no output,specialist,planet_overlord_reassigners,,,,minerals 6 | food 6,yes,yes,yes,,08_overlord_jobs.txt
+overlord_reassigner_drone,no output,complex_drone,planet_overlord_reassigners,,,,minerals 6 | food 6,yes,yes,yes,,08_overlord_jobs.txt
+overlord_recruiter,no output,specialist,planet_overlord_recruiters,,energy 5 unity 1,,,yes,yes,yes,soldier,08_overlord_jobs.txt
+overlord_recruiter_drone,no output,complex_drone,planet_overlord_recruiters,,energy 5 unity 1,,,yes,yes,yes,soldier,08_overlord_jobs.txt
+overlord_replicator,no output,complex_drone,planet_pop_assemblers,,alloys 1,,,yes,yes,yes,,08_overlord_jobs.txt
+overlord_spawning_drone,no output,complex_drone,planet_pop_assemblers,,,,food 5 | minerals 5 | alloys 2,yes,yes,yes,,08_overlord_jobs.txt
+overlord_spawning_drone_lithoid,no output,complex_drone,planet_jobs,,minerals 5,,,no,no,no,,08_overlord_jobs.txt
+overlord_trader,no output,specialist,planet_overlord_traders,,trade 7,,,yes,yes,yes,trade,08_overlord_jobs.txt
+overlord_trader_drone,no output,complex_drone,planet_overlord_traders,,energy 7,,,yes,yes,yes,trade,08_overlord_jobs.txt
+patrol_drone,scholar,complex_drone,planet_jobs_patrol_drone,unity 0.5,,,,yes,yes,yes,crime enforcer,04_gestalt_jobs.txt
+pearl_diver,no output,,,,,,,no,no,no,,02_specialist_jobs.txt
+peasant,industrialist,worker,planet_farmers,food 2,,,,yes,no,yes,,05_primitive_jobs.txt
+peasant_lithoid,industrialist,worker,planet_farmers,minerals 2,,,,no,no,no,,05_primitive_jobs.txt
+physician_drone,scholar,complex_drone,planet_doctors,unity 3,energy 4,,,yes,yes,yes,unity,16_shroud_jobs.txt
+physicist,scholar,specialist,planet_physicists,physics_research 3,consumer_goods 1.5,physics_research 2 | physics_research 1 sr_dark_matter 0.2,consumer_goods 1.5,yes,yes,yes,research,02_specialist_jobs.txt
+politician,scholar,ruler,planet_politicians,unity 5,consumer_goods 3,trade 4 | trade 6 unity -1.5 | engineering_research 1 physics_research 1 society_research 1 unity -1 | unity 1 | unity 2 | engineering_research 2 | unity 1.5 | unity 2 | unity 1 | trade 6,,yes,yes,yes,unity amenities,01_ruler_jobs.txt
+polytechnic_drone,scholar,complex_drone,planet_mentors,engineering_research 1.05 physics_research 1.05 society_research 1.05 unity 1.05,minerals 7,,,yes,yes,yes,,04_gestalt_jobs.txt
+polytechnic_mentor,scholar,specialist,planet_mentors,engineering_research 1.05 physics_research 1.05 society_research 1.05 unity 1.05,consumer_goods 3,,,yes,yes,yes,,02_specialist_jobs.txt
+pre_sapient,no output,pre_sapients,pop_category_pre_sapients,,,,,yes,yes,yes,,05_primitive_jobs.txt
+pre_sapient_nascent,no output,pre_sapients,pop_category_pre_sapients,,,,,no,no,no,,05_primitive_jobs.txt
+preacher,no output,specialist,,,,,,no,no,no,,02_specialist_jobs.txt
+primitive_administrator,scholar,specialist,planet_bureaucrats,unity 2,consumer_goods 1,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_bureaucrat,scholar,ruler,planet_politicians,unity 1,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_entertainer,no output,specialist,,,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_farmer,industrialist,worker,planet_farmers,food 3,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_hive_brain_drone,scholar,complex_drone,planet_researchers,engineering_research 1 physics_research 1 society_research 1,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_hive_cerebellum_drone,scholar,complex_drone,planet_researchers,engineering_research 0.5 physics_research 0.5 society_research 0.5,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_hive_factory_drone,industrialist,simple_drone,planet_artisans,alloys 2,minerals 2,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_hive_farmer,industrialist,simple_drone,planet_farmers,food 3,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_hive_miner,industrialist,simple_drone,planet_miners,minerals 3,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_hive_spawning_drone,no output,complex_drone,,,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_hive_synapse_drone,scholar,complex_drone,planet_bureaucrats,unity 0.5,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_hive_synapse_drone_2,scholar,complex_drone,planet_bureaucrats,unity 1,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_hive_technician,industrialist,simple_drone,planet_technician,energy 1,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_hive_warrior,no output,simple_drone,,,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_hive_warrior_2,no output,simple_drone,,,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_laborer,mixed,specialist,planet_jobs_productive,alloys 1 consumer_goods 2,minerals 4,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_miner,industrialist,worker,planet_miners,minerals 3,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_noble,scholar,ruler,planet_politicians,unity 1,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_priest,scholar,specialist,planet_jobs,unity 0.5,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_priest_2,scholar,specialist,planet_jobs,unity 1,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_researcher,scholar,specialist,planet_researchers,engineering_research 0.5 physics_research 0.5 society_research 0.5,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_researcher_2,scholar,specialist,planet_researchers,engineering_research 1 physics_research 1 society_research 1,consumer_goods 1,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_technician,industrialist,worker,planet_technician,energy 1,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_warrior,no output,specialist,,,,,,yes,yes,yes,,05_primitive_jobs.txt
+primitive_warrior_2,no output,specialist,,,,,,yes,yes,yes,,05_primitive_jobs.txt
+principal_pilot,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+production_overseer,scholar,specialist,planet_production_overseers,engineering_research 2,consumer_goods 1,,,yes,yes,yes,unity,16_shroud_jobs.txt
+professor,scholar (variants),ruler,planet_professors,,consumer_goods 2,society_research 4 unity 4,,yes,no,no,unity research ethic_attraction leader,18_force_of_will_jobs.txt
+puddle_technician,industrialist,worker,planet_farmers,alloys 1 food 6,,food -1 | food -3,,yes,no,no,food alloys,06_event_jobs.txt
+puddle_technician_drone,industrialist,simple_drone,planet_farmers,alloys 1 food 6,,food -1 | food -3,,no,yes,yes,food alloys,06_event_jobs.txt
+purge,no output,purge,planet_purge_jobs,,,,,yes,yes,yes,,00_other_jobs.txt
+purge_labor_camps,industrialist,purge,planet_purge_jobs,food 3 minerals 3,,food 1 | food 2 | minerals 1 | minerals 2,,yes,yes,yes,,00_other_jobs.txt
+purge_lithoid,no output,purge,planet_purge_jobs,,,,,no,no,no,,00_other_jobs.txt
+purge_matrix,industrialist,purge,planet_purge_jobs,energy 6,,energy 1 | energy 2,,yes,yes,yes,,00_other_jobs.txt
+purge_processing,industrialist,purge,planet_purge_jobs,food 6,,food 1 | food 2,,yes,yes,yes,,00_other_jobs.txt
+purge_processing_infernal,industrialist,purge,planet_purge_jobs,alloys 2,,alloys 1 | alloys 2 | alloys 3,,no,no,no,,00_other_jobs.txt
+purge_processing_lithoid,industrialist,purge,planet_purge_jobs,minerals 6,,minerals 1 | minerals 2,,no,no,no,,00_other_jobs.txt
+purge_processing_robot,industrialist,purge,planet_purge_jobs,alloys 3,,alloys 1 | alloys 2,,yes,yes,yes,,00_other_jobs.txt
+purge_robot,no output,purge,planet_purge_jobs,,,,,yes,yes,yes,,00_other_jobs.txt
+purge_sacrifice,scholar,purge,planet_purge_jobs,unity 2.5,,sr_zro 2,,yes,yes,yes,,00_other_jobs.txt
+ranger,no output,worker,,,,,,no,no,no,,03_worker_jobs.txt
+ratling_scavenger,mixed,worker,planet_farmers,consumer_goods 1 food 1 minerals 1,,,,no,no,no,food minerals consumer_goods,06_event_jobs.txt
+reassigner,no output,specialist,planet_jobs,,consumer_goods 2,,,yes,yes,yes,pop_assembly,02_specialist_jobs.txt
+replicator,no output,complex_drone,planet_pop_assemblers,,alloys 1,,,yes,yes,yes,pop_assembly,04_gestalt_jobs.txt
+researcher,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+resort_worker,scholar,specialist,planet_entertainers,trade 4 unity 1,consumer_goods 2,,,yes,yes,yes,unity amenities,02_specialist_jobs.txt
+robot_caretaker,scholar,specialist,planet_bureaucrats,engineering_research 2.5 unity 2.5,,,,yes,yes,yes,research unity,06_event_jobs.txt
+roboticist,no output,specialist,planet_pop_assemblers,,alloys 2,,alloys 1 | alloys 0.35,yes,yes,yes,pop_assembly,02_specialist_jobs.txt
+sand_caretaker,neutral,specialist,planet_jobs_productive,sr_zro 1,energy 10,,,yes,yes,yes,,15_strange_worlds_jobs.txt
+sand_whisperer,neutral,specialist,planet_jobs_productive,sr_zro 1,energy 10,,,yes,yes,yes,,15_strange_worlds_jobs.txt
+scrap_miner,no output,,,,,,,no,no,no,,03_worker_jobs.txt
+scrap_miner_drone,no output,simple_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+servant,no output,worker,,,,,,yes,yes,yes,amenities,00_other_jobs.txt
+ship_logistics_officer,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+ship_weapons_officer,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+shroud_trader,scholar,specialist,planet_traders,trade 6,consumer_goods 1,unity 2,consumer_goods 1,yes,yes,yes,trade amenities,16_shroud_jobs.txt
+skywatcher,no output,specialist,planet_soldiers,,alloys 1,,,yes,no,no,soldier,15_biogenesis_jobs.txt
+skywatcher_drone,no output,complex_drone,planet_soldiers,,alloys 1,,,yes,yes,yes,soldier,15_biogenesis_jobs.txt
+slave_orderly,no output,worker,,,,,,yes,yes,yes,,16_shroud_jobs.txt
+slave_overseer,scholar (variants),worker,planet_enforcers,,,unity 1 | unity 2.5,consumer_goods 1,yes,yes,yes,crime enforcer,00_other_jobs.txt
+slave_toiler,no output,worker,,,,,,yes,yes,yes,amenities,00_other_jobs.txt
+slave_unemployment,no output,slave_unemployment,,,,,,yes,yes,yes,,00_other_jobs.txt
+solarpunk_anarchist,scholar,ruler,planet_politicians,unity 3,,,,yes,yes,yes,,05_primitive_jobs.txt
+soldier,scholar (variants),specialist,planet_soldiers,,alloys 1,engineering_research 0.5 society_research 0.5,consumer_goods 0.5,yes,no,no,soldier,02_specialist_jobs.txt
+space_junk_collector,industrialist,specialist,planet_jobs_productive,alloys 5,energy 10,,,yes,yes,yes,,15_strange_worlds_jobs.txt
+space_time_anomaly_researcher,scholar,specialist,planet_researchers,engineering_research 2 physics_research 4 sr_dark_matter 0.2,consumer_goods 2,,,yes,yes,yes,research,06_event_jobs.txt
+space_time_anomaly_researcher_gestalt,scholar,complex_drone,planet_researchers,engineering_research 2 physics_research 4 sr_dark_matter 0.2,,,energy 4 | minerals 6,yes,yes,yes,research,06_event_jobs.txt
+spawning_drone,scholar (variants),complex_drone,planet_pop_assemblers,,,society_research 1.75 | society_research 1.75,food 5 | minerals 5 | alloys 2 | food 5 | minerals 5 | alloys 2,yes,yes,yes,pop_assembly,04_gestalt_jobs.txt
+spe_colonist,mixed (variants),specialist,planet_jobs,,,food 1 | minerals 1 | alloys 1 | energy 1 | consumer_goods 1 | engineering_research 1 physics_research 1 society_research 1 | alloys 1,,no,no,no,amenities,16_shroud_jobs.txt
+special_operations_commander,no output,,,,,,,no,no,no,,10_paragon_fake_jobs.txt
+squire,no output,worker,planet_squires,,alloys 0.5,,alloys 0.5,yes,no,no,soldier amenities,03_worker_jobs.txt
+stasis_warden,scholar,specialist,planet_enforcers,physics_research 2,,unity 1 | unity 2.5,consumer_goods 1,yes,yes,yes,research enforcer crime,06_event_jobs.txt
+stasis_warden_drone,scholar,complex_drone,planet_jobs,physics_research 2 unity 0.5,,,,yes,yes,yes,research enforcer crime,06_event_jobs.txt
+steward,no output,specialist,,,,,,no,no,no,,02_specialist_jobs.txt
+storm_dancer,no output,specialist,,,,,,no,no,no,,99_swap_jobs.txt
+stratovent_refiner,neutral (extraction),specialist,planet_miners,exotic_gases 2,,,,yes,yes,yes,strategic_resource exotic_gases,06_event_jobs.txt
+stratovent_refiner_minerals,industrialist,specialist,planet_miners,exotic_gases 1 minerals 2,,,,yes,yes,yes,strategic_resource exotic_gases minerals,06_event_jobs.txt
+stratovent_refiner_upg,neutral (extraction),specialist,planet_miners,exotic_gases 3,,,,yes,yes,yes,strategic_resource exotic_gases,06_event_jobs.txt
+stratovent_researcher,scholar,specialist,planet_researchers,society_research 1.5 trade 3,consumer_goods 3,,,yes,yes,yes,research trade amenities,06_event_jobs.txt
+synapse_drone,no output,complex_drone,,,,,,no,no,no,,04_gestalt_jobs.txt
+technician,industrialist,worker,planet_technician,energy 6,,energy 2 | energy -3,,yes,no,no,energy,03_worker_jobs.txt
+technician_drone,industrialist,simple_drone,planet_technician,energy 6,,energy 2 | energy 4 | energy -3,,yes,yes,yes,energy,04_gestalt_jobs.txt
+technophant,scholar,ruler,planet_bureaucrats,engineering_research 2.5 unity 5,consumer_goods 3,,,no,no,no,unity research amenities,13_machine_age_jobs.txt
+telepath,scholar,specialist,planet_telepaths,unity 4.5,energy 1,unity 1 | unity 2.5 | engineering_research 1 physics_research 1 society_research 1 | engineering_research 1 physics_research 1 society_research 1 | engineering_research 2 physics_research 2 society_research 2,consumer_goods 1 | energy 2,no,no,no,crime enforcer unity telepath psionic_aura,02_specialist_jobs.txt
+telepath_drone,scholar,complex_drone,planet_telepaths,unity 4.5,energy 1,unity 1 | unity 2.5 | engineering_research 1 physics_research 1 society_research 1 | engineering_research 1 physics_research 1 society_research 1 | engineering_research 2 physics_research 2 society_research 2,consumer_goods 1 | energy 2,no,no,no,crime enforcer unity telepath psionic_aura,16_shroud_jobs.txt
+test_subject,scholar,criminal,planet_test_subjects,engineering_research 0.5 physics_research 0.5 society_research 1,consumer_goods 1,,,yes,no,no,research test_subject,16_shroud_jobs.txt
+test_subject_drone,scholar,deviant_drone,planet_test_subjects,engineering_research 0.5 physics_research 0.5 society_research 1,energy 1,,,yes,yes,yes,research test_subject,16_shroud_jobs.txt
+titan_hunter,no output,worker,,,,,,no,no,no,,06_event_jobs.txt
+trader,scholar,specialist,planet_traders,trade 8,consumer_goods 1,trade 2,consumer_goods 1,yes,yes,yes,trade amenities,02_specialist_jobs.txt
+transference_drone,scholar,complex_drone,planet_transference_volunteers,unity 1.5,food 5,,,yes,yes,yes,telepath unity,15_biogenesis_jobs.txt
+transference_volunteer,scholar,specialist,planet_transference_volunteers,unity 1.5,food 5,,,yes,yes,yes,telepath unity,15_biogenesis_jobs.txt
+translucer,industrialist (refining) (variants),specialist,planet_translucers,,,rare_crystals 2 | rare_crystals 2.5,minerals 10 | food 15,yes,yes,yes,strategic_resource rare_crystals,02_specialist_jobs.txt
+translucer_drone,industrialist (refining) (variants),complex_drone,planet_translucers,,,rare_crystals 2 | rare_crystals 2.5,minerals 10 | food 15,yes,yes,yes,strategic_resource rare_crystals,04_gestalt_jobs.txt
+treasure_gatherer,mixed,specialist,planet_treasure_gatherers,energy 10 minerals 4 society_research 0.5 trade 3 unity 2,consumer_goods 1,,,yes,yes,yes,energy unity minerals research,14_grand_archive_jobs.txt
+treasure_gatherer_gestalt,mixed,complex_drone,planet_treasure_gatherers,energy 10 minerals 4 society_research 0.5 unity 2,,,minerals 1 | energy 1,yes,yes,yes,energy minerals unity research,14_grand_archive_jobs.txt
+turtle_miner,no output,worker,,,,,,no,no,no,,06_event_jobs.txt
+turtle_miner_gestalt,industrialist,simple_drone,planet_miners,food 2 minerals 3,energy 2,food 1 | food 2,,yes,yes,yes,minerals food,06_event_jobs.txt
+underground_contact_drone,no output,simple_drone,,,,,,no,no,no,,06_event_jobs.txt
+underground_trade_worker,no output,specialist,,,,,,no,no,no,,06_event_jobs.txt
+unifier,no output,specialist,,,,,,no,no,no,,02_specialist_jobs.txt
+warden,no output,ruler,,,,,,no,no,no,,01_ruler_jobs.txt
+warrior_drone,no output,complex_drone,planet_soldiers,,alloys 1,,,yes,yes,yes,soldier,04_gestalt_jobs.txt
+wilderness_maintenance_drone,no output,wilderness_heart_strata,,,,,,no,no,no,,04_gestalt_jobs.txt
+wrangler,scholar,specialist,planet_primal_jobs,society_research 1 unity 1,consumer_goods 2,food 3 society_research -1 | society_research 0.5 unity 0.5 | unity 1,alloys 1 consumer_goods -2,yes,yes,yes,research unity amenities,14_grand_archive_jobs.txt
+xeno_zoo_animal,no output,pre_sapients,planet_xeno_zoo_animals,,food 1,,,yes,yes,yes,amenities,05_primitive_jobs.txt
+xeno_zoo_animal_lithoid,no output,pre_sapients,planet_xeno_zoo_animals,,minerals 1,,,no,no,no,,05_primitive_jobs.txt
+xeno_zoo_animal_lithoid_nascent,no output,pre_sapients,planet_xeno_zoo_animals,,minerals 1,,,no,no,no,,05_primitive_jobs.txt
+xeno_zoo_animal_nascent,no output,pre_sapients,planet_xeno_zoo_animals,,food 1,,,no,no,no,amenities,05_primitive_jobs.txt
+xeno_zoo_beast,no output,pre_sapients,planet_xeno_zoo_animals,,food 1,,,yes,yes,yes,amenities,05_primitive_jobs.txt
+xeno_zoo_beast_lithoid,no output,pre_sapients,planet_xeno_zoo_animals,,minerals 1,,,no,no,no,,05_primitive_jobs.txt
+xeno_zoo_beast_lithoid_nascent,no output,pre_sapients,planet_xeno_zoo_animals,,minerals 1,,,no,no,no,,05_primitive_jobs.txt
+xeno_zoo_beast_nascent,no output,pre_sapients,planet_xeno_zoo_animals,,food 1,,,no,no,no,amenities,05_primitive_jobs.txt
+xeno_zoo_keeper,no output,specialist,,,,,,no,no,no,,02_specialist_jobs.txt

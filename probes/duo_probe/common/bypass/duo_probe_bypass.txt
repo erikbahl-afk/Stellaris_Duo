@@ -1,0 +1,26 @@
+duo_probe_wormhole = {
+	name = NATURAL_WORMHOLE_GALACTIC
+	is_pathfind = yes
+	uses_action = no
+	requires_exploration = no
+	always_active = yes
+	windup_time = 0
+	winddown_time = 0
+	ftl_multiplier = 0
+	extends_sensors = yes
+	icon_frame = 12
+	remember_instances = yes
+	animation_time = 1
+	galactic_map_tooltip_header = NATURAL_WORMHOLE_GALACTIC
+	galactic_map_tooltip_desc = NATURAL_WORMHOLE_DESC
+	connection_type = one_to_one
+	ftl_ship_effect = "wormhole_ftl_ship_effect_entity"
+	ftl_bypass_effect = "wormhole_ftl_bypass_effect_entity"
+	potential = {
+		always = yes
+	}
+	country_can_use = {
+		has_country_flag = duo_probe_flag
+	}
+	on_action = "on_entering_wormhole"
+}

@@ -1,0 +1,268 @@
+namespace = duo_probe
+
+# Fired from the console on the player's country on day 1: event duo_probe.1
+# Writes every result to game.log with the prefix "duo_probe".
+
+country_event = {
+	id = duo_probe.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		log = "duo_probe.1 start"
+
+		# --- A. Treasury reads, day 1 of a default empire ---
+		duo_probe_read_resource = { RES = energy }
+		duo_probe_read_resource = { RES = minerals }
+		duo_probe_read_resource = { RES = food }
+		duo_probe_read_resource = { RES = consumer_goods }
+		duo_probe_read_resource = { RES = alloys }
+		duo_probe_read_resource = { RES = unity }
+		duo_probe_read_resource = { RES = influence }
+		duo_probe_read_resource = { RES = trade }
+		duo_probe_read_resource = { RES = physics_research }
+		duo_probe_read_resource = { RES = society_research }
+		duo_probe_read_resource = { RES = engineering_research }
+
+		# --- A2. add_resource clamping ---
+		export_resource_stockpile_to_variable = { resource = energy variable = duo_e0 }
+		set_variable = { which = duo_big value = 1000000 }
+		add_resource = { energy = 1 mult = duo_big }
+		export_resource_stockpile_to_variable = { resource = energy variable = duo_e1 }
+		log = "duo_probe A2 energy start=\\[This.duo_e0] after_plus_1000000=\\[This.duo_e1]"
+		set_variable = { which = duo_neg value = -300 }
+		add_resource = { energy = 1 mult = duo_neg }
+		export_resource_stockpile_to_variable = { resource = energy variable = duo_e2 }
+		log = "duo_probe A2 after_minus_300=\\[This.duo_e2]"
+		set_variable = { which = duo_neg2 value = -100000000 }
+		add_resource = { energy = 1 mult = duo_neg2 }
+		export_resource_stockpile_to_variable = { resource = energy variable = duo_e3 }
+		log = "duo_probe A2 after_minus_100000000=\\[This.duo_e3]"
+		set_variable = { which = duo_fix value = duo_e3 }
+		multiply_variable = { which = duo_fix value = -1 }
+		change_variable = { which = duo_fix value = duo_e0 }
+		add_resource = { energy = 1 mult = duo_fix }
+		export_resource_stockpile_to_variable = { resource = energy variable = duo_e4 }
+		log = "duo_probe A2 restored=\\[This.duo_e4]"
+
+		# --- B. Research ---
+		if = {
+			limit = { can_research_technology = tech_wilderness_node }
+			log = "duo_probe B can_research_technology tech_wilderness_node = yes"
+		}
+		else = { log = "duo_probe B can_research_technology tech_wilderness_node = no" }
+		give_technology = { tech = tech_wilderness_node message = no }
+		if = {
+			limit = { has_technology = tech_wilderness_node }
+			log = "duo_probe B give_technology potential-failing tech_wilderness_node: GRANTED"
+		}
+		else = { log = "duo_probe B give_technology potential-failing tech_wilderness_node: REFUSED" }
+
+		give_technology = { tech = tech_dyson_sphere message = no }
+		if = {
+			limit = { has_technology = tech_dyson_sphere }
+			log = "duo_probe B give_technology weight-0 tech_dyson_sphere without prerequisite: GRANTED"
+		}
+		else = { log = "duo_probe B give_technology weight-0 tech_dyson_sphere without prerequisite: REFUSED" }
+
+		add_research_option = tech_starfire_cannon
+		if = {
+			limit = { has_tech_option = tech_starfire_cannon }
+			log = "duo_probe B add_research_option potential-failing tech_starfire_cannon: ADDED"
+		}
+		else = { log = "duo_probe B add_research_option potential-failing tech_starfire_cannon: REFUSED" }
+
+		add_research_option = tech_mega_engineering
+		if = {
+			limit = { has_tech_option = tech_mega_engineering }
+			log = "duo_probe B add_research_option without prerequisites tech_mega_engineering: ADDED"
+		}
+		else = { log = "duo_probe B add_research_option without prerequisites tech_mega_engineering: REFUSED" }
+
+		give_technology = { tech = tech_repeatable_command_limit message = no }
+		give_technology = { tech = tech_repeatable_command_limit message = no }
+		if = {
+			limit = { has_technology = tech_repeatable_command_limit }
+			log = "duo_probe B repeatable given twice: has it"
+		}
+
+		add_modifier = { modifier = duo_probe_no_alternatives days = -1 }
+		add_research_option = tech_administrative_ai
+		if = {
+			limit = { has_tech_option = tech_administrative_ai }
+			log = "duo_probe B with num_tech_alternatives_add -3, permanent option tech_administrative_ai: PRESENT"
+		}
+		else = { log = "duo_probe B with num_tech_alternatives_add -3, permanent option tech_administrative_ai: ABSENT" }
+
+		# --- C. Modifier stacking and negative multipliers (read daily by duo_probe.2) ---
+		add_modifier = { modifier = duo_probe_minerals_minus days = -1 }
+		set_variable = { which = duo_m value = -7 }
+		add_modifier = { modifier = duo_probe_flat_energy days = -1 multiplier = duo_m }
+		log = "duo_probe C added minerals -0.9 job mult and flat energy x -7"
+
+		# --- D. Wormholes ---
+		set_country_flag = duo_probe_flag
+		capital_scope = { solar_system = { save_event_target_as = duo_home } }
+		random_system = {
+			limit = {
+				distance = { source = event_target:duo_home min_distance >= 150 }
+				has_natural_wormhole = no
+			}
+			save_event_target_as = duo_far
+		}
+		event_target:duo_home = { spawn_natural_wormhole = { bypass_type = duo_probe_wormhole random_pos = yes } }
+		event_target:duo_far = { spawn_natural_wormhole = { bypass_type = duo_probe_wormhole random_pos = yes } }
+		event_target:duo_home = { link_wormholes = event_target:duo_far }
+		if = {
+			limit = { event_target:duo_home = { has_natural_wormhole = yes } }
+			log = "duo_probe D custom bypass type spawned in home system: YES"
+		}
+		else = { log = "duo_probe D custom bypass type spawned in home system: NO" }
+
+		# --- E. Planet transfer without the starbase ---
+		random_country = {
+			limit = { is_ai = yes is_country_type = default }
+			save_event_target_as = duo_ai
+		}
+		event_target:duo_home = {
+			random_system_planet = {
+				limit = { is_colony = no is_star = no is_asteroid = no }
+				save_event_target_as = duo_tx_planet
+			}
+		}
+		event_target:duo_tx_planet = {
+			create_colony = {
+				owner = event_target:duo_ai
+				species = event_target:duo_ai
+			}
+		}
+		if = {
+			limit = { event_target:duo_tx_planet = { owner = { is_same_value = event_target:duo_ai } } }
+			log = "duo_probe E colony for AI created in player home system: owner is AI"
+		}
+		else = { log = "duo_probe E colony for AI in player home system: owner is NOT the AI" }
+
+		# --- F. Daily tick ---
+		set_variable = { which = duo_day value = 0 }
+		country_event = { id = duo_probe.2 days = 1 }
+		log = "duo_probe.1 end"
+	}
+}
+
+country_event = {
+	id = duo_probe.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		change_variable = { which = duo_day value = 1 }
+		export_trigger_value_to_variable = { trigger = days_passed variable = duo_dp }
+		export_resource_stockpile_to_variable = { resource = energy variable = duo_de }
+		export_resource_income_to_variable = { resource = energy variable = duo_di }
+		export_resource_produce_to_variable = { resource = minerals variable = duo_mp }
+		export_resource_stockpile_to_variable = { resource = minerals variable = duo_ms }
+		log = "duo_probe F day=\\[This.duo_day] days_passed=\\[This.duo_dp] energy_stock=\\[This.duo_de] energy_income=\\[This.duo_di] minerals_produce=\\[This.duo_mp] minerals_stock=\\[This.duo_ms]"
+		if = {
+			limit = { check_variable = { which = duo_day value = 10 } }
+			add_modifier = { modifier = duo_probe_minerals_plus days = -1 }
+			log = "duo_probe C added minerals +0.5 job mult on day 10"
+		}
+		if = {
+			limit = { check_variable = { which = duo_day value = 20 } }
+			remove_modifier = duo_probe_minerals_minus
+			remove_modifier = duo_probe_minerals_plus
+			log = "duo_probe C removed both minerals mults on day 20"
+		}
+		if = {
+			limit = {
+				check_variable = { which = duo_day value = 30 }
+				exists = event_target:duo_tx_planet
+			}
+			if = {
+				limit = { event_target:duo_tx_planet = { owner = { is_same_value = event_target:duo_ai } } }
+				log = "duo_probe E day 30: transferred colony still owned by the AI"
+			}
+			else = { log = "duo_probe E day 30: transferred colony NOT owned by the AI any more" }
+		}
+		if = {
+			limit = { check_variable = { which = duo_day value < 45 } }
+			country_event = { id = duo_probe.2 days = 1 }
+		}
+	}
+}
+
+# duo_probe.3  _mult stacking across monthly recalculations. Fire on day 1: event duo_probe.3
+# Phase 0 (month 1): no modifier. Phase 1 (month 2): planet_jobs_minerals_produces_mult -0.9.
+# Phase 2 (month 3): plus planet_miners_minerals_produces_mult +0.9 (child category).
+# Additive: phase 2 returns to about phase 0. Multiplicative: phase 2 is about 0.19 of phase 0.
+country_event = {
+	id = duo_probe.3
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "duo_probe.3 start"
+		set_variable = { which = duo_m3 value = 0 }
+		country_event = { id = duo_probe.4 days = 2 }
+	}
+}
+
+country_event = {
+	id = duo_probe.4
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		change_variable = { which = duo_m3 value = 1 }
+		export_resource_produce_to_variable = { resource = minerals variable = duo_m3p }
+		export_trigger_value_to_variable = { trigger = num_pops variable = duo_m3pops }
+		log = "duo_probe G step=[This.duo_m3] minerals_produce=[This.duo_m3p] pops=[This.duo_m3pops]"
+		if = {
+			limit = { check_variable = { which = duo_m3 value = 1 } }
+			add_modifier = { modifier = duo_probe_minerals_minus days = -1 }
+			log = "duo_probe G added planet_jobs_minerals_produces_mult -0.9"
+		}
+		if = {
+			limit = { check_variable = { which = duo_m3 value = 2 } }
+			add_modifier = { modifier = duo_probe_miners_plus days = -1 }
+			log = "duo_probe G added planet_miners_minerals_produces_mult +0.9"
+		}
+		if = {
+			limit = { check_variable = { which = duo_m3 value < 4 } }
+			country_event = { id = duo_probe.4 days = 30 }
+		}
+	}
+}
+
+# duo_probe.5  Where does a one-off research grant go? Fire on day 1: event duo_probe.5
+country_event = {
+	id = duo_probe.5
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		export_resource_stockpile_to_variable = { resource = physics_research variable = duo_r0 }
+		add_resource = { physics_research = 1000 }
+		export_resource_stockpile_to_variable = { resource = physics_research variable = duo_r1 }
+		export_resource_income_to_variable = { resource = physics_research variable = duo_ri }
+		log = "duo_probe H physics stock before=[This.duo_r0] after_grant_1000=[This.duo_r1] income=[This.duo_ri]"
+		set_variable = { which = duo_rstep value = 0 }
+		country_event = { id = duo_probe.6 days = 10 }
+	}
+}
+
+country_event = {
+	id = duo_probe.6
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		change_variable = { which = duo_rstep value = 1 }
+		export_resource_stockpile_to_variable = { resource = physics_research variable = duo_r2 }
+		if = {
+			limit = { is_researching_any_technology = yes }
+			log = "duo_probe H step=[This.duo_rstep] physics stock=[This.duo_r2] researching=yes"
+		}
+		else = { log = "duo_probe H step=[This.duo_rstep] physics stock=[This.duo_r2] researching=no" }
+		if = {
+			limit = { check_variable = { which = duo_rstep value < 4 } }
+			country_event = { id = duo_probe.6 days = 15 }
+		}
+	}
+}

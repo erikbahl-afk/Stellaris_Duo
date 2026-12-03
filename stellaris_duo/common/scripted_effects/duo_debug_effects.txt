@@ -1,0 +1,105 @@
+# Stellaris Duo debug effects.
+
+# Scope: the player. Picks the AI stand-in and marks both as role candidates.
+duo_debug_pick_standin = {
+	duo_read_switches = yes
+	set_country_flag = duo_candidate
+	save_event_target_as = duo_debug_player
+	if = {
+		limit = { is_hive_empire = yes }
+		random_playable_country = {
+			limit = { is_ai = yes is_country_type = default is_hive_empire = yes }
+			save_event_target_as = duo_debug_standin
+		}
+	}
+	else_if = {
+		limit = { is_machine_empire = yes }
+		random_playable_country = {
+			limit = { is_ai = yes is_country_type = default is_machine_empire = yes }
+			save_event_target_as = duo_debug_standin
+		}
+	}
+	else = {
+		random_playable_country = {
+			limit = { is_ai = yes is_country_type = default is_gestalt = no }
+			save_event_target_as = duo_debug_standin
+		}
+	}
+	# Fallback: any AI empire (the mod warns about the mismatch and runs anyway).
+	if = {
+		limit = { NOT = { exists = event_target:duo_debug_standin } }
+		random_playable_country = {
+			limit = { is_ai = yes is_country_type = default }
+			save_event_target_as = duo_debug_standin
+		}
+	}
+	if = {
+		limit = { exists = event_target:duo_debug_standin }
+		event_target:duo_debug_standin = { set_country_flag = duo_candidate }
+	}
+	else = { log = "duo debug: no AI empire found to pair with" }
+}
+
+# Any scope. Logs how many techs each empire lacks that the mirror should have given it.
+# Expected: 0 and 0. Anything else means the instant mirror missed a tech.
+duo_debug_audit_mirror = {
+	event_target:duo_scholar = {
+		set_variable = { which = duo_audit_miss value = 0 }
+		duo_audit_to_scholar = yes
+		log = "duo audit: scholar lacks \\[This.duo_audit_miss] mirrored techs"
+	}
+	event_target:duo_industrialist = {
+		set_variable = { which = duo_audit_miss value = 0 }
+		duo_audit_to_industrialist = yes
+		log = "duo audit: industrialist lacks \\[This.duo_audit_miss] mirrored techs"
+	}
+}
+
+# Country scope: the same line for an unpaired empire (no research lines).
+duo_debug_log_reference = {
+	export_trigger_value_to_variable = { trigger = num_researched_techs variable = duo_dbg_techs }
+	export_trigger_value_to_variable = { trigger = num_repeatable_techs variable = duo_dbg_rep }
+	log = "duo reference: \\[This.GetName] techs=\\[This.duo_dbg_techs] repeatables=\\[This.duo_dbg_rep]"
+}
+
+# Country scope: one line of state for the log.
+duo_debug_log_state = {
+	export_trigger_value_to_variable = { trigger = num_researched_techs variable = duo_dbg_techs }
+	export_trigger_value_to_variable = { trigger = num_repeatable_techs variable = duo_dbg_rep }
+	export_trigger_value_to_variable = { trigger = count_tech_options parameters = { area = physics } variable = duo_dbg_opt_p }
+	export_trigger_value_to_variable = { trigger = count_tech_options parameters = { area = society } variable = duo_dbg_opt_s }
+	export_trigger_value_to_variable = { trigger = count_tech_options parameters = { area = engineering } variable = duo_dbg_opt_e }
+	log = "duo state: \\[This.GetName] techs=\\[This.duo_dbg_techs] repeatables=\\[This.duo_dbg_rep] options=\\[This.duo_dbg_opt_p]/\\[This.duo_dbg_opt_s]/\\[This.duo_dbg_opt_e] lines=\\[This.duo_line_physics]/\\[This.duo_line_society]/\\[This.duo_line_engineering]"
+}
+
+# Self-test helper. Any scope. Passes when the pool (duo_P_RES on the Scholar) and both
+# stockpiles read into duo_test_g equal duo_test_exp on the Scholar. Result: global flag
+# duo_test_ok (set on a pass, removed on a fail).
+duo_debug_check_pool_value = {
+	event_target:duo_scholar = {
+		set_variable = { which = duo_test_d1 value = duo_P_$RES$ }
+		subtract_variable = { which = duo_test_d1 value = duo_test_exp }
+		set_variable = { which = duo_test_d2 value = duo_test_g }
+		subtract_variable = { which = duo_test_d2 value = duo_test_exp }
+	}
+	event_target:duo_industrialist = {
+		set_variable = { which = duo_test_d3 value = duo_test_g }
+		subtract_variable = { which = duo_test_d3 value = event_target:duo_scholar.duo_test_exp }
+	}
+	if = {
+		limit = {
+			event_target:duo_scholar = {
+				check_variable = { which = duo_test_d1 value > -0.1 }
+				check_variable = { which = duo_test_d1 value < 0.1 }
+				check_variable = { which = duo_test_d2 value > -0.1 }
+				check_variable = { which = duo_test_d2 value < 0.1 }
+			}
+			event_target:duo_industrialist = {
+				check_variable = { which = duo_test_d3 value > -0.1 }
+				check_variable = { which = duo_test_d3 value < 0.1 }
+			}
+		}
+		set_global_flag = duo_test_ok
+	}
+	else = { remove_global_flag = duo_test_ok }
+}

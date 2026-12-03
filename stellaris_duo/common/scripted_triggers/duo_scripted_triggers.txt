@@ -1,0 +1,13 @@
+# Stellaris Duo scripted triggers.
+
+# Any scope. The two empires differ in broad type or in ship type.
+duo_pair_mismatch = {
+	OR = {
+		AND = { event_target:duo_scholar = { is_hive_empire = yes } event_target:duo_industrialist = { is_hive_empire = no } }
+		AND = { event_target:duo_scholar = { is_hive_empire = no } event_target:duo_industrialist = { is_hive_empire = yes } }
+		AND = { event_target:duo_scholar = { is_machine_empire = yes } event_target:duo_industrialist = { is_machine_empire = no } }
+		AND = { event_target:duo_scholar = { is_machine_empire = no } event_target:duo_industrialist = { is_machine_empire = yes } }
+		AND = { event_target:duo_scholar = { country_uses_bio_ships = yes } event_target:duo_industrialist = { country_uses_bio_ships = no } }
+		AND = { event_target:duo_scholar = { country_uses_bio_ships = no } event_target:duo_industrialist = { country_uses_bio_ships = yes } }
+	}
+}

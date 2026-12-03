@@ -1,0 +1,16 @@
+# Probe modifiers for the Stellaris Duo hook check. Throwaway.
+duo_probe_no_alternatives = {
+	num_tech_alternatives_add = -3
+}
+duo_probe_minerals_minus = {
+	planet_jobs_minerals_produces_mult = -0.9
+}
+duo_probe_minerals_plus = {
+	planet_jobs_minerals_produces_mult = 0.5
+}
+duo_probe_flat_energy = {
+	country_base_energy_produces_add = 1
+}
+duo_probe_miners_plus = {
+	planet_miners_minerals_produces_mult = 0.9
+}

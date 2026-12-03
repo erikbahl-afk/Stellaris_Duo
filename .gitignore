@@ -1,1 +1,7 @@
 .claude/settings.local.json
+
+__pycache__/
+
+# Copies of vanilla files, generated on the game computer by tools/gen_vanilla_overrides.py
+stellaris_duo/common/diplomacy_economy/
+stellaris_duo/gfx/

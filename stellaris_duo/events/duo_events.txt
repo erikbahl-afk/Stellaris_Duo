@@ -1,0 +1,335 @@
+namespace = duo
+
+# duo.1  Game start: switches, and the role popup when exactly two humans play.
+event = {
+	id = duo.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_playable_country = { duo_read_switches = yes }
+		if = {
+			limit = { count_playable_country = { count = 2 limit = { is_ai = no is_country_type = default } } }
+			every_playable_country = {
+				limit = { is_ai = no is_country_type = default }
+				set_country_flag = duo_candidate
+			}
+			every_playable_country = {
+				limit = { has_country_flag = duo_candidate }
+				country_event = { id = duo.2 }
+			}
+		}
+	}
+}
+
+# duo.2  Role popup (round 2 item 4). The first player to pick gets that role and the
+# other player gets the remaining one. A pick made after the roles are set changes nothing.
+country_event = {
+	id = duo.2
+	title = duo.2.name
+	desc = duo.2.desc
+	picture = GFX_evt_alien_city
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = duo_candidate }
+
+	option = {
+		name = duo.2.a
+		custom_tooltip = duo.2.a.tooltip
+		hidden_effect = {
+			set_country_flag = duo_wants_industrialist
+			country_event = { id = duo.4 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = duo.2.b
+		custom_tooltip = duo.2.b.tooltip
+		hidden_effect = {
+			set_country_flag = duo_wants_scholar
+			country_event = { id = duo.4 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# duo.4  Carries out a pick from the role popup. The popup's options only set a flag and fire
+# this event, because the game evaluates option effects when the popup opens, before the pair's
+# event targets exist (seen in error.log 2026-12-03).
+country_event = {
+	id = duo.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_flag = duo_roles_set } }
+			if = {
+				limit = { has_country_flag = duo_wants_industrialist }
+				duo_assign_self_industrialist = yes
+			}
+			else_if = {
+				limit = { has_country_flag = duo_wants_scholar }
+				duo_assign_self_scholar = yes
+			}
+		}
+		remove_country_flag = duo_wants_industrialist
+		remove_country_flag = duo_wants_scholar
+	}
+}
+
+# duo.3  Day-1 confirmation (round 5 item 4), with the empire-type and ship-type warnings
+# (round 8 item 2): the mod warns on a mismatch and runs anyway.
+country_event = {
+	id = duo.3
+	title = duo.3.name
+	desc = {
+		trigger = { has_country_flag = duo_role_industrialist }
+		text = duo.3.desc.industrialist
+	}
+	desc = {
+		trigger = { has_country_flag = duo_role_scholar }
+		text = duo.3.desc.scholar
+	}
+	picture = GFX_evt_alien_city
+	is_triggered_only = yes
+
+	option = {
+		name = duo.3.a
+		trigger = { NOT = { duo_pair_mismatch = yes } }
+	}
+	option = {
+		name = duo.3.b
+		trigger = { duo_pair_mismatch = yes }
+		custom_tooltip = duo.3.b.tooltip
+	}
+}
+
+# duo.10  Monthly: re-run the tech sync, so a partner that qualifies for a bound tech
+# later receives it (round 8), and the Industrialist's bound options (unit 1.6).
+event = {
+	id = duo.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { has_global_flag = duo_active }
+
+	immediate = {
+		duo_sync_techs = yes
+		event_target:duo_scholar = { country_event = { id = duo.11 days = 1 } }
+	}
+}
+
+# duo.11  Research forwarding, on the 2nd of the month. Scope: the Scholar.
+country_event = {
+	id = duo.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_country_flag = duo_role_scholar
+	}
+
+	immediate = {
+		if = {
+			limit = { check_variable = { which = duo_sw_research_forwarding value = 1 } }
+			duo_forward_research_field = { FIELD = physics }
+			duo_forward_research_field = { FIELD = society }
+			duo_forward_research_field = { FIELD = engineering }
+			duo_forward_research_stock = { FIELD = physics }
+			duo_forward_research_stock = { FIELD = society }
+			duo_forward_research_stock = { FIELD = engineering }
+			if = {
+				limit = { has_global_flag = duo_debug }
+				log = "duo research lines: scholar gets [This.duo_line_physics]/[This.duo_line_society]/[This.duo_line_engineering]"
+				event_target:duo_industrialist = {
+					log = "duo research lines: industrialist gets [This.duo_line_physics]/[This.duo_line_society]/[This.duo_line_engineering]"
+				}
+			}
+		}
+		# Step 2: trade forwarding, refreshed with the income the engine has just recalculated.
+		# (The budget lines are refreshed by the payday sync in duo.40.)
+		if = {
+			limit = { check_variable = { which = duo_sw_pool value = 1 } }
+			if = {
+				limit = { check_variable = { which = duo_sw_trade_forwarding value = 1 } }
+				duo_trade_forward = yes
+				if = {
+					limit = { has_global_flag = duo_debug }
+					event_target:duo_industrialist = {
+						export_resource_income_to_variable = { resource = trade variable = duo_dbg_ti }
+						export_resource_produce_to_variable = { resource = trade variable = duo_dbg_tp }
+						export_resource_income_to_variable = { resource = energy variable = duo_dbg_ei }
+						log = "duo trade: industrialist income [This.duo_dbg_ti] produced [This.duo_dbg_tp] own [This.duo_own_trade] line [This.duo_tl] energy income [This.duo_dbg_ei]"
+					}
+					export_resource_income_to_variable = { resource = trade variable = duo_dbg_ti }
+					log = "duo trade: scholar income [This.duo_dbg_ti] line [This.duo_tl]"
+				}
+			}
+		}
+	}
+}
+
+# duo.40  Ledger sync, daily (Confirmed defaults: "The pool syncs daily"). There is no daily
+# on_action, so the event schedules itself. Scope: the Scholar. On payday (the 2nd, see below)
+# it also removes the income paid twice through the budget lines, then refreshes them.
+country_event = {
+	id = duo.40
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_country_flag = duo_role_scholar
+		check_variable = { which = duo_sw_pool value = 1 }
+	}
+
+	immediate = {
+		# Payday. Months are 30 days, so the day of the month is days_passed modulo 30 (0 on the
+		# 1st). A daily trace (solo run 2026-12-03) showed the monthly payment between this
+		# event's run on the 1st and its run on the 2nd, so the sync on the 2nd settles it.
+		export_trigger_value_to_variable = { trigger = days_passed variable = duo_dom }
+		modulo_variable = { which = duo_dom value = 30 }
+		if = {
+			limit = {
+				check_variable = { which = duo_dom value > 0.5 }
+				check_variable = { which = duo_dom value < 1.5 }
+				has_country_flag = duo_pool_started
+				days_passed > 25
+			}
+			set_global_flag = duo_payday
+			if = {
+				limit = { has_global_flag = duo_debug }
+				log = "duo pool payday sync"
+			}
+		}
+		duo_pool_sync_all = yes
+		# The budget lines are refreshed here, right after the payday sync has removed the lines
+		# that were just paid, so the order against the refresh is fixed.
+		if = {
+			limit = {
+				has_global_flag = duo_payday
+				check_variable = { which = duo_sw_budget_line value = 1 }
+			}
+			duo_budget_line_all = yes
+		}
+		# Shared debt shows as a modifier on both empires (Confirmed defaults).
+		if = {
+			limit = { duo_pool_in_debt = yes }
+			if = {
+				limit = { NOT = { has_modifier = duo_pool_debt } }
+				add_modifier = { modifier = duo_pool_debt days = -1 }
+				event_target:duo_industrialist = { add_modifier = { modifier = duo_pool_debt days = -1 } }
+			}
+		}
+		else_if = {
+			limit = { has_modifier = duo_pool_debt }
+			remove_modifier = duo_pool_debt
+			event_target:duo_industrialist = { remove_modifier = duo_pool_debt }
+		}
+		remove_global_flag = duo_payday
+		set_country_flag = duo_pool_started
+		country_event = { id = duo.40 days = 1 }
+	}
+}
+
+# duo.41  The Industrialist changed a policy: put its trade conversion back to keeping all
+# trade ("handled by partner"). Fired from on_policy_changed, which runs after the change.
+country_event = {
+	id = duo.41
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_country_flag = duo_role_industrialist
+		event_target:duo_scholar = {
+			check_variable = { which = duo_sw_pool value = 1 }
+			check_variable = { which = duo_sw_trade_forwarding value = 1 }
+		}
+	}
+
+	immediate = {
+		duo_trade_no_conversion = yes
+	}
+}
+
+# duo.50  Day-1 setup (build step 3), once, at pairing. Scope: the Scholar.
+country_event = {
+	id = duo.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_country_flag = duo_role_scholar
+	}
+
+	immediate = {
+		duo_day1_setup = yes
+	}
+}
+
+# duo.30  Yearly, debug only: one state line per empire in game.log (the solo-run log check).
+event = {
+	id = duo.30
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { has_global_flag = duo_active has_global_flag = duo_debug }
+
+	immediate = {
+		event_target:duo_scholar = { duo_debug_log_state = yes }
+		event_target:duo_industrialist = { duo_debug_log_state = yes }
+		duo_debug_audit_mirror = yes
+		event_target:duo_scholar = { duo_debug_log_pool = yes }
+		# Reference: one unpaired AI empire, to tell the mod's effects from the game's.
+		if = {
+			limit = { NOT = { exists = event_target:duo_debug_reference } }
+			random_playable_country = {
+				limit = { is_ai = yes is_country_type = default NOT = { has_country_flag = duo_paired } }
+				save_global_event_target_as = duo_debug_reference
+			}
+		}
+		event_target:duo_debug_reference = { duo_debug_log_reference = yes }
+	}
+}
+
+# duo.20  A paired empire gained a tech: mirror it now (round 1 item 7, instant mirror).
+country_event = {
+	id = duo.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_country_flag = duo_paired
+		NOT = { has_global_flag = duo_mirroring }
+	}
+
+	immediate = {
+		if = {
+			limit = { is_last_increased_tech_repeatable = yes }
+			# Repeatables go one way, Scholar to Industrialist, one level per level.
+			if = {
+				limit = { has_country_flag = duo_role_scholar }
+				set_global_flag = duo_mirroring
+				duo_mirror_repeatable_to_industrialist = yes
+				remove_global_flag = duo_mirroring
+			}
+		}
+		else = {
+			set_global_flag = duo_mirroring
+			if = {
+				limit = { has_country_flag = duo_role_scholar }
+				event_target:duo_industrialist = { duo_mirror_to_industrialist = yes }
+			}
+			else = {
+				event_target:duo_scholar = { duo_mirror_to_scholar = yes }
+			}
+			event_target:duo_industrialist = { duo_industrialist_bound_options = yes }
+			remove_global_flag = duo_mirroring
+		}
+	}
+}

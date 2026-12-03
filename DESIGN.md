@@ -1,7 +1,7 @@
 # Stellaris Duo — design spec
 
-- **Status:** pre-build interview finished (rounds 1 to 8), with follow-ups since. No question is open and no assumption awaits confirmation. Nothing here is verified against the 4.6 files yet. No mod code yet. The hook check runs in a session on the game computer; `OVERNIGHT.md` is its runbook.
-- **Last updated:** 2026-12-03, after the even-split decision.
+- **Status:** build steps 1 (core link), 2 (treasury) and 3 (day-1 setup) are built and tested solo on the game computer (2026-12-03): `stellaris_duo/`, see "Build notes (step 1)", "Build notes (step 2)" and "Build notes (step 3)" below. Step 0, the hook check, is in `HOOKS.md`; sections revised from it are marked "Hook check:". Points that come back to the user are collected in `OVERNIGHT.md` under "Parked for the user".
+- **Last updated:** 2026-12-03, after the hook check.
 - **Target game version:** Stellaris 4.6.x (4.6.1 is live as of 2026-12-02). The game version is pinned per campaign and the mod is updated between campaigns.
 - **DLC:** the host owns everything except Willpower.
 - **Other mods in the playset:** none.
@@ -124,7 +124,7 @@ After round 6 the user asked whether two computers could be driven for testing, 
 | 1 | Rare resources | Split by production method: extraction from a deposit pays full in either empire, refining from minerals is Industrialist only. |
 | 2 | Special projects | The Industrialist gets hidden project capacity equal to the Scholar's research output in each field. Technologies stay locked. |
 | 3 | Technologies neither can research | Not settled. The user wants the gated technologies looked at in detail, since some should stay with one empire (round 8). |
-| 4 | Influence | Stays pooled, with a factor in the tunables file. |
+| 4 | Influence | Stays pooled, with a factor in the tunables file. Decided 2026-12-03: no factor; influence is pooled like every other resource. |
 | 5 | Naval capacity | Stays per empire. |
 | 6 | Tradition and edict costs | Stay vanilla, scaling with each empire's own size. |
 | 7 | Assumptions | Every assumption from the round 7 list and from the testing message is confirmed, except crisis perks: Cosmogenesis is to be looked at specifically (round 8). |
@@ -167,8 +167,8 @@ On 2026-12-03 the user decided the even-split question: the uneven shape is inte
 - Megastructure output is not penalized.
 - Vision, survey data and first contact are shared only as far as vanilla pacts share them.
 - Naval capacity, starbase capacity, leader caps and edicts stay per-empire.
-- The pact's influence cost is refunded to the pair as an income line while the pact between the two exists. Only that pact is free. If script cannot create the pact, the players click it once on day 1.
-- If the pair later forms a federation, vanilla replaces the pact and the refund ends.
+- The pair's pact costs no influence while it exists (decided 2026-12-03: a generated override of `common/diplomacy_economy`, no refund line). Only that pact is free. No effect can create the pact, so the players click it once on day 1.
+- If the pair later forms a federation, vanilla replaces the pact and the free pact ends.
 - The megastructure lock is done by overriding the affected vanilla definitions, regenerated from the game files after each patch.
 - The lock covers building and upgrading. A working megastructure gained by conquest keeps working in either empire.
 - Any research option the Industrialist holds, from debris or events, is copied to the Scholar as a permanent option. This is checked monthly.
@@ -185,7 +185,7 @@ On 2026-12-03 the user decided the even-split question: the uneven shape is inte
 - A capital cannot be handed over.
 - Vanilla icons are reused. No custom art.
 - Console-only debug commands exist to pair with an AI, resync the pool, and print the ledger.
-- The tunables file holds the penalty size, the sync interval, the diplomatic weight factor, the influence factor, and on/off switches for the pact refund, the wormhole, research forwarding and the megastructure lock.
+- The tunables file holds the penalty size, the sync interval, the diplomatic weight factor, and on/off switches for the free pact, the wormhole, the homeworld re-tool, research forwarding and the megastructure lock. (The influence factor was dropped on 2026-12-03.)
 - Both mods change the checksum. Achievements are off, and both players need identical files.
 - The spacing mod changes every galaxy size by the same rule, but only medium is tested.
 
@@ -245,6 +245,8 @@ Decided: split by production method, not by resource.
 
 If the game files cannot tell extraction jobs from refining jobs, every rare-resource job becomes neutral.
 
+Hook check: the files can tell them apart, so the rule stands. Extraction in 4.6.1 rides on the ordinary miner, technician and farmer jobs (deposit buildings and rare-resource district zones add, for example, `planet_miners_rare_crystals_produces_add`); the old extraction jobs are stubs. Refining has its own jobs with a minerals upkeep: chemist (motes), translucer (crystals) and gas refiner (gases), in their own economic categories. Refinery buildings (chemical plant, refinery, crystal plant) still exist and add rare-resource output to metallurgist and artisan jobs. The Scholar's refining is penalised through the three refining categories; a Scholar miner on a crystal deposit keeps its crystals and loses 90% of its minerals.
+
 ## Path-bound technologies (decided in round 8)
 
 Most of an ascension path sits in its tradition tree, and traditions were never shared (round 1). So a path is already mostly bound to the empire that took it. What is left is the technologies that only one of the two empires should hold. The table of those is generated from the 4.6 files and shown for veto. Nothing below names a 4.6 tech with certainty.
@@ -302,6 +304,8 @@ How the perk plays out for the Industrialist. The perk's details come from a 201
 3. It spends one of its own perk slots. The slots come from its own tradition trees, paid from pooled unity, and its trees cost more because it is the larger empire.
 4. The perk grants Ring World, Dyson Sphere and Matter Decompressor as partly researched options. They require the perk, so they are bound to the Industrialist. They stay in its research screen and are not copied to the Scholar (confirmed by the user on 2026-12-03). It researches them with the project capacity in engineering, beside the Scholar's queue, at a cost scaled by its own size.
 5. It builds them. Since 3.12 a Dyson Sphere is an upgrade of a Dyson Swarm. Alloys and influence come from the pool, and the output goes into the pool unpenalized.
+
+Hook check: in 4.6.1 the perk requires `tech_mega_engineering` and having built or repaired a megastructure (the country flag `has_built_or_repaired_megastructure`). Ring Worlds, Dyson Spheres, Sentry Arrays, Science Nexuses, Matter Decompressors, Strategic Coordination Centers, Mega Art Installations, Interstellar Assemblies, Mega Shipyards, Quantum Catapults and Dyson Guns set that flag, by building or by repair. **Arc Furnaces and Dyson Swarms do not.** Under the megastructure lock the Industrialist can still qualify through an open-to-both megastructure or any ruin. The three techs have `weight_modifier = { factor = 0 }`: they are never drawn and arrive only through the perk, so the generated table marks them bound to it, as step 4 says. `tech_ring_world` is excluded for the Wilderness origin.
 
 The Scholar gets nothing from the Industrialist's perk. It cannot build the Dyson Sphere or the Matter Decompressor in any case. For Ring Worlds it takes the perk itself; then both empires qualify and the techs are mirrored. The rows can be flipped to shared in the bound-tech table so that one perk serves both empires, but the Scholar's queue then does the research.
 
@@ -417,6 +421,8 @@ Computed from the 4.6 job, district and megastructure files:
 
 No balancing lever is added before these numbers exist (confirmed by the user on 2026-12-03).
 
+Hook check: the sheet is in `data/balance_sheet.md` (low to medium confidence; the in-game probe will replace the modelled day 1 with real figures). Break-even is about 0.9 Industrialist pops per Scholar pop at base output, 0.66 at +25%, 0.5 at +50% and 0.36 at +100%, before alloys and fleets. That is lower than the "about 2 or more" above, because 4.6 worker jobs make 4 to 6 units against 1 food and 0.25 consumer goods of pop upkeep. The direction holds. Day 1 after the re-tool runs short of consumer goods first (about 10 months of pooled stock), then food and energy. Decided by the user (2026-12-03): option (a), no lever. The mod adds nothing for day 1; the players close the gap themselves by building farming districts and artisan jobs in the first months.
+
 ## Trade policy
 
 What the sources say about 4.x, at medium confidence: a trade policy converts half of an empire's net trade into other resources and leaves the other half as trade. Wealth Creation gives energy, Consumer Benefits gives consumer goods, Marketplace of Ideas gives unity, Trade League gives a mix, and Mutual Aid includes minerals and food.
@@ -427,11 +433,15 @@ Conversion is worked out per empire from its own net trade, so with joint books 
 
 The pair follows vanilla here (confirmed by the user on 2026-12-03). Trade that vanilla leaves unconverted stays unconverted in the pair, whichever empire holds the branch offices. If 4.6 turns out to convert branch office trade, it is converted like any other trade and the user is told.
 
+Hook check: branch offices do not produce trade in 4.6.1. They pay their owner a share of the host planet's trade value as energy (`concept_branch_office_desc`; `BRANCH_OFFICE_INCOME_SCALE = 0.5`), and their buildings produce other resources. So the question dissolves: there is no branch-office trade to convert, and that energy is not pop job output, so it takes no role penalty. Policy shares in 4.6.1: most options keep half the trade (`trade = 0.5`) and convert the rest at their own rates; Mutual Aid keeps a quarter. A "handled by partner" option for the Industrialist is a new policy option with an empty `set_trade_conversions = { }`, which vanilla uses for "no conversion".
+
 ## Handover
 
 In Stellaris a system has one owner, set by who holds its starbase, and planets follow the system. Players report that a planet given to another empire snaps back to the starbase owner within days. Those reports are old and anecdotal, so the hook check tests it first.
 
 Decided in round 6: if a planet-only transfer does not stick, handover moves the whole system. A decision on any colony in the system transfers the starbase, every colony, the stations and any megastructures to the partner. The capital system is excluded.
+
+Hook check (probe, 2026-12-03): a planet-only transfer does not stick. A colony given to another empire inside a system whose starbase it does not own was taken back by the starbase owner within months ("Colony Gained! ... because we control the Starbase"). The whole-system handover above is therefore the rule, not a fallback.
 
 ## Role audit: things that are dead for one role
 
@@ -460,7 +470,7 @@ Under the expected strategy the Industrialist holds most of the territory, so it
 | What the content gives | What happens in a pair |
 | --- | --- |
 | Pooled resources as a lump sum | Lands in the pool. |
-| Research points as a lump sum | Normal for the Scholar. Forwarded from the Industrialist if research stockpiles can be read; otherwise lost. |
+| Research points as a lump sum | Normal for the Scholar. Forwarded from the Industrialist: the grant lands in its research stockpile, which moves to the Scholar each month (probe 2026-12-03). |
 | A technology | Mirrored to both. |
 | A research option, or progress on one | The option is copied to the Scholar. The progress points are lost. |
 | An empire-wide modifier on a role resource, buff or penalty | Copied to the partner, so it lands where the stat lives and a penalty cannot be dodged. |
@@ -485,6 +495,40 @@ The modifier copy works by presence, not duration: each month, if one empire has
 | 7. Final regression | Every automated check re-run on the final build, plus a fresh start per empire type. |
 
 A playtest follows each step from 1 onward.
+
+## Build notes (step 1)
+
+What building and testing step 1 settled (2026-12-03, Stellaris 4.6.1, solo runs through the debug pairing):
+
+- **Popup options are evaluated when the popup opens.** The game runs an option's effects (even inside `hidden_effect`) when it builds the window, before any pick. Options therefore only set a flag and fire a hidden event (`duo.4`) that does the work.
+- **The mirror** is driven by `on_tech_increased` (instant) plus a monthly full sync, and guarded by `can_research_technology` so the engine never refuses a grant (a refusal logs an `error.log` line). `give_technology` does not check prerequisites, so the binding rule's chain test comes from the generated table. Repeatables are mirrored one level per level, one way (Scholar to Industrialist); `give_technology` on a repeatable adds one level.
+- **Research lock.** `num_tech_alternatives_add` at −20 stops new draws; the AI Industrialist never researched its leftover starting options in the solo runs. The leftover options are parked for the user.
+- **Research forwarding** reads `export_resource_income_to_variable` per research field on the 2nd of the month, after the monthly recalculation, and injects the partner's own output through `country_base_<field>_research_produces_add` with a variable multiplier. It must run once a month only: a second run on the same day reads the income from before the line changed and sets wrong lines for a month (seen once, fixed). One-off research lands in a research stockpile; the same event moves the Industrialist's stockpile to the Scholar with `add_resource` and a variable multiplier.
+- **Solo runs** use the console command `observe` after the debug pairing: both empires play as AI and no popup stops the game. Console events do not fire in observer mode, so the mod logs its own state yearly when the debug switch is on.
+- **Early research is slow in 4.6.1.** No empire, paired or not, finished a tech in the first two to three years of the solo runs. Tests that need finished techs grant them by script (`duo_debug.20`).
+
+## Build notes (step 2)
+
+What building and testing the shared treasury settled (2026-12-03, solo runs through the debug pairing):
+
+- **The ledger runs as specified**, once a day from a self-rescheduling event. A self-test checks that a gain in one empire and spending in the other reach both stockpiles, and that a fixed income of 100 a month in one empire grows the pool by exactly 100 a month through three paydays with the budget line on (`duo_debug.4`).
+- **Payday is the 2nd.** The engine makes the monthly payment between the daily event's run on the 1st and its run on the 2nd (`HOOKS.md`). The sync on the 2nd removes the income paid twice (`D`, the two budget lines in force at the payment) and then refreshes the budget lines, in that order. The spec's "refreshed daily except on day 1" is not needed, since income only changes at the monthly tick.
+- **Clamping.** When a stockpile sits at its cap, or at zero with a negative income, on payday, the ledger counts the income read on payday instead of the clamped change. This keeps the pool's income when one empire's storage is full.
+- **Pooled list.** Generated from the resource file by `tools/gen_pool.py` (`data/pooled_resources.md`, for veto): 18 resources. Not pooled: the three research types, menace, advanced logic, crystallized entropy, valor (`integrity`), feral insight and willpower.
+- **Trade.** The Industrialist gets `set_trade_conversions = { trade = 1 }` at pairing, monthly and after any policy change (an empty conversion throws trade away). Its trade income is moved one way to the Scholar each month with a pair of lines that cancel, so the Scholar's policy converts it once and the ledger needs no correction for trade. The policy screen still offers the Industrialist other options; picking one is undone at once.
+- **Debt** shows as the static modifier "Duo: Shared Debt" on both empires while any pooled resource is below zero (self-test `pool_debt_shown`, `pool_debt_cleared`). It has no effect of its own: the engine's deficit penalties already apply while both stockpiles sit at zero.
+- **Not built yet:** the amounts in the debt tooltip and the second, independent ledger auditor of the exit criteria. The influence factor was dropped (decided 2026-12-03).
+- **Effect:** in the 8-year solo runs every yearly reading of the pool was positive for every resource; every step-1 run had gone bankrupt in food and energy by year 2.
+
+## Build notes (step 3)
+
+What building and testing the day-1 setup settled (2026-12-03, solo runs through the debug pairing). The setup runs once, at pairing (`duo.50`), with a switch for each part.
+
+- **Homeworld re-tool.** The spec predates 4.x zones, so "out-of-role buildings and districts are replaced by in-role ones" is applied to districts, zones and buildings. The Scholar's capital swaps every rural district (generator, mining, farming, and the volcanic-world equivalents) for one level of its urban district (city, hive or nexus), and its mixed industry zone for a consumer goods zone (Civilian Industries moves into it; a gestalt Scholar gets a research zone). The Industrialist's capital swaps Archives for a housing zone (no in-role urban zone exists besides the foundry, which is already in the other slot) and its mixed industry zone and Civilian Industries for a foundry zone and foundry. Capitals with none of the three urban districts (habitats, ring worlds, arks, Wilderness) are left as they are. Self-test: `retool_scholar`, `retool_industrialist`. **Chosen by the build, open for veto:** the housing zone on the Industrialist and the consumer goods zone on the Scholar.
+- **Day 1 after the re-tool is different from the model.** Urban zone jobs scale with the district level, so the Scholar's 9 swapped districts raise its capital to 12 city levels, all staffed: about +22 of each research, +89 consumer goods, and −80 minerals and −32 food on the Scholar's capital alone (UNE start). `data/balance_sheet.md` assumed city districts with no zone jobs. In the solo run the AI Industrialist covered it and every pooled resource stayed positive (see the log in `OVERNIGHT.md`); human players have to build mining and farming districts early, as decision (a) for the day-1 gap expects.
+- **Wormhole.** A custom bypass type `duo_wormhole` (`common/bypass/duo_bypasses.txt`), spawned in both home systems and linked system to system as vanilla does. The pair can use it from day 1; anyone else needs Wormhole Stabilization. Two engine details: a type that remembers instances showed "Requires exploration" with an unknown destination even with `requires_exploration = no`, so the type remembers no instances and the pair gets `add_seen_bypass_type`; and `add_seen_bypass` refused the bypass targets. The `distance` trigger with `bypass_empire` counts the wormhole as one jump for the pair and not for a third empire without the technology (self-tests `wormhole_pair_path`, `wormhole_closed_to_others`). The tooltip reads "Duo Wormhole, Connected to" the partner's home.
+- **Free pact.** `tools/gen_vanilla_overrides.py` writes the whole-file override of `common/diplomacy_economy/00_diplomacy_economy.txt` with one added condition on the `defensive_pact` upkeep: no upkeep while the global flag `duo_free_pact` is set and both sides are the paired empires. The players form the pact themselves. Untested in game: the AI stand-in cannot be made to sign a pact, so the condition is tested on its own (`free_pact_condition`) and the override is checked for loading without `error.log` lines.
+- **Generated copies of vanilla files** (the diplomacy override and three modifier icons the custom bypass type needs) are not in the repository, which holds no game files. They are listed in `.gitignore` and generated on the game computer: `python -I tools/gen_vanilla_overrides.py <vanilla_root> <install> <repo>`.
 
 ## Distribution and testing
 
@@ -590,7 +634,10 @@ Known limits:
 
 ### Technology and research
 
-- When either empire gains a tech, grant it to the other (`give_technology`, or `copy_techs_from`).
+- When either empire gains a tech, grant it to the other (`give_technology`, or `copy_techs_from`). Hook check: `copy_techs_from` honours draw weights, so it would skip the never-drawn techs (Galactic Wonders and others) even for a partner that qualifies; the mirror uses `give_technology` per tech with `message = no`, driven by the generated table.
+- Hook check: the generated table has a case the rules above do not name: a tech that a path **forbids** (for example `tech_psionic_theory` for the Endbringers and Mindwardens origins). Decided by the user (2026-12-03): the mirror does not push such a tech to a partner on that path. The 47 cases are to be reviewed one by one later; until then the rule covers all of them.
+- Hook check: there is no daily on_action. The daily sync is a self-rescheduling event (`days = 1`). Its order against the monthly payment is a probe.
+- Hook check: every vanilla object the mod changes (megastructures, council seats, the pact upkeep, the trade policy) is overridden by replacing the whole vanilla file under its own name. Redefining a single key works but logs one `error.log` line per key, which the exit criteria do not allow.
 - Block the Industrialist from researching technologies, for example by reducing its research alternatives to zero.
 - The Industrialist probably still needs some hidden research capacity, because special projects are tied to a research department.
 - The Industrialist's research income is forwarded to the Scholar as a budget line.
@@ -615,6 +662,7 @@ Known limits:
 
 - No script effect that creates a defensive pact has been confirmed.
 - The pact's cost appears to be a define (`DEFENSIVE_PACT_INFLUENCE_COST`). Changing it would affect every empire, so the pair is refunded through an influence line instead.
+- Hook check: no effect forms a pact (the players click it). The upkeep is not a define: it is the `defensive_pact` entry in `common/diplomacy_economy/00_diplomacy_economy.txt`, 1 influence per pact, with a trigger. Overriding that file with a "not the partner" condition would make the pair's pact free with no refund line. Decided by the user (2026-12-03): the override. The pair's pact is free through a whole-file override of that file; the refund line is dropped.
 
 ### Joint-books correction
 
@@ -686,22 +734,22 @@ The request: spread every empire, fallen empire and marauder evenly at galaxy cr
 
 Every decision in this spec was made without the 4.6 files. The points below depend on a script hook that has not been confirmed. Where the user already chose a fallback, it is listed. The rest come back to the user with the hook check report.
 
-| Design point | Depends on | If it fails |
-| --- | --- | --- |
-| Joint net income on both top bars | The budget line: a flat income modifier per resource that can be set from a variable | The ledger runs alone and a separate panel shows the joint net. |
-| Research lock on the Industrialist | A way to stop technology draws, such as zero research alternatives | Comes back to the user. |
-| Bound techs on the Industrialist's research screen | Permanent options that still show when research alternatives are zero | Comes back to the user. A hidden timer is the nearest substitute. |
-| Unbinding a hard-gated tech | The engine granting a tech to an empire that fails its `potential` | The tech stays bound (round 8). |
-| Planet handover | A transferred planet staying with its new owner | The whole system is handed over (round 6). If that fails too, handover is dropped (round 3). |
-| Free defensive pact on day 1 | An effect that forms a pact | The players click it once on day 1. The refund still makes it free. |
-| Wormhole between the home systems | Script-spawned wormholes that can be used, and a bypass open to the pair only | Comes back to the user. |
-| Different rules for extracting and refining rare resources | Separate job categories for the two | Every rare-resource job becomes neutral (round 7). |
-| Head of Industry seat | Council seats that can be swapped, including gestalt ones | Comes back to the user. |
-| Forwarding lump-sum research from the Industrialist | Reading research stockpiles | Those points are lost. |
-| Even spacing of fallen empires and marauders | Placement settings in the map files | The spacing mod covers regular empires only (round 4). |
-| Halving economy-based power as the AI sees it | A modifier for it | It stays inflated. Diplomatic weight is still corrected. |
-| A survivable day 1 | Starting stockpiles and Civilians bridging the gap in basic resources after the re-tool | Comes back to the user with the size of the gap and the options. |
-| Branch office trade arriving unconverted | 4.6 exempting it from policy conversion, in a way script can tell apart | If 4.6 converts it, it is converted like any other trade and the user is told. If script cannot tell it apart, it comes back to the user. |
+| Design point | Depends on | If it fails | Hook check (2026-12-03) |
+| --- | --- | --- | --- |
+| Joint net income on both top bars | The budget line: a flat income modifier per resource that can be set from a variable | The ledger runs alone and a separate panel shows the joint net. | **Hook found.** `country_base_<resource>_produces_add` exists for every pooled resource, `add_modifier` takes a variable `multiplier`, and income, stockpile and cap can each be exported to a variable. Open for the probe: negative multipliers, and whether exported income is net of upkeep. A named tooltip line through a custom economic category is uncertain; without it the line shows as "Base". |
+| Research lock on the Industrialist | A way to stop technology draws, such as zero research alternatives | Comes back to the user. | **Hook found, probe open.** `num_tech_alternatives_add` exists (base `NUM_TECH_ALTERNATIVES = 3`); vanilla never goes below -1, so whether -3 gives zero cards is a probe. |
+| Bound techs on the Industrialist's research screen | Permanent options that still show when research alternatives are zero | Comes back to the user. A hidden timer is the nearest substitute. | **Hook found, probe open.** `add_research_option` is "permanent until researched"; whether it shows with zero alternatives is a probe. |
+| Unbinding a hard-gated tech | The engine granting a tech to an empire that fails its `potential` | The tech stays bound (round 8). | **Probe open**; the fallback stands either way. `can_research_technology` tests `potential` (of the tech and its prerequisites), not held prerequisites or weights, so it is the binding check where the gate sits in `potential`. |
+| Planet handover | A transferred planet staying with its new owner | The whole system is handed over (round 6). If that fails too, handover is dropped (round 3). | **Hook found, probe open.** `set_owner` works on planets, starbases and megastructures; no single system-transfer effect, so a system moves by setting the owner of the starbase, each colony and each megastructure. |
+| Free defensive pact on day 1 | An effect that forms a pact | The players click it once on day 1. The refund still makes it free. | **No effect exists: fallback taken.** The players click the pact once on day 1. New: the pact's upkeep (1 influence per pact) is a scripted entry in `common/diplomacy_economy`, not a define, so overriding that file could make the pair's pact free directly instead of a refund line. Decided by the user: override, no refund line. |
+| Wormhole between the home systems | Script-spawned wormholes that can be used, and a bypass open to the pair only | Comes back to the user. | **Hooks found, probe open.** `spawn_natural_wormhole` and `link_wormholes` exist and vanilla uses them; a custom bypass type can carry `country_can_use` (pair only) and `requires_exploration = no` (which answers the report that spawned wormholes could not be explored). The custom type loads cleanly given three loc keys; whether the spawn effect accepts it is a probe. |
+| Different rules for extracting and refining rare resources | Separate job categories for the two | Every rare-resource job becomes neutral (round 7). | **Resolved, rule kept.** Extraction is extra output on the ordinary miner, technician and farmer jobs; refining has its own jobs and categories (chemist, translucer, gas refiner). Refining is penalised through `planet_chemists_volatile_motes_produces_mult` and its two siblings, so extraction stays unpenalised. Open: how refinery-building output on industrial jobs is booked. |
+| Head of Industry seat | Council seats that can be swapped, including gestalt ones | Comes back to the user. | **Feasible.** Seats are plain definitions with `possible` and `optional` triggers; a new seat plus a changed `possible` on `councilor_research` and `councilor_gestalt_cognitive` does it. The override must replace the whole councilor file (single-key overrides log errors). Seat count and the empty-seat penalty are probes. |
+| Forwarding lump-sum research from the Industrialist | Reading research stockpiles | Those points are lost. | **Feasible, built.** A one-off grant lands in a research stockpile that the stockpile export reads (probe 2026-12-03, `HOOKS.md`); the Industrialist's stockpile is moved to the Scholar each month. |
+| Even spacing of fallen empires and marauders | Placement settings in the map files | The spacing mod covers regular empires only (round 4). | **Partly.** Marauder homes are chosen by `usage_odds` in overridable solar system initializers, so they can be steered. Fallen empires only have two defines for distance from the rim and the core. Regular spacing works as planned (`cluster_count`, `cluster_radius`, `cluster_distance_from_core` exist). |
+| Halving economy-based power as the AI sees it | A modifier for it | It stays inflated. Diplomatic weight is still corrected. | **No modifier: fallback taken.** It stays inflated. `diplo_weight_economy_mult` exists for the diplomatic weight correction. |
+| A survivable day 1 | Starting stockpiles and Civilians bridging the gap in basic resources after the re-tool | Comes back to the user with the size of the gap and the options. | **Decided: no lever.** The players build farming districts and artisan jobs early. Modelled gap per month: consumer goods -20 (pool lasts about 10 months), food -16 (about 2 years), energy -13 (about 2.5 years, before fleet upkeep), minerals -8. See `data/balance_sheet.md`. |
+| Branch office trade arriving unconverted | 4.6 exempting it from policy conversion, in a way script can tell apart | If 4.6 converts it, it is converted like any other trade and the user is told. If script cannot tell it apart, it comes back to the user. | **Dissolved.** Branch offices pay their owner a share of the host planet's trade value **as energy**, not as trade, so there is no branch-office trade to convert. The user is told. |
 
 ## Open questions
 
@@ -712,7 +760,8 @@ None. Rounds 1 to 8 settled everything that can be decided without the game file
 ## Needed from the user before the build
 
 - Done 2026-12-03: a copy of the vanilla `common/`, `events/`, `map/`, `interface/` and `localisation/english/` folders in `_vanilla_ref/` under the Stellaris user-data folder
-- The output of the `script_documentation` console command
+- Done 2026-12-03: the script documentation (the game writes it to `logs/script_documentation/` at start-up)
+- A session with the screen unlocked, to run the in-game probes (unit 0.12)
 - Desktop control, for test runs
 - The weekly usage figure from the plan's usage page, noted before and after the hook check, to calibrate the estimate
 - Decided 2026-12-03: no folder on that computer can be reached from a cloud session, so the build runs in a session on the computer itself and starts from this spec and `OVERNIGHT.md`

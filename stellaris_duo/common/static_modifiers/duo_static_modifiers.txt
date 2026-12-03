@@ -1,0 +1,46 @@
+# Stellaris Duo static modifiers. Values come from common/scripted_variables/duo_tunables.txt.
+
+# Industrialist: research, unity, consumer goods and trade from jobs are out of role.
+duo_role_industrialist = {
+	planet_jobs_physics_research_produces_mult = @duo_penalty
+	planet_jobs_society_research_produces_mult = @duo_penalty
+	planet_jobs_engineering_research_produces_mult = @duo_penalty
+	planet_jobs_unity_produces_mult = @duo_penalty
+	planet_jobs_consumer_goods_produces_mult = @duo_penalty
+	planet_jobs_trade_produces_mult = @duo_penalty
+	# Round 6: unity from ruler jobs is exempt.
+	planet_jobs_ruler_unity_produces_mult = @duo_penalty_exemption
+	# Research lock (round 1, amended in round 8): no random research options.
+	num_tech_alternatives_add = @duo_tech_alternatives_lock
+}
+
+# Scholar: basic resources, alloys and refined rare resources from jobs are out of role.
+# Extraction of rare resources rides on miner, technician and farmer jobs and is not
+# touched (round 7); refining has its own job categories.
+duo_role_scholar = {
+	planet_jobs_energy_produces_mult = @duo_penalty
+	planet_jobs_minerals_produces_mult = @duo_penalty
+	planet_jobs_food_produces_mult = @duo_penalty
+	planet_jobs_alloys_produces_mult = @duo_penalty
+	planet_chemists_volatile_motes_produces_mult = @duo_penalty
+	planet_translucers_rare_crystals_produces_mult = @duo_penalty
+	planet_refiners_exotic_gases_produces_mult = @duo_penalty
+}
+
+# Research forwarding lines. Each is added with a variable multiplier equal to the
+# partner's own monthly output in that field.
+duo_research_line_physics = {
+	country_base_physics_research_produces_add = 1
+}
+duo_research_line_society = {
+	country_base_society_research_produces_add = 1
+}
+duo_research_line_engineering = {
+	country_base_engineering_research_produces_add = 1
+}
+
+# Shared debt marker (Confirmed defaults: "Debt shows as a modifier on both empires"). No effect
+# of its own: the engine's deficit penalties already apply while both stockpiles sit at zero.
+duo_pool_debt = {
+	icon = "gfx/interface/icons/modifiers/mod_country_resource_max_add.dds"
+}

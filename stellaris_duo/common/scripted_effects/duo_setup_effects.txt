@@ -1,0 +1,191 @@
+# Stellaris Duo day-1 setup effects (build step 3): homeworld re-tool, wormhole, free pact.
+#
+# State:
+#   global flags  duo_setup_done      the day-1 setup has run (it runs once)
+#                 duo_free_pact       the pair's defensive pact costs no influence (read by the
+#                                     generated common/diplomacy_economy override)
+#                 duo_wormhole_built  the pair's wormhole exists
+#   global event targets duo_home_scholar, duo_home_industrialist (home systems)
+#   country variables duo_rt_done (the capital was re-tooled), duo_rt_swapped (rural districts the
+#                 Scholar's capital swapped for urban ones), duo_rt_factory (a factory was moved)
+
+# ---------------------------------------------------------------------------------------------
+# Homeworld re-tool (round 5 item 2: "out-of-role buildings and districts are replaced by in-role
+# ones. Pops, planet size and everything else stay vanilla"). 4.x homeworlds start with one urban
+# district type at level 2 (city, hive or nexus) whose zone slot 1 holds Archives
+# (zone_research_unity) and slot 2 an industry zone, plus rural districts (generator, mining,
+# farming). See common/inline_scripts/game_start/authority_*.txt.
+# ---------------------------------------------------------------------------------------------
+
+# Planet scope (the Scholar's capital). Swaps every district of type RURAL for one of URBAN.
+duo_retool_swap_rural = {
+	while = {
+		limit = { has_district = $RURAL$ }
+		remove_district = $RURAL$
+		add_district = { district_type = $URBAN$ ignore_cap = yes }
+		owner = { change_variable = { which = duo_rt_swapped value = 1 } }
+	}
+}
+
+# Planet scope (the Scholar's capital). URBAN is the capital's urban district type.
+# Rural districts become urban ones, and a mixed or foundry industry zone becomes a consumer
+# goods zone (or a research zone for an empire that uses no consumer goods).
+duo_retool_scholar_urban = {
+	duo_retool_swap_rural = { RURAL = district_generator URBAN = $URBAN$ }
+	duo_retool_swap_rural = { RURAL = district_mining URBAN = $URBAN$ }
+	duo_retool_swap_rural = { RURAL = district_farming URBAN = $URBAN$ }
+	duo_retool_swap_rural = { RURAL = district_geothermal URBAN = $URBAN$ }
+	duo_retool_swap_rural = { RURAL = district_melting URBAN = $URBAN$ }
+	if = {
+		limit = { owner = { country_uses_consumer_goods = yes } }
+		if = {
+			limit = { num_zones = { type = zone_industrial value > 0 } }
+			if = {
+				limit = { has_building = building_factory_1 }
+				remove_building = building_factory_1
+				owner = { set_variable = { which = duo_rt_factory value = 1 } }
+			}
+			add_zone = { district = $URBAN$ zone = zone_factory zone_slot = 2 replace = yes }
+		}
+		else_if = {
+			limit = { num_zones = { type = zone_foundry value > 0 } }
+			add_zone = { district = $URBAN$ zone = zone_factory zone_slot = 2 replace = yes }
+		}
+		if = {
+			limit = { owner = { check_variable = { which = duo_rt_factory value = 1 } } }
+			add_building = { building = building_factory_1 zone = zone_factory }
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				OR = {
+					num_zones = { type = zone_foundry value > 0 }
+					num_zones = { type = zone_industrial value > 0 }
+				}
+			}
+			add_zone = { district = $URBAN$ zone = zone_research zone_slot = 2 replace = yes }
+		}
+	}
+}
+
+# Planet scope (the Industrialist's capital). URBAN as above. Archives become a housing zone,
+# and a mixed industry zone becomes a foundry zone with Civilian Industries swapped for a
+# foundry. Rural districts are in role and stay.
+duo_retool_industrialist_urban = {
+	if = {
+		limit = { num_zones = { type = zone_research_unity value > 0 } }
+		add_zone = { district = $URBAN$ zone = zone_urban zone_slot = 1 replace = yes }
+	}
+	if = {
+		limit = { num_zones = { type = zone_industrial value > 0 } }
+		if = {
+			limit = { has_building = building_factory_1 }
+			remove_building = building_factory_1
+			owner = { set_variable = { which = duo_rt_factory value = 1 } }
+		}
+		add_zone = { district = $URBAN$ zone = zone_foundry zone_slot = 2 replace = yes }
+		if = {
+			limit = { owner = { check_variable = { which = duo_rt_factory value = 1 } } }
+			add_building = { building = building_foundry_1 zone = zone_foundry }
+		}
+	}
+}
+
+# Planet scope. ROLE is scholar or industrialist. Picks the capital's urban district type.
+# Capitals without one of the three (habitats, ring worlds, arks, Wilderness) are left as they
+# are (Confirmed defaults: exotic origins get no special handling in v1).
+duo_retool_capital = {
+	owner = {
+		set_variable = { which = duo_rt_swapped value = 0 }
+		set_variable = { which = duo_rt_factory value = 0 }
+	}
+	if = {
+		limit = { has_district = district_city }
+		duo_retool_$ROLE$_urban = { URBAN = district_city }
+		owner = { set_variable = { which = duo_rt_done value = 1 } }
+	}
+	else_if = {
+		limit = { has_district = district_hive }
+		duo_retool_$ROLE$_urban = { URBAN = district_hive }
+		owner = { set_variable = { which = duo_rt_done value = 1 } }
+	}
+	else_if = {
+		limit = { has_district = district_nexus }
+		duo_retool_$ROLE$_urban = { URBAN = district_nexus }
+		owner = { set_variable = { which = duo_rt_done value = 1 } }
+	}
+	else = {
+		owner = { set_variable = { which = duo_rt_done value = 0 } }
+		if = {
+			limit = { has_global_flag = duo_debug }
+			log = "duo setup: capital \\[This.GetName] has no city, hive or nexus district; re-tool skipped"
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------------------------
+# Wormhole (round 1 item 4, round 2 item 10). The bypass type duo_wormhole (common/bypass) is
+# usable by the pair from day 1 and by everyone else with the vanilla wormhole technology.
+# ---------------------------------------------------------------------------------------------
+
+# Any scope. Needs the pair's event targets.
+duo_spawn_pair_wormhole = {
+	event_target:duo_scholar = { capital_scope = { solar_system = { save_global_event_target_as = duo_home_scholar } } }
+	event_target:duo_industrialist = { capital_scope = { solar_system = { save_global_event_target_as = duo_home_industrialist } } }
+	if = {
+		limit = {
+			exists = event_target:duo_home_scholar
+			exists = event_target:duo_home_industrialist
+			NOT = { event_target:duo_home_scholar = { is_same_value = event_target:duo_home_industrialist } }
+		}
+		# Spawned and linked system to system, as vanilla does (common/scripted_effects/
+		# 00_scripted_effects.txt, zroni_legacy). A home system that already holds a natural
+		# wormhole is rare; the link then may pick that one (known limit).
+		event_target:duo_home_scholar = { spawn_natural_wormhole = { bypass_type = duo_wormhole random_pos = yes } }
+		event_target:duo_home_industrialist = { spawn_natural_wormhole = { bypass_type = duo_wormhole random_pos = yes } }
+		event_target:duo_home_scholar = { link_wormholes = event_target:duo_home_industrialist }
+		# The type remembers no instances, so knowing the type is enough to use it.
+		event_target:duo_scholar = { add_seen_bypass_type = duo_wormhole }
+		event_target:duo_industrialist = { add_seen_bypass_type = duo_wormhole }
+		set_global_flag = duo_wormhole_built
+	}
+	if = {
+		limit = { has_global_flag = duo_debug }
+		if = {
+			limit = { has_global_flag = duo_wormhole_built }
+			log = "duo setup: wormhole linked between the home systems"
+		}
+		else = { log = "duo setup: no wormhole (home systems missing or the same)" }
+	}
+}
+
+# ---------------------------------------------------------------------------------------------
+# The whole day-1 setup. Scope: the Scholar (it holds the switches). Runs once.
+# ---------------------------------------------------------------------------------------------
+duo_day1_setup = {
+	if = {
+		limit = { NOT = { has_global_flag = duo_setup_done } }
+		set_global_flag = duo_setup_done
+		if = {
+			limit = { check_variable = { which = duo_sw_retool value = 1 } }
+			capital_scope = { duo_retool_capital = { ROLE = scholar } }
+			event_target:duo_industrialist = { capital_scope = { duo_retool_capital = { ROLE = industrialist } } }
+		}
+		if = {
+			limit = { check_variable = { which = duo_sw_wormhole value = 1 } }
+			duo_spawn_pair_wormhole = yes
+		}
+		# Round 3 item 3 and Parked item 3: the pact itself is formed by the players (no effect
+		# forms one); this flag makes its upkeep zero through the diplomacy_economy override.
+		if = {
+			limit = { check_variable = { which = duo_sw_free_pact value = 1 } }
+			set_global_flag = duo_free_pact
+		}
+		if = {
+			limit = { has_global_flag = duo_debug }
+			log = "duo setup: scholar capital re-tooled=\\[This.duo_rt_done], rural districts swapped=\\[This.duo_rt_swapped]"
+			event_target:duo_industrialist = { log = "duo setup: industrialist capital re-tooled=\\[This.duo_rt_done]" }
+		}
+	}
+}
