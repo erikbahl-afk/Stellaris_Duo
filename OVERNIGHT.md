@@ -40,7 +40,7 @@ Set by the user on 2026-12-03.
 This section applies when the run is executed by a session on the game computer itself instead of a cloud session attached to it. Everything else in this file still holds.
 
 - **Refresh first.** Before each work unit, bring the project copy up to date (`git pull --rebase`, or download it again if git is missing). The runbook, the spec and the flag can all change during the run. Never edit `run_state.json`.
-- **Usage check.** A local session cannot read the meters. A cloud session publishes a flag in `run_state.json` on the working branch every few minutes. Before each work unit and after each subagent returns, read the current flag with `git fetch` and `git show origin/<branch>:run_state.json`, or through the GitHub contents API if git is missing.
+- **Usage check.** A local session cannot read the meters. A cloud session publishes a flag in `run_state.json` on the working branch every few minutes. Before each work unit, after each subagent returns, and at least every ten minutes inside a long unit, read the current flag with `git fetch` and `git show origin/<branch>:run_state.json`, or through the GitHub contents API if git is missing.
   - `go`: carry on.
   - `hold`: checkpoint, wait until the time in `hold_until_utc` (chain background sleeps of 30 minutes or less), read the flag again, and carry on when it says `go`.
   - If `checked_utc` is more than 30 minutes old, note it in the log and carry on.
