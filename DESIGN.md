@@ -649,6 +649,7 @@ Usage is given as a fraction of one week's limit on the user's plan.
 - In multiplayer the host's DLC applies to every player, according to Paradox forum staff and player reports, with one conflicting report. The account that owns the DLC hosts.
 - The second account can subscribe to the unlisted Workshop item, which also tests the partner's install path.
 - Both computers need the same game version and identical mod files, or the second cannot join.
+- Getting the mod there (2026-12-04): the generated vanilla copies are not in git, so the second computer does not clone. The game computer packs both built mods into `<userdata>/mod/stellaris_duo_transfer/stellaris_duo_pack.zip`, with descriptors, a sha256 manifest naming the commit, and `SECOND_COMPUTER.md` (setup steps). The user copies the zip across; the helper session unpacks it and checks the manifest. Only the game computer commits. Repack and copy again after every mod change.
 - The folder link and desktop control should be proven on the first computer before a second copy of the game is bought.
 
 ## Technical approach (unverified until the 4.6 game files are available)
