@@ -101,8 +101,9 @@ python -I tools/gen_vanilla_overrides.py <vanilla_root> <install> <repo>
   system (a colony, an uncolonised planet or the star) gives the partner the whole system: its
   starbase, the giver's colonies and megastructures, and control of the uncolonised bodies. The
   giver must own the starbase. A day later the giver's pops on those colonies move to its other
-  colonies (most free housing first), and each colony keeps one pop (100 pop units) of the
-  receiver's main species. Uncolonised bodies stay uncolonised. While a planet in the system is
+  colonies (most free housing first), and each colony keeps one new pop (100 pop units) of the
+  receiver's main species; the giver's pops of that species leave too when both empires share it.
+  Uncolonised bodies stay uncolonised. While a planet in the system is
   being colonised the decision is blocked.
 - **Empire types.** Any type except nomads, mixed pairs included (a regular Scholar with a hive
   Industrialist, and so on). Only different ship types (bio-ships against the rest) get a

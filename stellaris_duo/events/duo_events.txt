@@ -264,8 +264,8 @@ country_event = {
 		# Debug trace for the pool test (duo_debug.22 to duo_debug.23).
 		if = {
 			limit = { has_global_flag = duo_test_pool_trace }
-			log = "duo trace living metal: pool=[This.duo_P_sr_living_metal] scholar=[This.duo_w_sr_living_metal] line=[This.duo_bl_sr_living_metal]"
-			event_target:duo_industrialist = { log = "duo trace living metal: industrialist=[This.duo_w_sr_living_metal] line=[This.duo_bl_sr_living_metal]" }
+			log = "duo trace nanites: pool=[This.duo_P_nanites] scholar=[This.duo_w_nanites] line=[This.duo_bl_nanites]"
+			event_target:duo_industrialist = { log = "duo trace nanites: industrialist=[This.duo_w_nanites] line=[This.duo_bl_nanites]" }
 		}
 		# The budget lines are refreshed here, right after the payday sync has removed the lines
 		# that were just paid, so the order against the refresh is fixed.

@@ -142,17 +142,14 @@ duo_handover_resettle = {
 	every_owned_planet = {
 		limit = { has_planet_flag = duo_handover_pending }
 		# Seed first: a colony that reaches zero pops loses its owner, even if a pop is added in
-		# the same instant (seen 2026-12-04). Pops of the receiver's main species already there
-		# stay and stand in for the seed.
+		# the same instant (seen 2026-12-04). The seed is always new, even when the giver had pops of
+		# the receiver's species there: those are the giver's and leave with the rest below.
 		if = {
-			limit = { NOT = { any_owned_pop_group = { is_same_species = event_target:duo_handover_species } } }
-			if = {
-				limit = { exists = event_target:duo_handover_seed }
-				create_pop_group = { pop_group = event_target:duo_handover_seed size = 100 }
-			}
-			else = {
-				create_pop_group = { species = event_target:duo_handover_species size = 100 }
-			}
+			limit = { exists = event_target:duo_handover_seed }
+			create_pop_group = { pop_group = event_target:duo_handover_seed size = 100 }
+		}
+		else = {
+			create_pop_group = { species = event_target:duo_handover_species size = 100 }
 		}
 		while = {
 			count = 50
@@ -162,11 +159,63 @@ duo_handover_resettle = {
 				duo_handover_move_pop_group = yes
 			}
 		}
+		# The two empires can share a species (two Human presets, or pops that moved). Every pop on
+		# the colony was the giver's, so its pops of the receiver's species go home too, all but the
+		# 100 that stay as the seed (seen 2026-12-04: 800 Human pops stayed with the colony).
+		while = {
+			count = 30
+			limit = { count_owned_pop_amount = { count > 100 } }
+			export_trigger_value_to_variable = { trigger = count_owned_pop_amount variable = local_duo_excess }
+			subtract_variable = { which = local_duo_excess value = 100 }
+			ordered_owned_pop_group = {
+				limit = { pop_group_size > 0 }
+				order_by = trigger:pop_group_size
+				position = 0
+				if = {
+					# A smaller group can go whole: the largest one stays.
+					limit = { pop_group_size <= local_duo_excess }
+					duo_handover_move_pop_group = yes
+				}
+				else = { duo_handover_move_pop_share = yes }
+			}
+		}
 		remove_planet_flag = duo_handover_pending
 		check_planet_employment = yes
 		if = {
 			limit = { has_global_flag = duo_debug }
 			log = "duo handover: \\[This.GetName] resettled"
+		}
+	}
+}
+
+# Pop group scope: as duo_handover_move_pop_group, but moves only local_duo_excess pops of the group
+# (the rest of it stays on the colony as the receiver's seed).
+duo_handover_move_pop_share = {
+	save_event_target_as = duo_mv_src
+	while = {
+		count = 30
+		limit = { check_variable = { which = local_duo_excess value > 0 } }
+		event_target:duo_handover_from = {
+			ordered_owned_planet = {
+				limit = { is_colony = yes NOT = { has_planet_flag = duo_handover_pending } }
+				order_by = trigger:free_housing
+				position = 0
+				export_trigger_value_to_variable = { trigger = free_housing variable = local_duo_room }
+				set_variable = { which = local_duo_amt value = local_duo_excess }
+				if = {
+					limit = {
+						check_variable = { which = local_duo_room value >= 100 }
+						check_variable = { which = local_duo_amt value > local_duo_room }
+					}
+					set_variable = { which = local_duo_amt value = local_duo_room }
+				}
+				create_pop_group = {
+					pop_group = event_target:duo_mv_src
+					size = 0
+					effect = { transfer_pop_amount = { source = event_target:duo_mv_src target = this amount = local_duo_amt } }
+				}
+				subtract_variable = { which = local_duo_excess value = local_duo_amt }
+			}
 		}
 	}
 }

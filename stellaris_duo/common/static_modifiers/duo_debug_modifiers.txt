@@ -1,7 +1,8 @@
-# Debug only: used by the self-test (duo_debug.20). A fixed income of living metal, which no empire can
-# spend at game start, so the pool's monthly change can be checked exactly.
+# Debug only: used by the self-test (duo_debug.20). A fixed income of nanites, which cannot be traded
+# and which no empire can spend at game start, so the pool's monthly change can be checked exactly.
+# (With living metal the AI sold its surplus on the market in lots of 5: Parked item 19, 2026-12-04.)
 duo_debug_test_income = {
-	country_base_sr_living_metal_produces_add = 100
+	country_base_nanites_produces_add = 20
 }
 
 # Debug only: adding and removing this marks the country's modifiers for recalculation, so a
