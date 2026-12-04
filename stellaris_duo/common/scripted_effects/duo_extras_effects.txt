@@ -2,11 +2,10 @@
 
 # ---------------------------------------------------------------------------------------------
 # Council seat (unit 4.6). Scope: the Industrialist, at pairing. The game creates the Head of
-# Research seat at game start and does not re-check a seat's `possible` afterwards (solo run
-# 2026-12-03), so the seat is swapped here: its scientist leaves the council, the generated
-# override keeps the old seat empty (its is_leader_possible fails for the Industrialist), and a
-# slot is unlocked for the Head of Industry seat (or the gestalt one), as vanilla does at game
-# start. Adding a seat without a free slot fails ("Failed to assign council position").
+# Research seat at game start and never removes a seat, so the seat itself becomes the Head of
+# Industry (user, 2026-12-04): the generated override of 00_councilors.txt lets only an official
+# hold it in the Industrialist and gives it the role-output bonus; here its scientist leaves the
+# council and the seat is renamed. The player (or the AI) then appoints an official.
 # ---------------------------------------------------------------------------------------------
 duo_swap_research_seat = {
 	random_owned_leader = {
@@ -19,27 +18,16 @@ duo_swap_research_seat = {
 			}
 		}
 		remove_from_empire_council = yes
-		owner = { set_country_flag = duo_research_seat_vacated }
 	}
-	# Only an empire whose research seat was emptied gets the extra slot, so no empire gains a seat.
+	set_council_position_title_male = { position_tag = councilor_research title = councilor_duo_industry }
+	set_council_position_title_female = { position_tag = councilor_research title = councilor_duo_industry }
+	set_council_position_title_male = { position_tag = councilor_research_nomadic title = councilor_duo_industry }
+	set_council_position_title_female = { position_tag = councilor_research_nomadic title = councilor_duo_industry }
+	set_council_position_title_male = { position_tag = councilor_gestalt_cognitive title = councilor_duo_industry_gestalt }
+	set_council_position_title_female = { position_tag = councilor_gestalt_cognitive title = councilor_duo_industry_gestalt }
 	if = {
-		limit = { has_country_flag = duo_research_seat_vacated }
-		unlock_council_slots = 1
-		if = {
-			limit = { is_gestalt = yes }
-			set_council_position_to_council = councilor_duo_industry_gestalt
-		}
-		else = {
-			set_council_position_to_council = councilor_duo_industry
-		}
-		if = {
-			limit = { has_global_flag = duo_debug }
-			log = "duo council: research seat emptied, Head of Industry seat added"
-		}
-	}
-	else_if = {
 		limit = { has_global_flag = duo_debug }
-		log = "duo council: no research councilor; no seat change"
+		log = "duo council: research seat emptied and renamed Head of Industry"
 	}
 }
 

@@ -10,8 +10,8 @@ computer and listed in .gitignore. Run this once after cloning and again after e
       (Parked item 3, decided 2026-12-03: override, no refund line).
   stellaris_duo/common/governments/councilors/00_councilors.txt
       Whole-file override: the research seats (Head of Research, Science Officer, Cognitive
-      Node) are not possible for the Industrialist, which gets the Head of Industry seat from
-      duo_councilors.txt instead (unit 4.6).
+      Node) become the Head of Industry in the Industrialist: an official holds the seat and it
+      raises role output instead of research speed (unit 4.6).
   stellaris_duo/common/megastructures/<7 files>
       Whole-file overrides with the megastructure lock (unit 4.1, MEGA_LOCK below).
   stellaris_duo/gfx/interface/icons/modifiers/mod_duo_wormhole_*.dds
@@ -65,13 +65,28 @@ def gen_diplomacy_economy(vanilla, repo):
 
 
 COUNCIL_RESEARCH_SEATS = ['councilor_research', 'councilor_research_nomadic', 'councilor_gestalt_cognitive']
-COUNCIL_CONDITION = ('\t\t# Stellaris Duo: the Industrialist has a Head of Industry instead (generated).\n'
-                     '\t\tNOT = { has_country_flag = duo_role_industrialist }\n')
-# The game creates the seat at game start and checks neither `possible` nor the seat later, so
-# the pairing empties the Industrialist's research seat and this keeps it empty (solo run
-# 2026-12-03: a scientist could be put back in the vacated seat).
-COUNCIL_LEADER_CONDITION = ('\t\t# Stellaris Duo: no leader in this seat for the Industrialist (generated).\n'
-                            '\t\towner = { NOT = { has_country_flag = duo_role_industrialist } }\n')
+# The game creates the seats at game start and never removes one, so the Industrialist's research
+# seat itself becomes its Head of Industry (user, 2026-12-04): after the pairing it takes an
+# official instead of a scientist, adds the Industrialist's role output per level, cancels its own
+# research speed, and the pairing renames it (duo_swap_research_seat).
+COUNCIL_LEADER_CLASS = ('leader_class = { scientist }', 'leader_class = { scientist official }')
+COUNCIL_LEADER_TEST = ('\t\tleader_class = scientist\n',
+                       '\t\t# Stellaris Duo: the Industrialist\'s seat is its Head of Industry (generated).\n'
+                       '\t\tOR = {\n'
+                       '\t\t\tAND = { leader_class = scientist NOT = { owner = { has_country_flag = duo_role_industrialist } } }\n'
+                       '\t\t\tAND = { leader_class = official owner = { has_country_flag = duo_role_industrialist } }\n'
+                       '\t\t}\n')
+COUNCIL_INDUSTRY = ('\ttriggered_country_modifier = {\n'
+                    '\t\t# Stellaris Duo: Head of Industry on the Industrialist (generated).\n'
+                    '\t\tpotential = { exists = this has_country_flag = duo_role_industrialist }\n'
+                    '\t\tall_technology_research_speed = -0.02\n'
+                    + ''.join('\t\t%s = @duo_head_of_industry\n' % k for k in (
+                        'planet_jobs_energy_produces_mult', 'planet_jobs_minerals_produces_mult',
+                        'planet_jobs_food_produces_mult', 'planet_jobs_alloys_produces_mult',
+                        'planet_chemists_volatile_motes_produces_mult',
+                        'planet_translucers_rare_crystals_produces_mult',
+                        'planet_refiners_exotic_gases_produces_mult'))
+                    + '\t}\n')
 
 
 def insert_in_block(text, key, sub_block, insertion):
@@ -89,16 +104,29 @@ def insert_in_block(text, key, sub_block, insertion):
     return text[:at] + insertion + text[at:]
 
 
+def replace_in_block(text, key, old, new):
+    """Replace the first `old` inside the top-level block `key = {`. Exits if it is missing."""
+    start = re.search(r'(?m)^%s\s*=\s*\{' % re.escape(key), text)
+    if not start:
+        sys.exit('%s: not found; the vanilla file changed' % key)
+    nxt = re.search(r'(?m)^[A-Za-z_][\w]*\s*=\s*\{', text[start.end():])
+    end = start.end() + nxt.start() if nxt else len(text)
+    at = text.find(old, start.end(), end)
+    if at < 0:
+        sys.exit('%s: %r not found; the vanilla file changed' % (key, old.strip()))
+    return text[:at] + new + text[at + len(old):]
+
+
 def gen_councilors(vanilla, repo):
-    """Unit 4.6: the research seats exclude the Industrialist, which gets the Head of Industry
-    seat from stellaris_duo/common/governments/councilors/duo_councilors.txt."""
+    """Unit 4.6: the Industrialist's research seat becomes its Head of Industry."""
     src = os.path.join(vanilla, 'common', 'governments', 'councilors', '00_councilors.txt')
     raw = open(src, 'rb').read()
     bom = raw.startswith(b'\xef\xbb\xbf')
     text = raw.decode('utf-8-sig')
     for key in COUNCIL_RESEARCH_SEATS:
-        text = insert_in_block(text, key, 'possible', COUNCIL_CONDITION)
-        text = insert_in_block(text, key, 'is_leader_possible', COUNCIL_LEADER_CONDITION)
+        text = replace_in_block(text, key, *COUNCIL_LEADER_CLASS)
+        text = replace_in_block(text, key, *COUNCIL_LEADER_TEST)
+        text = replace_in_block(text, key, '\ticon = ', COUNCIL_INDUSTRY + '\ticon = ')
     header = ('# Generated by tools/gen_vanilla_overrides.py from the vanilla file of the same name.\n'
               '# Do not edit; re-run the generator after a patch. Only the research seats differ.\n')
     out_dir = os.path.join(repo, 'stellaris_duo', 'common', 'governments', 'councilors')
