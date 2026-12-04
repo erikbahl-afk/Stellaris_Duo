@@ -207,7 +207,7 @@ Second group:
 - **Test depth.** The standard tier in the test plan is the target.
 - **Two-client testing.** If the second computer exists when the build reaches step 6, sync tests run there. If not, they wait for a session with the partner.
 - **Test harness in the mod.** The mod carries the ledger auditor, log output and debug actions. In a campaign build the auditor stays on and writes to the log only when it finds a mismatch. Verbose logging and debug actions are switched off in the tunables file.
-- **Debug actions in multiplayer.** The console may not work in multiplayer (unverified), so each debug command also exists as an edict that appears only when the debug switch is on.
+- **Debug actions in multiplayer.** The console does not open in a multiplayer game started normally (seen 2026-12-04: the console key did nothing on the host, while other keys worked), so the self-test (`duo_debug.20`) cannot run there. Each debug command therefore also needs an edict that appears only when the debug switch is on. Not built yet.
 - **Same operating system.** Both players and both test computers are assumed to run the same operating system. Mixed pairs are a reported desync risk and would need a matching test machine.
 - **Usage ceiling.** If a plan limit is reached, work pauses until it resets. Paid overflow is not assumed.
 - **Model routing.** The most capable model handles design, ledger logic and root-causing. Cheaper models handle file sweeps, log triage and test driving.
