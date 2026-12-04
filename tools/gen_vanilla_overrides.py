@@ -78,7 +78,8 @@ COUNCIL_LEADER_TEST = ('\t\tleader_class = scientist\n',
                        '\t\t}\n')
 COUNCIL_INDUSTRY = ('\ttriggered_country_modifier = {\n'
                     '\t\t# Stellaris Duo: Head of Industry on the Industrialist (generated).\n'
-                    '\t\tpotential = { exists = this has_country_flag = duo_role_industrialist }\n'
+                    '\t\tpotential = { exists = this has_country_flag = duo_role_industrialist '
+                    'NOT = { has_country_flag = duo_test_hoi_off } }\n'
                     '\t\tall_technology_research_speed = -0.02\n'
                     + ''.join('\t\t%s = @duo_head_of_industry\n' % k for k in (
                         'planet_jobs_energy_produces_mult', 'planet_jobs_minerals_produces_mult',

@@ -44,69 +44,86 @@ duo_modifier_copy_one = {
 	}
 }
 
+# Scope: as above. Rule 3: as duo_modifier_copy_one, but no copy while this empire holds any key
+# of sibling group GROUP (another outcome of the same event).
+duo_modifier_copy_one_sib = {
+	if = {
+		limit = {
+			NOT = { has_modifier = $MOD$ }
+			NOT = { duo_copy_sibling_$GROUP$ = yes }
+			event_target:duo_copy_partner = { has_modifier = $MOD$ NOT = { has_country_flag = duo_copy_$MOD$ } }
+		}
+		add_modifier = { modifier = $MOD$ days = -1 }
+		set_country_flag = duo_copy_$MOD$
+		change_variable = { which = duo_copies_added value = 1 }
+	}
+	else_if = {
+		limit = {
+			has_country_flag = duo_copy_$MOD$
+			event_target:duo_copy_partner = { NOT = { has_modifier = $MOD$ } }
+		}
+		remove_modifier = $MOD$
+		remove_country_flag = duo_copy_$MOD$
+		change_variable = { which = duo_copies_removed value = 1 }
+	}
+}
+
 duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = 6monthsocietycost }
 	duo_modifier_copy_one = { MOD = arcane_insight }
-	duo_modifier_copy_one = { MOD = archivism_expert_negociation_homicidal_modifier }
 	duo_modifier_copy_one = { MOD = art_is_dead }
 	duo_modifier_copy_one = { MOD = artifact_irassian_research_completed }
 	duo_modifier_copy_one = { MOD = artifact_league_research_completed }
-	duo_modifier_copy_one = { MOD = artifact_vultaum_research_completed_hive }
-	duo_modifier_copy_one = { MOD = artifact_vultaum_research_completed_machine }
+	duo_modifier_copy_one_sib = { MOD = artifact_vultaum_research_completed_hive GROUP = 1 }
+	duo_modifier_copy_one_sib = { MOD = artifact_vultaum_research_completed_machine GROUP = 1 }
 	duo_modifier_copy_one = { MOD = artifact_vultaum_research_completed_public }
-	duo_modifier_copy_one = { MOD = artifact_vultaum_research_completed_suppressed }
+	duo_modifier_copy_one_sib = { MOD = artifact_vultaum_research_completed_suppressed GROUP = 1 }
 	duo_modifier_copy_one = { MOD = artifact_zroni_research_completed }
-	duo_modifier_copy_one = { MOD = artificial_pain_relief }
-	duo_modifier_copy_one = { MOD = artistic_integrity }
-	duo_modifier_copy_one = { MOD = aspirational_striving }
-	duo_modifier_copy_one = { MOD = assured_longevity }
+	duo_modifier_copy_one_sib = { MOD = artificial_pain_relief GROUP = 23 }
+	duo_modifier_copy_one_sib = { MOD = artistic_integrity GROUP = 7 }
+	duo_modifier_copy_one_sib = { MOD = aspirational_striving GROUP = 8 }
+	duo_modifier_copy_one_sib = { MOD = assured_longevity GROUP = 6 }
 	duo_modifier_copy_one = { MOD = auspicious_planet_alignment }
-	duo_modifier_copy_one = { MOD = bad_publicity }
-	duo_modifier_copy_one = { MOD = balanced_advancement }
+	duo_modifier_copy_one_sib = { MOD = bad_publicity GROUP = 20 }
+	duo_modifier_copy_one_sib = { MOD = balanced_advancement GROUP = 12 }
 	duo_modifier_copy_one = { MOD = beastly_remains }
-	duo_modifier_copy_one = { MOD = behemoth_mutation_corpo }
-	duo_modifier_copy_one = { MOD = biohacker_haven }
-	duo_modifier_copy_one = { MOD = biological_corrections }
+	duo_modifier_copy_one_sib = { MOD = biohacker_haven GROUP = 9 }
+	duo_modifier_copy_one_sib = { MOD = biological_corrections GROUP = 10 }
 	duo_modifier_copy_one = { MOD = biological_limitations }
 	duo_modifier_copy_one = { MOD = black_hole_pantagruel_research }
 	duo_modifier_copy_one = { MOD = black_needle_base_sold_stolen_items }
 	duo_modifier_copy_one = { MOD = borrowed_research }
-	duo_modifier_copy_one = { MOD = branching_out }
+	duo_modifier_copy_one_sib = { MOD = branching_out GROUP = 21 }
 	duo_modifier_copy_one = { MOD = broken_shackles_MSI_contact_02 }
 	duo_modifier_copy_one = { MOD = broken_shackles_MSI_found }
 	duo_modifier_copy_one = { MOD = broken_shackles_arc_site }
-	duo_modifier_copy_one = { MOD = broken_shackles_homeworld_found_01 }
-	duo_modifier_copy_one = { MOD = broken_shackles_homeworld_found_02 }
-	duo_modifier_copy_one = { MOD = broken_shackles_homeworld_found_03 }
-	duo_modifier_copy_one = { MOD = broken_shackles_homeworld_found_04 }
+	duo_modifier_copy_one_sib = { MOD = broken_shackles_homeworld_found_01 GROUP = 45 }
+	duo_modifier_copy_one_sib = { MOD = broken_shackles_homeworld_found_02 GROUP = 45 }
+	duo_modifier_copy_one_sib = { MOD = broken_shackles_homeworld_found_03 GROUP = 46 }
+	duo_modifier_copy_one_sib = { MOD = broken_shackles_homeworld_found_04 GROUP = 46 }
 	duo_modifier_copy_one = { MOD = broken_shackles_homeworld_found_05 }
 	duo_modifier_copy_one = { MOD = broken_shackles_homeworld_found_06 }
 	duo_modifier_copy_one = { MOD = broken_shackles_homeworld_found_07 }
-	duo_modifier_copy_one = { MOD = broken_shackles_homeworld_found_08 }
+	duo_modifier_copy_one_sib = { MOD = broken_shackles_homeworld_found_08 GROUP = 45 }
 	duo_modifier_copy_one = { MOD = broken_shackles_homeworlds_found }
 	duo_modifier_copy_one = { MOD = broken_shackles_reconciliation }
 	duo_modifier_copy_one = { MOD = broken_shackles_slavery_outlawed }
-	duo_modifier_copy_one = { MOD = broken_shackles_war_01 }
-	duo_modifier_copy_one = { MOD = bulwark_technology_engineering_modifier }
-	duo_modifier_copy_one = { MOD = bulwark_technology_physics_modifier }
 	duo_modifier_copy_one = { MOD = buried_secrets }
 	duo_modifier_copy_one = { MOD = caravaneer_trade_secrets }
-	duo_modifier_copy_one = { MOD = cellular_degradation }
-	duo_modifier_copy_one = { MOD = cellular_degradation_wilderness }
+	duo_modifier_copy_one_sib = { MOD = cellular_degradation GROUP = 10 }
+	duo_modifier_copy_one_sib = { MOD = cellular_degradation_wilderness GROUP = 10 }
 	duo_modifier_copy_one = { MOD = cetanas_heart_hive_modifier }
-	duo_modifier_copy_one = { MOD = chained_experiments }
+	duo_modifier_copy_one_sib = { MOD = chained_experiments GROUP = 23 }
 	duo_modifier_copy_one = { MOD = charynoi_redemption }
 	duo_modifier_copy_one = { MOD = citadel_siege_lifted }
 	duo_modifier_copy_one = { MOD = citadel_siege_lifted_machine }
-	duo_modifier_copy_one = { MOD = civic_chosen_unity_bonus_modifier }
 	duo_modifier_copy_one = { MOD = closed_loop }
 	duo_modifier_copy_one = { MOD = cognitive_benefits_modifier }
-	duo_modifier_copy_one = { MOD = command_reassigned }
+	duo_modifier_copy_one_sib = { MOD = command_reassigned GROUP = 43 }
 	duo_modifier_copy_one = { MOD = conscious_evolution }
 	duo_modifier_copy_one = { MOD = consecrated_modifier_1 }
 	duo_modifier_copy_one = { MOD = consecrated_modifier_2 }
 	duo_modifier_copy_one = { MOD = consecrated_modifier_3 }
-	duo_modifier_copy_one = { MOD = copy_consumer_goods_income_modifier }
 	duo_modifier_copy_one = { MOD = cosmogenesis_altered_nutrition }
 	duo_modifier_copy_one = { MOD = cosmogenesis_altered_nutrition_bad }
 	duo_modifier_copy_one = { MOD = cosmogenesis_blackout }
@@ -114,14 +131,14 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = cosmogenesis_constant }
 	duo_modifier_copy_one = { MOD = cosmogenesis_research_slowdown }
 	duo_modifier_copy_one = { MOD = cost_of_freedom_03 }
-	duo_modifier_copy_one = { MOD = cost_of_freedom_04 }
-	duo_modifier_copy_one = { MOD = cost_of_freedom_05 }
+	duo_modifier_copy_one_sib = { MOD = cost_of_freedom_04 GROUP = 48 }
+	duo_modifier_copy_one_sib = { MOD = cost_of_freedom_05 GROUP = 48 }
 	duo_modifier_copy_one = { MOD = cost_of_freedom_06 }
 	duo_modifier_copy_one = { MOD = cost_of_freedom_07 }
-	duo_modifier_copy_one = { MOD = cost_of_freedom_08 }
-	duo_modifier_copy_one = { MOD = cost_of_freedom_09 }
-	duo_modifier_copy_one = { MOD = cost_of_freedom_10 }
-	duo_modifier_copy_one = { MOD = cost_of_freedom_11 }
+	duo_modifier_copy_one_sib = { MOD = cost_of_freedom_08 GROUP = 47 }
+	duo_modifier_copy_one_sib = { MOD = cost_of_freedom_09 GROUP = 47 }
+	duo_modifier_copy_one_sib = { MOD = cost_of_freedom_10 GROUP = 47 }
+	duo_modifier_copy_one_sib = { MOD = cost_of_freedom_11 GROUP = 47 }
 	duo_modifier_copy_one = { MOD = cost_of_freedom_12_a }
 	duo_modifier_copy_one = { MOD = cost_of_freedom_12_b }
 	duo_modifier_copy_one = { MOD = cost_of_freedom_12_c }
@@ -129,9 +146,7 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = cost_of_freedom_14 }
 	duo_modifier_copy_one = { MOD = cost_of_freedom_15 }
 	duo_modifier_copy_one = { MOD = cost_of_progress }
-	duo_modifier_copy_one = { MOD = country_defaulted }
-	duo_modifier_copy_one = { MOD = country_defaulted_wilderness }
-	duo_modifier_copy_one = { MOD = covenant_whisperers_in_the_void }
+	duo_modifier_copy_one_sib = { MOD = covenant_whisperers_in_the_void GROUP = 65 }
 	duo_modifier_copy_one = { MOD = covenant_whisperers_in_the_void_0 }
 	duo_modifier_copy_one = { MOD = crystallized_singularity_mod }
 	duo_modifier_copy_one = { MOD = cs_storm_chasers_storm_frenzy_2 }
@@ -142,46 +157,43 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = cs_storm_chasers_the_code_gestalt }
 	duo_modifier_copy_one = { MOD = curator_insight }
 	duo_modifier_copy_one = { MOD = cyber_anti_faith }
-	duo_modifier_copy_one = { MOD = cyber_athletes }
-	duo_modifier_copy_one = { MOD = cyber_breach_ban }
-	duo_modifier_copy_one = { MOD = cyber_breach_forgive }
-	duo_modifier_copy_one = { MOD = cyber_creed_history_repeating }
-	duo_modifier_copy_one = { MOD = cyber_creed_history_rewritten }
-	duo_modifier_copy_one = { MOD = cyber_creed_no_choirmaster_funding }
-	duo_modifier_copy_one = { MOD = cyber_creed_relics_hidden }
-	duo_modifier_copy_one = { MOD = cyber_event_knowledge_engineering }
-	duo_modifier_copy_one = { MOD = cyber_event_knowledge_physics }
-	duo_modifier_copy_one = { MOD = cyber_event_knowledge_society }
+	duo_modifier_copy_one_sib = { MOD = cyber_athletes GROUP = 30 }
+	duo_modifier_copy_one_sib = { MOD = cyber_breach_ban GROUP = 33 }
+	duo_modifier_copy_one_sib = { MOD = cyber_breach_forgive GROUP = 33 }
+	duo_modifier_copy_one_sib = { MOD = cyber_creed_history_repeating GROUP = 50 }
+	duo_modifier_copy_one_sib = { MOD = cyber_creed_history_rewritten GROUP = 50 }
+	duo_modifier_copy_one_sib = { MOD = cyber_creed_no_choirmaster_funding GROUP = 52 }
+	duo_modifier_copy_one_sib = { MOD = cyber_creed_relics_hidden GROUP = 51 }
+	duo_modifier_copy_one_sib = { MOD = cyber_event_knowledge_engineering GROUP = 29 }
+	duo_modifier_copy_one_sib = { MOD = cyber_event_knowledge_physics GROUP = 29 }
+	duo_modifier_copy_one_sib = { MOD = cyber_event_knowledge_society GROUP = 29 }
 	duo_modifier_copy_one = { MOD = cyber_event_parental_control }
-	duo_modifier_copy_one = { MOD = cyber_event_worklife_isolate }
-	duo_modifier_copy_one = { MOD = cyber_event_worklife_leave }
-	duo_modifier_copy_one = { MOD = cyber_event_worklife_own }
+	duo_modifier_copy_one_sib = { MOD = cyber_event_worklife_isolate GROUP = 27 }
+	duo_modifier_copy_one_sib = { MOD = cyber_event_worklife_leave GROUP = 27 }
+	duo_modifier_copy_one_sib = { MOD = cyber_event_worklife_own GROUP = 27 }
 	duo_modifier_copy_one = { MOD = cyber_hive_individual_leader_drones }
-	duo_modifier_copy_one = { MOD = cyber_implant_weapons }
-	duo_modifier_copy_one = { MOD = cyber_implants_dismantled }
-	duo_modifier_copy_one = { MOD = cyber_natural_childhood }
-	duo_modifier_copy_one = { MOD = cyber_stop_protests }
-	duo_modifier_copy_one = { MOD = cyber_subliminhack_allowed }
-	duo_modifier_copy_one = { MOD = cyber_subliminhack_banned }
-	duo_modifier_copy_one = { MOD = cyber_subliminhack_licensed }
-	duo_modifier_copy_one = { MOD = cyber_subscription_ban }
-	duo_modifier_copy_one = { MOD = cyber_subscription_limited }
-	duo_modifier_copy_one = { MOD = cybercreed_tithe_craft }
-	duo_modifier_copy_one = { MOD = cybercreed_tithe_cybernetics }
-	duo_modifier_copy_one = { MOD = cybercreed_tithe_research }
-	duo_modifier_copy_one = { MOD = cybercreed_tithe_wealth }
-	duo_modifier_copy_one = { MOD = cybernetic_creed_research_robot_points_modifier }
-	duo_modifier_copy_one = { MOD = cycle_of_knowledge_additional_negative_gestalt }
-	duo_modifier_copy_one = { MOD = deadly_entertainment }
+	duo_modifier_copy_one_sib = { MOD = cyber_implant_weapons GROUP = 25 }
+	duo_modifier_copy_one_sib = { MOD = cyber_implants_dismantled GROUP = 25 }
+	duo_modifier_copy_one_sib = { MOD = cyber_natural_childhood GROUP = 22 }
+	duo_modifier_copy_one_sib = { MOD = cyber_stop_protests GROUP = 26 }
+	duo_modifier_copy_one_sib = { MOD = cyber_subliminhack_allowed GROUP = 34 }
+	duo_modifier_copy_one_sib = { MOD = cyber_subliminhack_banned GROUP = 34 }
+	duo_modifier_copy_one_sib = { MOD = cyber_subliminhack_licensed GROUP = 34 }
+	duo_modifier_copy_one_sib = { MOD = cyber_subscription_ban GROUP = 28 }
+	duo_modifier_copy_one_sib = { MOD = cyber_subscription_limited GROUP = 28 }
+	duo_modifier_copy_one_sib = { MOD = cybercreed_tithe_craft GROUP = 49 }
+	duo_modifier_copy_one_sib = { MOD = cybercreed_tithe_cybernetics GROUP = 49 }
+	duo_modifier_copy_one_sib = { MOD = cybercreed_tithe_research GROUP = 49 }
+	duo_modifier_copy_one_sib = { MOD = cybercreed_tithe_wealth GROUP = 49 }
+	duo_modifier_copy_one_sib = { MOD = deadly_entertainment GROUP = 32 }
 	duo_modifier_copy_one = { MOD = debated_origin }
 	duo_modifier_copy_one = { MOD = debug_subroutine }
 	duo_modifier_copy_one = { MOD = decisive_meditation }
-	duo_modifier_copy_one = { MOD = decisive_termination }
+	duo_modifier_copy_one_sib = { MOD = decisive_termination GROUP = 14 }
 	duo_modifier_copy_one = { MOD = destroyers_of_the_lost_modifier }
 	duo_modifier_copy_one = { MOD = dishonorable_leadership }
 	duo_modifier_copy_one = { MOD = egalitarian_excellence }
 	duo_modifier_copy_one = { MOD = eldritch_horror_mod }
-	duo_modifier_copy_one = { MOD = eliminate_dreamer }
 	duo_modifier_copy_one = { MOD = enclave_artist_patron }
 	duo_modifier_copy_one = { MOD = encumbrance_tax }
 	duo_modifier_copy_one = { MOD = espionage_drain_resources_exploit }
@@ -190,44 +202,36 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = ever_spinning_top_modifier }
 	duo_modifier_copy_one = { MOD = fallen_empire_gift_databanks }
 	duo_modifier_copy_one = { MOD = first_contact_defeated_dadaism }
-	duo_modifier_copy_one = { MOD = first_light_guidance }
-	duo_modifier_copy_one = { MOD = forced_amputation_gestalt }
+	duo_modifier_copy_one_sib = { MOD = forced_amputation_gestalt GROUP = 58 }
 	duo_modifier_copy_one = { MOD = forced_mindfulness }
 	duo_modifier_copy_one = { MOD = foreign_consciousness_modifier }
 	duo_modifier_copy_one = { MOD = forth_dimension_knowledge }
-	duo_modifier_copy_one = { MOD = fotd_extorted_seperatists }
-	duo_modifier_copy_one = { MOD = fotd_rationed_living }
+	duo_modifier_copy_one_sib = { MOD = fotd_extorted_seperatists GROUP = 44 }
+	duo_modifier_copy_one_sib = { MOD = fotd_rationed_living GROUP = 44 }
 	duo_modifier_copy_one = { MOD = fotd_refusal_to_work }
 	duo_modifier_copy_one = { MOD = fotd_terrified_outraged }
 	duo_modifier_copy_one = { MOD = fruitful_coop_country_mod }
 	duo_modifier_copy_one = { MOD = full_circle }
 	duo_modifier_copy_one = { MOD = fully_streamlined_logistics }
 	duo_modifier_copy_one = { MOD = gain_physics_insight_modifier }
-	duo_modifier_copy_one = { MOD = galactic_landmark_modifier }
 	duo_modifier_copy_one = { MOD = galactic_market_founder }
-	duo_modifier_copy_one = { MOD = galatron_modifier }
 	duo_modifier_copy_one = { MOD = genesis_insight_modifier }
 	duo_modifier_copy_one = { MOD = genetic_diversification }
 	duo_modifier_copy_one = { MOD = gestalt_black_hole_bad }
 	duo_modifier_copy_one = { MOD = gestalt_black_hole_good }
 	duo_modifier_copy_one = { MOD = globule_research }
-	duo_modifier_copy_one = { MOD = glorious_pilgrims }
-	duo_modifier_copy_one = { MOD = glorious_pilgrims_2 }
 	duo_modifier_copy_one = { MOD = glory_to_the_many }
 	duo_modifier_copy_one = { MOD = goes_around_comes_around }
-	duo_modifier_copy_one = { MOD = golden_age_of_ideology_society }
+	duo_modifier_copy_one_sib = { MOD = golden_age_of_ideology_society GROUP = 16 }
 	duo_modifier_copy_one = { MOD = golden_generation_transparent_society }
 	duo_modifier_copy_one = { MOD = golden_generation_wasted_talent }
 	duo_modifier_copy_one = { MOD = harvesting_negative_mass }
 	duo_modifier_copy_one = { MOD = health_discovery }
-	duo_modifier_copy_one = { MOD = helping_hand }
+	duo_modifier_copy_one_sib = { MOD = helping_hand GROUP = 21 }
 	duo_modifier_copy_one = { MOD = honorable_leadership }
 	duo_modifier_copy_one = { MOD = humiliated_cosmogenesis }
-	duo_modifier_copy_one = { MOD = ice_trauma_insights_engineering }
-	duo_modifier_copy_one = { MOD = ice_trauma_memorialist_unity }
-	duo_modifier_copy_one = { MOD = incomplete_texts }
-	duo_modifier_copy_one = { MOD = incomplete_texts_2 }
-	duo_modifier_copy_one = { MOD = incomplete_texts_3 }
+	duo_modifier_copy_one_sib = { MOD = ice_trauma_insights_engineering GROUP = 3 }
+	duo_modifier_copy_one_sib = { MOD = ice_trauma_memorialist_unity GROUP = 3 }
 	duo_modifier_copy_one = { MOD = infinity_calculations }
 	duo_modifier_copy_one = { MOD = infinity_calculations_hacked }
 	duo_modifier_copy_one = { MOD = inspiring_scientist }
@@ -235,12 +239,12 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = javorian_pox }
 	duo_modifier_copy_one = { MOD = joint_cloud_boon }
 	duo_modifier_copy_one = { MOD = joyous_enlightenment }
-	duo_modifier_copy_one = { MOD = jurisdictional_mediation }
+	duo_modifier_copy_one_sib = { MOD = jurisdictional_mediation GROUP = 43 }
 	duo_modifier_copy_one = { MOD = letters_of_the_manifold }
 	duo_modifier_copy_one = { MOD = leylines_mod_knowing }
-	duo_modifier_copy_one = { MOD = limited_autonomy }
-	duo_modifier_copy_one = { MOD = limited_cyber_athletes }
-	duo_modifier_copy_one = { MOD = logic_first }
+	duo_modifier_copy_one_sib = { MOD = limited_autonomy GROUP = 9 }
+	duo_modifier_copy_one_sib = { MOD = limited_cyber_athletes GROUP = 30 }
+	duo_modifier_copy_one_sib = { MOD = logic_first GROUP = 7 }
 	duo_modifier_copy_one = { MOD = lonely_planet_propulsion_modifier }
 	duo_modifier_copy_one = { MOD = maintain_the_essence }
 	duo_modifier_copy_one = { MOD = malcontent_knights }
@@ -250,31 +254,27 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = manifesti_reflections_mod }
 	duo_modifier_copy_one = { MOD = manifesti_sweet_dreams_mod }
 	duo_modifier_copy_one = { MOD = meaningful_origin }
-	duo_modifier_copy_one = { MOD = meditation_dimensional_worship }
-	duo_modifier_copy_one = { MOD = meditation_exalted_priesthood }
-	duo_modifier_copy_one = { MOD = meditation_gospel_masses }
-	duo_modifier_copy_one = { MOD = meditation_unity }
 	duo_modifier_copy_one = { MOD = mega_computer }
-	duo_modifier_copy_one = { MOD = metaphysical_hive }
-	duo_modifier_copy_one = { MOD = metaphysics_rejected }
+	duo_modifier_copy_one_sib = { MOD = metaphysical_hive GROUP = 11 }
+	duo_modifier_copy_one_sib = { MOD = metaphysics_rejected GROUP = 11 }
 	duo_modifier_copy_one = { MOD = microverse_knownledge_modifier }
 	duo_modifier_copy_one = { MOD = missing_scientist }
 	duo_modifier_copy_one = { MOD = motivated_knights }
-	duo_modifier_copy_one = { MOD = murdered_martyrs }
+	duo_modifier_copy_one_sib = { MOD = murdered_martyrs GROUP = 23 }
 	duo_modifier_copy_one = { MOD = mutant_enclaves }
 	duo_modifier_copy_one = { MOD = mutant_studies }
 	duo_modifier_copy_one = { MOD = necrocognition_research }
-	duo_modifier_copy_one = { MOD = new_resonance_music_art }
-	duo_modifier_copy_one = { MOD = new_resonance_study }
-	duo_modifier_copy_one = { MOD = night_terrors_gestalt }
+	duo_modifier_copy_one_sib = { MOD = new_resonance_music_art GROUP = 2 }
+	duo_modifier_copy_one_sib = { MOD = new_resonance_study GROUP = 2 }
+	duo_modifier_copy_one_sib = { MOD = night_terrors_gestalt GROUP = 60 }
 	duo_modifier_copy_one = { MOD = nonstandard_thought_suppressed_hive }
 	duo_modifier_copy_one = { MOD = nonstandard_thought_suppressed_machine }
 	duo_modifier_copy_one = { MOD = nwo_situation_01 }
 	duo_modifier_copy_one = { MOD = nwo_situation_02 }
 	duo_modifier_copy_one = { MOD = paperclip_failure }
-	duo_modifier_copy_one = { MOD = paragon_applied_engineering }
-	duo_modifier_copy_one = { MOD = paragon_applied_physics }
-	duo_modifier_copy_one = { MOD = paragon_applied_society }
+	duo_modifier_copy_one_sib = { MOD = paragon_applied_engineering GROUP = 55 }
+	duo_modifier_copy_one_sib = { MOD = paragon_applied_physics GROUP = 55 }
+	duo_modifier_copy_one_sib = { MOD = paragon_applied_society GROUP = 55 }
 	duo_modifier_copy_one = { MOD = paragon_death_foundation_peace }
 	duo_modifier_copy_one = { MOD = paragon_death_harmonious_passing }
 	duo_modifier_copy_one = { MOD = paragon_death_military_funeral }
@@ -286,10 +286,8 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = paragon_death_to_the_stars }
 	duo_modifier_copy_one = { MOD = paragon_individualistic_tendency_approved }
 	duo_modifier_copy_one = { MOD = paragon_origin_fresh_start }
-	duo_modifier_copy_one = { MOD = paragon_origin_rebel_spiritualist }
+	duo_modifier_copy_one_sib = { MOD = paragon_origin_rebel_spiritualist GROUP = 53 }
 	duo_modifier_copy_one = { MOD = paragon_scientific_progress }
-	duo_modifier_copy_one = { MOD = paragon_stylish_trends }
-	duo_modifier_copy_one = { MOD = paragon_unified_council }
 	duo_modifier_copy_one = { MOD = patriotic_institute_true_potential_unleashed }
 	duo_modifier_copy_one = { MOD = payback_healing_scars }
 	duo_modifier_copy_one = { MOD = payback_no_revenge }
@@ -304,20 +302,13 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = planet_in_retrograde }
 	duo_modifier_copy_one = { MOD = polaris_biology_modifier }
 	duo_modifier_copy_one = { MOD = population_protections_modifier }
-	duo_modifier_copy_one = { MOD = practical_application }
-	duo_modifier_copy_one = { MOD = precursor_modifier }
+	duo_modifier_copy_one_sib = { MOD = practical_application GROUP = 7 }
 	duo_modifier_copy_one = { MOD = preftl_hagglers_mod }
-	duo_modifier_copy_one = { MOD = primal_calling_assimilate_modifier }
-	duo_modifier_copy_one = { MOD = primal_calling_exhibit_modifier }
-	duo_modifier_copy_one = { MOD = primal_calling_exploit_modifier }
 	duo_modifier_copy_one = { MOD = process_sharing }
-	duo_modifier_copy_one = { MOD = prospectorium_technology_engineering_modifier }
-	duo_modifier_copy_one = { MOD = prospectorium_technology_physics_modifier }
-	duo_modifier_copy_one = { MOD = prospectorium_technology_society_modifier }
 	duo_modifier_copy_one = { MOD = psi_fighting_research }
-	duo_modifier_copy_one = { MOD = psionic_caution }
-	duo_modifier_copy_one = { MOD = psionic_cluster_gestalt_modifier }
-	duo_modifier_copy_one = { MOD = psionic_cluster_modifier }
+	duo_modifier_copy_one_sib = { MOD = psionic_caution GROUP = 57 }
+	duo_modifier_copy_one_sib = { MOD = psionic_cluster_gestalt_modifier GROUP = 61 }
+	duo_modifier_copy_one_sib = { MOD = psionic_cluster_modifier GROUP = 62 }
 	duo_modifier_copy_one = { MOD = psionic_crime_crackdown_modifier }
 	duo_modifier_copy_one = { MOD = psionic_experimentation_modifier }
 	duo_modifier_copy_one = { MOD = psionic_inhibitors }
@@ -328,44 +319,36 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = psionic_migraines_machine_gestalt }
 	duo_modifier_copy_one = { MOD = psionic_painkillers_gestalt }
 	duo_modifier_copy_one = { MOD = psionic_painkillers_machine_gestalt }
-	duo_modifier_copy_one = { MOD = psionic_suppression_gestalt_modifier }
-	duo_modifier_copy_one = { MOD = psionic_suppression_modifier }
+	duo_modifier_copy_one_sib = { MOD = psionic_suppression_gestalt_modifier GROUP = 63 }
+	duo_modifier_copy_one_sib = { MOD = psionic_suppression_modifier GROUP = 63 }
 	duo_modifier_copy_one = { MOD = psionic_training }
 	duo_modifier_copy_one = { MOD = pyroglyphic_codex_mod }
 	duo_modifier_copy_one = { MOD = radiation_hardened_components }
 	duo_modifier_copy_one = { MOD = radical_insights }
-	duo_modifier_copy_one = { MOD = radical_nonconformity }
-	duo_modifier_copy_one = { MOD = radicalism_suppressed }
+	duo_modifier_copy_one_sib = { MOD = radical_nonconformity GROUP = 17 }
+	duo_modifier_copy_one_sib = { MOD = radicalism_suppressed GROUP = 17 }
 	duo_modifier_copy_one = { MOD = relentless_focus }
-	duo_modifier_copy_one = { MOD = relic_vacuum_flower_A }
-	duo_modifier_copy_one = { MOD = relic_vacuum_flower_crisis_empire_star }
-	duo_modifier_copy_one = { MOD = replicated_success }
+	duo_modifier_copy_one_sib = { MOD = replicated_success GROUP = 8 }
 	duo_modifier_copy_one = { MOD = research_stolen_sabotaged }
 	duo_modifier_copy_one = { MOD = research_utopia_60 }
-	duo_modifier_copy_one = { MOD = researcher_media_relations }
-	duo_modifier_copy_one = { MOD = restricted_movements_gestalt_modifier }
-	duo_modifier_copy_one = { MOD = restricted_movements_modifier }
+	duo_modifier_copy_one_sib = { MOD = researcher_media_relations GROUP = 20 }
+	duo_modifier_copy_one_sib = { MOD = restricted_movements_gestalt_modifier GROUP = 61 }
+	duo_modifier_copy_one_sib = { MOD = restricted_movements_modifier GROUP = 62 }
 	duo_modifier_copy_one = { MOD = return_of_the_knight }
 	duo_modifier_copy_one = { MOD = rift_samples_biology_modifier }
 	duo_modifier_copy_one = { MOD = rigorous_examination }
 	duo_modifier_copy_one = { MOD = rigorous_examination_wilderness }
 	duo_modifier_copy_one = { MOD = rummy_nebula }
-	duo_modifier_copy_one = { MOD = sabotage_education_camps_hive_modifier }
-	duo_modifier_copy_one = { MOD = sabotage_education_camps_machine_modifier }
-	duo_modifier_copy_one = { MOD = sabotage_education_camps_modifier }
 	duo_modifier_copy_one = { MOD = sabotage_vigilante_justice_modifier }
 	duo_modifier_copy_one = { MOD = sacrifice_death_priest_mod }
-	duo_modifier_copy_one = { MOD = sacrifice_togetherness_mod }
 	duo_modifier_copy_one = { MOD = sacrifice_togetherness_mod_overlord }
 	duo_modifier_copy_one = { MOD = salvager_insight }
 	duo_modifier_copy_one = { MOD = scientist_team_well_treated }
-	duo_modifier_copy_one = { MOD = secret_societies_proxy_war_bonus }
 	duo_modifier_copy_one = { MOD = secrets_of_the_inetian_traders }
 	duo_modifier_copy_one = { MOD = secrets_of_the_inetian_traders_hive_mach }
-	duo_modifier_copy_one = { MOD = secular_murmurs }
 	duo_modifier_copy_one = { MOD = sewer_sweep }
-	duo_modifier_copy_one = { MOD = shroud_forged_civic_assistance }
-	duo_modifier_copy_one = { MOD = shroud_forged_research_assistance }
+	duo_modifier_copy_one_sib = { MOD = shroud_forged_civic_assistance GROUP = 56 }
+	duo_modifier_copy_one_sib = { MOD = shroud_forged_research_assistance GROUP = 56 }
 	duo_modifier_copy_one = { MOD = shroud_neg_research }
 	duo_modifier_copy_one = { MOD = shroud_neg_unity }
 	duo_modifier_copy_one = { MOD = shroud_research_speed }
@@ -373,13 +356,11 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = shroudwalkers_depart_anger }
 	duo_modifier_copy_one = { MOD = simple_minds }
 	duo_modifier_copy_one = { MOD = skrand_story }
-	duo_modifier_copy_one = { MOD = sleep_disturbance_research }
+	duo_modifier_copy_one_sib = { MOD = sleep_disturbance_research GROUP = 60 }
 	duo_modifier_copy_one = { MOD = slew_origin_dragon }
-	duo_modifier_copy_one = { MOD = societal_diversification }
+	duo_modifier_copy_one_sib = { MOD = societal_diversification GROUP = 5 }
 	duo_modifier_copy_one = { MOD = software_damage }
-	duo_modifier_copy_one = { MOD = space_ecology_modifier }
 	duo_modifier_copy_one = { MOD = space_lights_insights }
-	duo_modifier_copy_one = { MOD = specialist_bulwark_helpful_overlord_modifier }
 	duo_modifier_copy_one = { MOD = specialist_technocracy_technology_inflation_engineering }
 	duo_modifier_copy_one = { MOD = specialist_technocracy_technology_inflation_general }
 	duo_modifier_copy_one = { MOD = specialist_technocracy_technology_inflation_physics }
@@ -388,65 +369,58 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = spifed_jointop_mixed }
 	duo_modifier_copy_one = { MOD = spifed_jointop_success }
 	duo_modifier_copy_one = { MOD = spurred_by_the_past }
-	duo_modifier_copy_one = { MOD = standardized_biology }
-	duo_modifier_copy_one = { MOD = staunch_traditionalists }
+	duo_modifier_copy_one_sib = { MOD = standardized_biology GROUP = 5 }
 	duo_modifier_copy_one = { MOD = streamlined_logistics }
 	duo_modifier_copy_one = { MOD = studying_decaying_fang }
 	duo_modifier_copy_one = { MOD = subterranean_tech_transaction }
-	duo_modifier_copy_one = { MOD = super_powered }
-	duo_modifier_copy_one = { MOD = super_troopers }
+	duo_modifier_copy_one_sib = { MOD = super_troopers GROUP = 4 }
 	duo_modifier_copy_one = { MOD = supremacy_reaffirmed_by_gift }
-	duo_modifier_copy_one = { MOD = survival_study }
-	duo_modifier_copy_one = { MOD = survival_study_wilderness }
+	duo_modifier_copy_one_sib = { MOD = survival_study GROUP = 14 }
+	duo_modifier_copy_one_sib = { MOD = survival_study_wilderness GROUP = 14 }
 	duo_modifier_copy_one = { MOD = survivors_of_the_end_modifier }
 	duo_modifier_copy_one = { MOD = sweet_tooth_medecine }
 	duo_modifier_copy_one = { MOD = swift_recovery }
 	duo_modifier_copy_one = { MOD = syndaw_patched_systems }
 	duo_modifier_copy_one = { MOD = syndaw_research_bonus }
 	duo_modifier_copy_one = { MOD = syndaw_wiped_systems }
-	duo_modifier_copy_one = { MOD = synth_cravings_imperfections }
+	duo_modifier_copy_one_sib = { MOD = synth_cravings_imperfections GROUP = 39 }
 	duo_modifier_copy_one = { MOD = synth_digital_homes }
-	duo_modifier_copy_one = { MOD = synth_health_both }
-	duo_modifier_copy_one = { MOD = synth_health_corporate }
-	duo_modifier_copy_one = { MOD = synth_health_physical }
-	duo_modifier_copy_one = { MOD = synth_health_virtual }
-	duo_modifier_copy_one = { MOD = synth_opposition_deception }
-	duo_modifier_copy_one = { MOD = synth_opposition_truth }
+	duo_modifier_copy_one_sib = { MOD = synth_health_both GROUP = 41 }
+	duo_modifier_copy_one_sib = { MOD = synth_health_corporate GROUP = 41 }
+	duo_modifier_copy_one_sib = { MOD = synth_health_physical GROUP = 41 }
+	duo_modifier_copy_one_sib = { MOD = synth_health_virtual GROUP = 41 }
+	duo_modifier_copy_one_sib = { MOD = synth_opposition_deception GROUP = 36 }
+	duo_modifier_copy_one_sib = { MOD = synth_opposition_truth GROUP = 36 }
 	duo_modifier_copy_one = { MOD = synth_queen_much_shared_research }
-	duo_modifier_copy_one = { MOD = synth_queen_nanite_apprentice }
 	duo_modifier_copy_one = { MOD = synth_queen_shared_research }
-	duo_modifier_copy_one = { MOD = synth_resistance_diplomacy }
-	duo_modifier_copy_one = { MOD = synth_resistance_fight }
-	duo_modifier_copy_one = { MOD = synth_virtual_world_regulate }
-	duo_modifier_copy_one = { MOD = telekinetic_assembly_gestalt }
-	duo_modifier_copy_one = { MOD = teleportation_research }
+	duo_modifier_copy_one_sib = { MOD = synth_resistance_diplomacy GROUP = 38 }
+	duo_modifier_copy_one_sib = { MOD = synth_resistance_fight GROUP = 38 }
+	duo_modifier_copy_one_sib = { MOD = synth_virtual_world_regulate GROUP = 40 }
+	duo_modifier_copy_one_sib = { MOD = telekinetic_assembly_gestalt GROUP = 59 }
+	duo_modifier_copy_one_sib = { MOD = teleportation_research GROUP = 57 }
 	duo_modifier_copy_one = { MOD = temp_cloud_boon }
 	duo_modifier_copy_one = { MOD = the_queens_virus }
-	duo_modifier_copy_one = { MOD = the_sacred_eye }
-	duo_modifier_copy_one = { MOD = thoughtbond_accord_gestalt }
-	duo_modifier_copy_one = { MOD = transcendent_machine_research_modifier }
 	duo_modifier_copy_one = { MOD = trickster_curse }
 	duo_modifier_copy_one = { MOD = uncorrected_blunders }
 	duo_modifier_copy_one = { MOD = unexplained_insights }
-	duo_modifier_copy_one = { MOD = unity_increase_utopia_30 }
+	duo_modifier_copy_one_sib = { MOD = unity_increase_utopia_30 GROUP = 42 }
 	duo_modifier_copy_one = { MOD = unity_reduction_akx_9541 }
 	duo_modifier_copy_one = { MOD = unity_reduction_crisis_2204 }
 	duo_modifier_copy_one = { MOD = unity_reduction_observation_47 }
-	duo_modifier_copy_one = { MOD = unity_reduction_utopia_30 }
+	duo_modifier_copy_one_sib = { MOD = unity_reduction_utopia_30 GROUP = 42 }
 	duo_modifier_copy_one = { MOD = universal_translator }
 	duo_modifier_copy_one = { MOD = unplugged_cultural_maturity }
 	duo_modifier_copy_one = { MOD = unplugged_historical_record }
 	duo_modifier_copy_one = { MOD = unplugged_rerouted_medical_resources }
-	duo_modifier_copy_one = { MOD = unregulated_transformation_gestalt }
+	duo_modifier_copy_one_sib = { MOD = unregulated_transformation_gestalt GROUP = 58 }
 	duo_modifier_copy_one = { MOD = vengralian_sales_contingent }
 	duo_modifier_copy_one = { MOD = void_loops }
-	duo_modifier_copy_one = { MOD = voidworm_slayers_modifier }
-	duo_modifier_copy_one = { MOD = wayward_pilgrim_00 }
-	duo_modifier_copy_one = { MOD = wayward_pilgrim_01 }
-	duo_modifier_copy_one = { MOD = wayward_pilgrim_02 }
-	duo_modifier_copy_one = { MOD = wayward_pilgrim_03 }
-	duo_modifier_copy_one = { MOD = wayward_pilgrim_04 }
-	duo_modifier_copy_one = { MOD = wayward_pilgrim_05 }
+	duo_modifier_copy_one_sib = { MOD = wayward_pilgrim_00 GROUP = 54 }
+	duo_modifier_copy_one_sib = { MOD = wayward_pilgrim_01 GROUP = 54 }
+	duo_modifier_copy_one_sib = { MOD = wayward_pilgrim_02 GROUP = 54 }
+	duo_modifier_copy_one_sib = { MOD = wayward_pilgrim_03 GROUP = 54 }
+	duo_modifier_copy_one_sib = { MOD = wayward_pilgrim_04 GROUP = 54 }
+	duo_modifier_copy_one_sib = { MOD = wayward_pilgrim_05 GROUP = 54 }
 	duo_modifier_copy_one = { MOD = wayward_pilgrim_06 }
 	duo_modifier_copy_one = { MOD = welfare_state }
 	duo_modifier_copy_one = { MOD = well_adjusted }
@@ -454,98 +428,43 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = worm_scales }
 	duo_modifier_copy_one = { MOD = zroni_insight_modifier }
 	duo_modifier_copy_one = { MOD = anthem_of_aurora }
-	duo_modifier_copy_one = { MOD = copy_alloys_income_modifier }
-	duo_modifier_copy_one = { MOD = copy_energy_income_modifier }
-	duo_modifier_copy_one = { MOD = copy_exotic_gases_income_modifier }
-	duo_modifier_copy_one = { MOD = copy_food_income_modifier }
-	duo_modifier_copy_one = { MOD = copy_minerals_income_modifier }
-	duo_modifier_copy_one = { MOD = copy_rare_crystals_income_modifier }
-	duo_modifier_copy_one = { MOD = copy_volatile_motes_income_modifier }
 	duo_modifier_copy_one = { MOD = cosmogenesis_alloy_ductility }
 	duo_modifier_copy_one = { MOD = cosmogenesis_alloy_ductility_bad }
-	duo_modifier_copy_one = { MOD = cosmogenesis_superlight }
 	duo_modifier_copy_one = { MOD = cost_of_freedom_02 }
 	duo_modifier_copy_one = { MOD = crystal_focus }
-	duo_modifier_copy_one = { MOD = cyber_counter_hacking }
+	duo_modifier_copy_one_sib = { MOD = cyber_counter_hacking GROUP = 26 }
 	duo_modifier_copy_one = { MOD = cyber_creed_pilgrimage_allowed }
 	duo_modifier_copy_one = { MOD = cyber_education }
 	duo_modifier_copy_one = { MOD = cyber_hive_imperfect_drones }
-	duo_modifier_copy_one = { MOD = cyber_hive_recycling_everything }
-	duo_modifier_copy_one = { MOD = cyber_hive_recycling_implants }
-	duo_modifier_copy_one = { MOD = cyber_implant_taxes }
+	duo_modifier_copy_one_sib = { MOD = cyber_hive_recycling_everything GROUP = 35 }
+	duo_modifier_copy_one_sib = { MOD = cyber_hive_recycling_implants GROUP = 35 }
+	duo_modifier_copy_one_sib = { MOD = cyber_implant_taxes GROUP = 24 }
 	duo_modifier_copy_one = { MOD = cyber_market_standards }
-	duo_modifier_copy_one = { MOD = cyber_reformed_implant_taxes }
+	duo_modifier_copy_one_sib = { MOD = cyber_reformed_implant_taxes GROUP = 24 }
 	duo_modifier_copy_one = { MOD = cyber_victim_compensation }
-	duo_modifier_copy_one = { MOD = cybercreed_tithe_farming }
-	duo_modifier_copy_one = { MOD = cybercreed_tithe_mining }
-	duo_modifier_copy_one = { MOD = cybercreed_tithe_steel }
-	duo_modifier_copy_one = { MOD = cycle_of_growth_additional_positive_energy }
-	duo_modifier_copy_one = { MOD = cycle_of_growth_additional_positive_food }
+	duo_modifier_copy_one_sib = { MOD = cybercreed_tithe_farming GROUP = 49 }
+	duo_modifier_copy_one_sib = { MOD = cybercreed_tithe_mining GROUP = 49 }
+	duo_modifier_copy_one_sib = { MOD = cybercreed_tithe_steel GROUP = 49 }
 	duo_modifier_copy_one = { MOD = dessanu_gift }
 	duo_modifier_copy_one = { MOD = enclave_artist_festival_outrage }
-	duo_modifier_copy_one = { MOD = enclave_trade_1_mut }
-	duo_modifier_copy_one = { MOD = enclave_trade_1_rig }
-	duo_modifier_copy_one = { MOD = enclave_trade_1_xur }
-	duo_modifier_copy_one = { MOD = enclave_trade_2_mut }
-	duo_modifier_copy_one = { MOD = enclave_trade_2_rig }
-	duo_modifier_copy_one = { MOD = enclave_trade_2_xur }
-	duo_modifier_copy_one = { MOD = enclave_trade_3_mut }
-	duo_modifier_copy_one = { MOD = enclave_trade_3_rig }
-	duo_modifier_copy_one = { MOD = enclave_trade_3_xur }
-	duo_modifier_copy_one = { MOD = enclave_trade_4_mut }
-	duo_modifier_copy_one = { MOD = enclave_trade_4_rig }
-	duo_modifier_copy_one = { MOD = enclave_trade_4_xur }
-	duo_modifier_copy_one = { MOD = enclave_trade_5_mut }
-	duo_modifier_copy_one = { MOD = enclave_trade_5_rig }
-	duo_modifier_copy_one = { MOD = enclave_trade_5_xur }
-	duo_modifier_copy_one = { MOD = endorsed_entertainment }
+	duo_modifier_copy_one_sib = { MOD = endorsed_entertainment GROUP = 32 }
 	duo_modifier_copy_one = { MOD = energetic_manipulation }
-	duo_modifier_copy_one = { MOD = energy_utopia_57 }
 	duo_modifier_copy_one = { MOD = extended_payout_goodest }
 	duo_modifier_copy_one = { MOD = extra_dimensional_spores_modifier }
 	duo_modifier_copy_one = { MOD = factotum_reserves }
 	duo_modifier_copy_one = { MOD = filtration_insight_modifier }
 	duo_modifier_copy_one = { MOD = food_abundance }
 	duo_modifier_copy_one = { MOD = food_crisis }
-	duo_modifier_copy_one = { MOD = forever_faithful }
-	duo_modifier_copy_one = { MOD = forever_faithful_2 }
-	duo_modifier_copy_one = { MOD = forever_faithful_infernal }
-	duo_modifier_copy_one = { MOD = forever_faithful_infernal_2 }
-	duo_modifier_copy_one = { MOD = forever_faithful_lithoid }
-	duo_modifier_copy_one = { MOD = forever_faithful_lithoid_2 }
-	duo_modifier_copy_one = { MOD = hegemony_joint_operation_project_in_progress }
 	duo_modifier_copy_one = { MOD = immigrants_protection }
-	duo_modifier_copy_one = { MOD = midas_stigma }
+	duo_modifier_copy_one_sib = { MOD = midas_stigma GROUP = 15 }
 	duo_modifier_copy_one = { MOD = mineral_mapping }
 	duo_modifier_copy_one = { MOD = preventive_war_economy }
-	duo_modifier_copy_one = { MOD = prospect_of_treasure_modifier }
-	duo_modifier_copy_one = { MOD = prospectorium_techniques_overlord_1 }
-	duo_modifier_copy_one = { MOD = prospectorium_techniques_overlord_2 }
-	duo_modifier_copy_one = { MOD = prospectorium_techniques_overlord_3 }
-	duo_modifier_copy_one = { MOD = prospectorium_techniques_subject_1 }
-	duo_modifier_copy_one = { MOD = prospectorium_techniques_subject_2 }
-	duo_modifier_copy_one = { MOD = prospectorium_techniques_subject_3 }
-	duo_modifier_copy_one = { MOD = relic_vacuum_flower_B }
-	duo_modifier_copy_one = { MOD = relic_vacuum_flower_F }
-	duo_modifier_copy_one = { MOD = relic_vacuum_flower_G }
-	duo_modifier_copy_one = { MOD = relic_vacuum_flower_K }
-	duo_modifier_copy_one = { MOD = relic_vacuum_flower_M }
-	duo_modifier_copy_one = { MOD = relic_vacuum_flower_T_dwarf }
-	duo_modifier_copy_one = { MOD = relic_vacuum_flower_crisis_star }
-	duo_modifier_copy_one = { MOD = relic_vacuum_flower_lightbringer }
 	duo_modifier_copy_one = { MOD = restoring_the_balance_modifier }
 	duo_modifier_copy_one = { MOD = rock_abundance }
 	duo_modifier_copy_one = { MOD = rock_crisis }
-	duo_modifier_copy_one = { MOD = sacrifice_bounty_mod }
-	duo_modifier_copy_one = { MOD = sacrifice_bounty_mod_overlord }
-	duo_modifier_copy_one = { MOD = shroud_forged_trapped_entity }
 	duo_modifier_copy_one = { MOD = solar_harvesting_bacteria }
-	duo_modifier_copy_one = { MOD = sold_sky_1 }
-	duo_modifier_copy_one = { MOD = sold_sky_1_mega }
-	duo_modifier_copy_one = { MOD = specialist_overlord_war_exhaustion_lithoid_modifier }
-	duo_modifier_copy_one = { MOD = specialist_overlord_war_exhaustion_modifier }
-	duo_modifier_copy_one = { MOD = specialist_overlord_war_exhaustion_robot_modifier }
-	duo_modifier_copy_one = { MOD = specialist_overlord_war_fever_modifier }
+	duo_modifier_copy_one_sib = { MOD = sold_sky_1 GROUP = 31 }
+	duo_modifier_copy_one_sib = { MOD = sold_sky_1_mega GROUP = 31 }
 	duo_modifier_copy_one = { MOD = spirit_of_ancestors_preservationist_food_modifier_01_lithoids }
 	duo_modifier_copy_one = { MOD = spirit_of_ancestors_preservationist_food_modifier_01_machines }
 	duo_modifier_copy_one = { MOD = spirit_of_ancestors_preservationist_food_modifier_01_organics }
@@ -557,50 +476,48 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = spirit_of_ancestors_preservationist_food_modifier_03_organics }
 	duo_modifier_copy_one = { MOD = supporting_haven }
 	duo_modifier_copy_one = { MOD = synth_character_customize_corpo }
-	duo_modifier_copy_one = { MOD = synth_fund_heritage_sites }
-	duo_modifier_copy_one = { MOD = synth_queen_alloy_shipments }
-	duo_modifier_copy_one = { MOD = synth_queen_large_alloy_shipments }
+	duo_modifier_copy_one_sib = { MOD = synth_fund_heritage_sites GROUP = 37 }
+	duo_modifier_copy_one_sib = { MOD = synth_queen_alloy_shipments GROUP = 18 }
+	duo_modifier_copy_one_sib = { MOD = synth_queen_large_alloy_shipments GROUP = 18 }
 	duo_modifier_copy_one = { MOD = synth_respawn_push }
-	duo_modifier_copy_one = { MOD = unplugged_home_cooking }
-	duo_modifier_copy_one = { MOD = unplugged_home_cooking_lithoid }
+	duo_modifier_copy_one_sib = { MOD = unplugged_home_cooking GROUP = 64 }
+	duo_modifier_copy_one_sib = { MOD = unplugged_home_cooking_lithoid GROUP = 64 }
 	duo_modifier_copy_one = { MOD = voidworm_enzymes }
 	duo_modifier_copy_one = { MOD = vortex_fuel_modifier }
-	duo_modifier_copy_one = { MOD = watch_the_watchers }
-	duo_modifier_copy_one = { MOD = boosted_neurology }
+	duo_modifier_copy_one_sib = { MOD = watch_the_watchers GROUP = 4 }
+	duo_modifier_copy_one_sib = { MOD = boosted_neurology GROUP = 12 }
 	duo_modifier_copy_one = { MOD = broken_shackles_slavery_continues }
-	duo_modifier_copy_one = { MOD = business_is_booming }
+	duo_modifier_copy_one_sib = { MOD = business_is_booming GROUP = 15 }
 	duo_modifier_copy_one = { MOD = cosmogenesis_superconductor }
-	duo_modifier_copy_one = { MOD = cyber_birth_implants }
-	duo_modifier_copy_one = { MOD = cyber_creed_high_choirmaster_funding }
-	duo_modifier_copy_one = { MOD = cyber_creed_low_choirmaster_funding }
+	duo_modifier_copy_one_sib = { MOD = cyber_birth_implants GROUP = 22 }
+	duo_modifier_copy_one_sib = { MOD = cyber_creed_high_choirmaster_funding GROUP = 52 }
+	duo_modifier_copy_one_sib = { MOD = cyber_creed_low_choirmaster_funding GROUP = 52 }
 	duo_modifier_copy_one = { MOD = cyber_creed_state_funeral }
-	duo_modifier_copy_one = { MOD = erratic_dematerialization }
-	duo_modifier_copy_one = { MOD = golden_age_of_ideology_economy }
+	duo_modifier_copy_one_sib = { MOD = erratic_dematerialization GROUP = 57 }
+	duo_modifier_copy_one_sib = { MOD = golden_age_of_ideology_economy GROUP = 16 }
 	duo_modifier_copy_one = { MOD = leylines_mod_lagom }
 	duo_modifier_copy_one = { MOD = paragon_death_landmark_building }
 	duo_modifier_copy_one = { MOD = pre_ftl_diplomatic_01 }
 	duo_modifier_copy_one = { MOD = pre_ftl_diplomatic_02 }
 	duo_modifier_copy_one = { MOD = relic_defragmentor }
 	duo_modifier_copy_one = { MOD = spectral_residue_studies }
-	duo_modifier_copy_one = { MOD = synth_preserve_the_past }
-	duo_modifier_copy_one = { MOD = synth_revere_the_past }
-	duo_modifier_copy_one = { MOD = AI_control }
-	duo_modifier_copy_one = { MOD = AI_forced_control }
+	duo_modifier_copy_one_sib = { MOD = synth_preserve_the_past GROUP = 37 }
+	duo_modifier_copy_one_sib = { MOD = synth_revere_the_past GROUP = 37 }
+	duo_modifier_copy_one_sib = { MOD = AI_control GROUP = 19 }
+	duo_modifier_copy_one_sib = { MOD = AI_forced_control GROUP = 19 }
 	duo_modifier_copy_one = { MOD = a_sense_of_optimism }
 	duo_modifier_copy_one = { MOD = aturion_population_reform }
-	duo_modifier_copy_one = { MOD = behemoth_transference }
-	duo_modifier_copy_one = { MOD = body_builders }
+	duo_modifier_copy_one_sib = { MOD = body_builders GROUP = 13 }
 	duo_modifier_copy_one = { MOD = broken_shackles_war_03 }
 	duo_modifier_copy_one = { MOD = catatonic_drones_hive }
 	duo_modifier_copy_one = { MOD = catatonic_drones_machine }
 	duo_modifier_copy_one = { MOD = citadel_siege_cancelled_machine }
 	duo_modifier_copy_one = { MOD = cosmogenesis_sorry }
-	duo_modifier_copy_one = { MOD = covenant_end_of_the_cycle }
-	duo_modifier_copy_one = { MOD = covenant_instrument_of_desire }
+	duo_modifier_copy_one_sib = { MOD = covenant_instrument_of_desire GROUP = 65 }
 	duo_modifier_copy_one = { MOD = covenant_instrument_of_desire_0 }
-	duo_modifier_copy_one = { MOD = cyber_creed_relics_truth }
-	duo_modifier_copy_one = { MOD = cybercreed_tithe_labor }
-	duo_modifier_copy_one = { MOD = deep_thinkers }
+	duo_modifier_copy_one_sib = { MOD = cyber_creed_relics_truth GROUP = 51 }
+	duo_modifier_copy_one_sib = { MOD = cybercreed_tithe_labor GROUP = 49 }
+	duo_modifier_copy_one_sib = { MOD = deep_thinkers GROUP = 13 }
 	duo_modifier_copy_one = { MOD = discordance }
 	duo_modifier_copy_one = { MOD = diverse_design }
 	duo_modifier_copy_one = { MOD = economic_stagnation }
@@ -611,41 +528,41 @@ duo_modifier_copy_all = {
 	duo_modifier_copy_one = { MOD = gains_of_freedom }
 	duo_modifier_copy_one = { MOD = golden_generation_public_outrage }
 	duo_modifier_copy_one = { MOD = grunt_retention }
-	duo_modifier_copy_one = { MOD = handy_workers }
-	duo_modifier_copy_one = { MOD = hyper_charged }
-	duo_modifier_copy_one = { MOD = hyper_charged_wilderness }
+	duo_modifier_copy_one_sib = { MOD = handy_workers GROUP = 21 }
+	duo_modifier_copy_one_sib = { MOD = hyper_charged GROUP = 6 }
+	duo_modifier_copy_one_sib = { MOD = hyper_charged_wilderness GROUP = 6 }
 	duo_modifier_copy_one = { MOD = increased_productivity_modifier }
 	duo_modifier_copy_one = { MOD = leak_investigation }
 	duo_modifier_copy_one = { MOD = low_motivation }
-	duo_modifier_copy_one = { MOD = luxury_limbs }
+	duo_modifier_copy_one_sib = { MOD = luxury_limbs GROUP = 21 }
 	duo_modifier_copy_one = { MOD = missing_progenitor_modifier }
-	duo_modifier_copy_one = { MOD = moderate_AI_control }
+	duo_modifier_copy_one_sib = { MOD = moderate_AI_control GROUP = 19 }
 	duo_modifier_copy_one = { MOD = multi_functionality }
 	duo_modifier_copy_one = { MOD = network_outages_modifier }
 	duo_modifier_copy_one = { MOD = nucleus_sample_boils }
 	duo_modifier_copy_one = { MOD = offloaded_optimization }
 	duo_modifier_copy_one = { MOD = paragon_death_towering_memorial }
 	duo_modifier_copy_one = { MOD = paragon_origin_nepotism }
-	duo_modifier_copy_one = { MOD = paragon_origin_rebel_materialist }
+	duo_modifier_copy_one_sib = { MOD = paragon_origin_rebel_materialist GROUP = 53 }
 	duo_modifier_copy_one = { MOD = pheromone_cocktail_best }
 	duo_modifier_copy_one = { MOD = pheromone_cocktail_mid }
 	duo_modifier_copy_one = { MOD = pheromone_cocktail_worst }
 	duo_modifier_copy_one = { MOD = positively_glowing }
-	duo_modifier_copy_one = { MOD = psionic_specialization_modifier }
-	duo_modifier_copy_one = { MOD = regulated_transformation }
+	duo_modifier_copy_one_sib = { MOD = psionic_specialization_modifier GROUP = 63 }
+	duo_modifier_copy_one_sib = { MOD = regulated_transformation GROUP = 58 }
 	duo_modifier_copy_one = { MOD = sabotage_bad_ending_modifier }
 	duo_modifier_copy_one = { MOD = sabotage_good_ending_modifier }
 	duo_modifier_copy_one = { MOD = shroud_forged_reintegration_modifier }
 	duo_modifier_copy_one = { MOD = shroud_influence }
 	duo_modifier_copy_one = { MOD = syndaw_production_surplus }
-	duo_modifier_copy_one = { MOD = synth_cravings_simulation }
-	duo_modifier_copy_one = { MOD = synth_virtual_world_outlaw }
-	duo_modifier_copy_one = { MOD = synth_virtual_world_promote }
+	duo_modifier_copy_one_sib = { MOD = synth_cravings_simulation GROUP = 39 }
+	duo_modifier_copy_one_sib = { MOD = synth_virtual_world_outlaw GROUP = 40 }
+	duo_modifier_copy_one_sib = { MOD = synth_virtual_world_promote GROUP = 40 }
 	duo_modifier_copy_one = { MOD = tandem_workers }
-	duo_modifier_copy_one = { MOD = telekinetic_displacement }
-	duo_modifier_copy_one = { MOD = telekinetic_resentment }
-	duo_modifier_copy_one = { MOD = telekinetic_skepticism }
-	duo_modifier_copy_one = { MOD = telekinetic_skepticism_gestalt }
+	duo_modifier_copy_one_sib = { MOD = telekinetic_displacement GROUP = 59 }
+	duo_modifier_copy_one_sib = { MOD = telekinetic_resentment GROUP = 59 }
+	duo_modifier_copy_one_sib = { MOD = telekinetic_skepticism GROUP = 59 }
+	duo_modifier_copy_one_sib = { MOD = telekinetic_skepticism_gestalt GROUP = 59 }
 	duo_modifier_copy_one = { MOD = test_subject_gestalt_modifier }
 	duo_modifier_copy_one = { MOD = the_end_is_nigh }
 	duo_modifier_copy_one = { MOD = uncomfortable_drones }

@@ -422,33 +422,110 @@ country_event = {
 			else = { log = "duo test modifier_copy_removed: FAIL" }
 		}
 		else = { log = "duo test modifier_copy: SKIPPED" }
-		# 4.6 Head of Industry: the Industrialist's research seat refuses a scientist, takes an
-		# official, and then adds role output per level (checked two days later, duo_debug.46).
+		# Rule 3: no copy while the receiver holds another outcome of the same event (two Tithes).
+		if = {
+			limit = {
+				NOR = { has_modifier = cybercreed_tithe_farming has_modifier = cybercreed_tithe_mining }
+				event_target:duo_industrialist = { NOR = { has_modifier = cybercreed_tithe_farming has_modifier = cybercreed_tithe_mining } }
+			}
+			add_modifier = { modifier = cybercreed_tithe_farming days = 30 }
+			event_target:duo_industrialist = { add_modifier = { modifier = cybercreed_tithe_mining days = 30 } }
+			duo_modifier_copy = yes
+			event_target:duo_industrialist = { duo_modifier_copy = yes }
+			if = {
+				limit = {
+					NOT = { has_modifier = cybercreed_tithe_mining }
+					event_target:duo_industrialist = { NOT = { has_modifier = cybercreed_tithe_farming } }
+				}
+				log = "duo test modifier_copy_sibling_skipped: PASS"
+			}
+			else = { log = "duo test modifier_copy_sibling_skipped: FAIL" }
+			remove_modifier = cybercreed_tithe_farming
+			remove_modifier = cybercreed_tithe_mining
+			event_target:duo_industrialist = { remove_modifier = cybercreed_tithe_farming remove_modifier = cybercreed_tithe_mining }
+			duo_modifier_copy = yes
+			event_target:duo_industrialist = { duo_modifier_copy = yes }
+		}
+		else = { log = "duo test modifier_copy_sibling_skipped: SKIPPED" }
+		# 4.6 Head of Industry: the Industrialist's research seat refuses a scientist and takes an
+		# official. Its bonus is measured by switching it off and on with a test flag (duo_debug.47
+		# and .46), so it does not matter whether the AI or the test seated the official (an AI fills
+		# the seat within a day of the pairing, which spoiled a before-and-after reading).
+		# The seat is councilor_research, councilor_research_nomadic or councilor_gestalt_cognitive
+		# by government (vanilla `possible`); assigning a seat the government lacks is an error.
 		event_target:duo_industrialist = {
-			export_modifier_to_variable = { modifier = planet_jobs_minerals_produces_mult variable = duo_t_mn0 }
-			export_modifier_to_variable = { modifier = all_technology_research_speed variable = duo_t_rs0 }
-			capital_scope = { export_modifier_to_variable = { modifier = planet_jobs_minerals_produces_mult variable = duo_t_pm0 } }
 			create_leader = { class = scientist species = owner_main_species name = random skill = 3 }
-			last_created_leader = { set_council_position = councilor_research save_global_event_target_as = duo_test_sci }
+			last_created_leader = { save_global_event_target_as = duo_test_sci }
+			create_leader = { class = official species = owner_main_species name = random skill = 3 }
+			last_created_leader = { save_global_event_target_as = duo_test_off }
+			if = {
+				limit = { is_gestalt = yes }
+				log = "duo test head_of_industry: seat councilor_gestalt_cognitive"
+				event_target:duo_test_sci = { set_council_position = councilor_gestalt_cognitive }
+				if = {
+					limit = { NOT = { any_owned_leader = { is_councilor_type = councilor_gestalt_cognitive } } }
+					event_target:duo_test_off = { set_council_position = councilor_gestalt_cognitive }
+				}
+			}
+			else_if = {
+				limit = { is_nomadic = yes }
+				log = "duo test head_of_industry: seat councilor_research_nomadic"
+				event_target:duo_test_sci = { set_council_position = councilor_research_nomadic }
+				if = {
+					limit = { NOT = { any_owned_leader = { is_councilor_type = councilor_research_nomadic } } }
+					event_target:duo_test_off = { set_council_position = councilor_research_nomadic }
+				}
+			}
+			else = {
+				log = "duo test head_of_industry: seat councilor_research"
+				event_target:duo_test_sci = { set_council_position = councilor_research }
+				if = {
+					limit = { NOT = { any_owned_leader = { is_councilor_type = councilor_research } } }
+					event_target:duo_test_off = { set_council_position = councilor_research }
+				}
+			}
 			if = {
 				limit = { event_target:duo_test_sci = { is_councilor = no } }
 				log = "duo test head_of_industry_refuses_scientist: PASS"
 			}
 			else = { log = "duo test head_of_industry_refuses_scientist: FAIL" }
-			create_leader = { class = official species = owner_main_species name = random skill = 3 }
-			last_created_leader = { set_council_position = councilor_research save_global_event_target_as = duo_test_off }
-			country_event = { id = duo_debug.46 days = 2 }
+			set_country_flag = duo_test_hoi_off
+			country_event = { id = duo_debug.47 days = 2 }
 		}
 		# The Scholar's research seat still holds a scientist.
 		if = {
-			limit = { any_owned_leader = { is_councilor_type = councilor_research leader_class = scientist } }
+			limit = {
+				any_owned_leader = {
+					leader_class = scientist
+					OR = {
+						is_councilor_type = councilor_research
+						is_councilor_type = councilor_research_nomadic
+						is_councilor_type = councilor_gestalt_cognitive
+					}
+				}
+			}
 			log = "duo test scholar_head_of_research_kept: PASS"
 		}
 		else = { log = "duo test scholar_head_of_research_kept: FAIL" }
 	}
 }
 
-# duo_debug.46  Scope: the Industrialist. Second half of the Head of Industry test from duo_debug.40.
+# duo_debug.47  Scope: the Industrialist. The Head of Industry bonus is off (test flag): read job
+# output and research speed, switch the bonus back on, and compare two days later (duo_debug.46).
+country_event = {
+	id = duo_debug.47
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		export_modifier_to_variable = { modifier = planet_jobs_minerals_produces_mult variable = duo_t_mn0 }
+		export_modifier_to_variable = { modifier = all_technology_research_speed variable = duo_t_rs0 }
+		remove_country_flag = duo_test_hoi_off
+		country_event = { id = duo_debug.46 days = 2 }
+	}
+}
+
+# duo_debug.46  Scope: the Industrialist. The bonus is on again: it should add 2% per councilor
+# level to job output and leave research speed as it was.
 country_event = {
 	id = duo_debug.46
 	hide_window = yes
@@ -458,25 +535,32 @@ country_event = {
 		export_modifier_to_variable = { modifier = all_technology_research_speed variable = duo_t_rs1 }
 		subtract_variable = { which = duo_t_mn1 value = duo_t_mn0 }
 		subtract_variable = { which = duo_t_rs1 value = duo_t_rs0 }
-		capital_scope = {
-			export_modifier_to_variable = { modifier = planet_jobs_minerals_produces_mult variable = duo_t_pm1 }
-			subtract_variable = { which = duo_t_pm1 value = duo_t_pm0 }
-			owner = { set_variable = { which = duo_t_pm value = prev.duo_t_pm1 } }
-		}
 		if = {
-			limit = { event_target:duo_test_off = { is_councilor = yes } }
-			log = "duo test head_of_industry: the official sits on the council"
+			limit = { is_gestalt = yes }
+			set_variable = { which = duo_t_lvl value = value:councilor_level|TYPE|councilor_gestalt_cognitive| }
 		}
-		log = "duo test head_of_industry: capital minerals job output change=[This.duo_t_pm]"
-		export_trigger_value_to_variable = { trigger = get_councilor_level parameters = { type = councilor_research } variable = duo_t_lvl }
+		else_if = {
+			limit = { is_nomadic = yes }
+			set_variable = { which = duo_t_lvl value = value:councilor_level|TYPE|councilor_research_nomadic| }
+		}
+		else = { set_variable = { which = duo_t_lvl value = value:councilor_level|TYPE|councilor_research| } }
+		set_variable = { which = duo_t_exp value = duo_t_lvl }
+		multiply_variable = { which = duo_t_exp value = @duo_head_of_industry }
+		subtract_variable = { which = duo_t_exp value = duo_t_mn1 }
 		log = "duo test head_of_industry: level=[This.duo_t_lvl] minerals job output change=[This.duo_t_mn1] research speed change=[This.duo_t_rs1]"
-		# Other modifiers move in the two days too, so the check asks for a rise, not the exact
-		# 2% per level (seen 2026-12-04: +6% at level 3, +5.5% at level 4).
 		if = {
 			limit = {
-				event_target:duo_test_off = { is_councilor_type = councilor_research }
+				any_owned_leader = {
+					leader_class = official
+					OR = {
+						is_councilor_type = councilor_research
+						is_councilor_type = councilor_research_nomadic
+						is_councilor_type = councilor_gestalt_cognitive
+					}
+				}
 				check_variable = { which = duo_t_lvl value > 0 }
-				check_variable = { which = duo_t_mn1 value > 0.01 }
+				check_variable = { which = duo_t_exp value > -0.006 }
+				check_variable = { which = duo_t_exp value < 0.006 }
 			}
 			log = "duo test head_of_industry_output: PASS"
 		}

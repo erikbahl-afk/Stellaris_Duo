@@ -2,6 +2,8 @@
 
 The copy list (`modifier_copy_list.txt`, 605 keys) was read key by key against the 4.6.1 files: what each modifier does, which event, situation or relic adds it, and for how long (2026-12-04; the full triage is in `modifier_copy_triage_full.md`). About 200 keys are plain empire-wide bonuses from events and anomalies and are copied as planned. About 55 are clearly wrong to copy and are dropped. That leaves about 350 on the fence, but they come down to a few rules. Each rule below is one decision; the keys named are examples, not the full set.
 
+**Decided 2026-12-04:** the user approved all four suggested rules and all five edge cases. They are built (`tools/gen_modifier_copy.py`; the applied list is `modifier_copy_rules.md`). The two penalty rows in the edge-case table were corrected on the same day: neither is permanent.
+
 How copying works now: each month, a listed modifier that one empire holds and the other lacks is added to the other, whole, and removed when the original ends. A copy cannot keep part of a modifier and drop the rest.
 
 ## Decisions
@@ -53,5 +55,5 @@ Bonuses to every job, such as `a_sense_of_optimism` (+7% all jobs, 13 years) and
 | `cybernetic_creed_research_robot_points_modifier` | +1 species trait point and pick, +5% research speed | Machine-age origin timeline, permanent | The trait point is a species-design bonus for one empire; a copy gives the partner's species one too. Suggested: drop. |
 | `galactic_market_founder` | Market fees -10% | Hosting the Galactic Market, while hosting | The pair trades through both empires. Suggested: copy. |
 | `cetanas_heart_hive_modifier` | +10 stability, +20% research speed | Relic activation, limited time | Large, but a solo empire would have it whole. Suggested: copy. |
-| `paperclip_failure` | Unity and influence -50%, permanent | Machine-age event | The heaviest permanent penalty on the list; rule 1 would copy it. Suggested: follow rule 1. |
-| `the_queens_virus` | Research speed -75%, permanent | Machine-age crisis | Crisis punishment; rule 1 would copy it. Suggested: follow rule 1. |
+| `paperclip_failure` | Unity and influence -50% | Only an empire with the Obsessional Directive machine civic, when it misses a consumer-goods quota in its paperclip situation (event `cyber.5006`); removed when a later quota is met (`cyber.5004`) | The heaviest penalty on the list; rule 1 would copy it. Suggested: follow rule 1. |
+| `the_queens_virus` | Research speed -75% | The Synthetic Queen (Cetana) machine-age crisis, as retaliation (`crisis.10110`); removed after 900 or 1200 days (`crisis.10115`) | Crisis punishment; rule 1 would copy it. Suggested: follow rule 1. |

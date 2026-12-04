@@ -489,6 +489,8 @@ Under the expected strategy the Industrialist holds most of the territory, so it
 
 The modifier copy works by presence, not duration: each month, if one empire has a listed modifier and the other does not, the other gets a copy, and the copy is removed when the original ends. The list is generated from the game files.
 
+Copy rules (user, 2026-12-04, from `data/modifier_copy_review.md`): penalties are copied like bonuses; side effects outside the role are copied unless they are big military or empire-size effects; all-job-output keys are copied; alternative outcomes of one event are not copied while the receiver holds a sibling. Dropped by rule: flat monthly amounts (the pool already shares them), keys vanilla adds with a multiplier (a copy has none), deals with third parties, jobs the partner lacks, bankruptcy, script-managed values. The applied list is `data/modifier_copy_rules.md`.
+
 ## Build order
 
 | Step | Contents |
