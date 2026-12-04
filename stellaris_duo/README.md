@@ -143,6 +143,12 @@ every 1 January (`duo state`, `duo audit`, `duo reference` and `duo pool` lines 
 and each `duo pool` line should show the same value for the pool and both stockpiles (unless
 the pool is above one empire's storage).
 
+The ledger auditor (`@duo_switch_audit = 1`, on by default) recomputes the pool on its own every
+day and checks both stockpiles against it. Any mismatch is logged at once as
+`duo audit <resource>: MISMATCH ...`, debug or not; with debug on, `duo audit year:` gives the
+running count of checks, mismatches and skipped checks. A soak run passes when no MISMATCH line
+appears.
+
 ## Known limits (step 1)
 
 - The three research options per field that the game draws before the role popup stay on the

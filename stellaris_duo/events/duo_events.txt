@@ -251,7 +251,22 @@ country_event = {
 				log = "duo pool payday sync"
 			}
 		}
+		# The ledger auditor reads both stockpiles before the sync and checks the result after it.
+		if = {
+			limit = { check_variable = { which = duo_sw_audit value = 1 } }
+			duo_audit_pre_all = yes
+		}
 		duo_pool_sync_all = yes
+		if = {
+			limit = { check_variable = { which = duo_sw_audit value = 1 } }
+			duo_audit_post_all = yes
+		}
+		# Debug trace for the pool test (duo_debug.22 to duo_debug.23).
+		if = {
+			limit = { has_global_flag = duo_test_pool_trace }
+			log = "duo trace living metal: pool=[This.duo_P_sr_living_metal] scholar=[This.duo_w_sr_living_metal] line=[This.duo_bl_sr_living_metal]"
+			event_target:duo_industrialist = { log = "duo trace living metal: industrialist=[This.duo_w_sr_living_metal] line=[This.duo_bl_sr_living_metal]" }
+		}
 		# The budget lines are refreshed here, right after the payday sync has removed the lines
 		# that were just paid, so the order against the refresh is fixed.
 		if = {
@@ -333,6 +348,9 @@ event = {
 		event_target:duo_industrialist = { duo_debug_log_state = yes }
 		duo_debug_audit_mirror = yes
 		event_target:duo_scholar = { duo_debug_log_pool = yes }
+		event_target:duo_scholar = {
+			log = "duo audit year: checks=[This.duo_a_checks] mismatches=[This.duo_a_bad] skipped=[This.duo_a_skipped]"
+		}
 		# Reference: one unpaired AI empire, to tell the mod's effects from the game's.
 		if = {
 			limit = { NOT = { exists = event_target:duo_debug_reference } }

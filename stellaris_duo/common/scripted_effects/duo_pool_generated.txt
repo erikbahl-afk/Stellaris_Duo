@@ -45,6 +45,103 @@ duo_pool_sync_all = {
 	duo_pool_sync_resource = { RES = biomass }
 }
 
+# Scope: the Scholar. Ledger auditor, before and after the sync.
+duo_audit_pre_all = {
+	duo_audit_pre_resource = { RES = energy }
+	duo_audit_pre_resource = { RES = minerals }
+	duo_audit_pre_resource = { RES = food }
+	duo_audit_pre_resource = { RES = influence }
+	duo_audit_pre_resource = { RES = unity }
+	duo_audit_pre_resource = { RES = trade }
+	duo_audit_pre_resource = { RES = consumer_goods }
+	duo_audit_pre_resource = { RES = alloys }
+	duo_audit_pre_resource = { RES = volatile_motes }
+	duo_audit_pre_resource = { RES = exotic_gases }
+	duo_audit_pre_resource = { RES = rare_crystals }
+	duo_audit_pre_resource = { RES = sr_living_metal }
+	duo_audit_pre_resource = { RES = sr_zro }
+	duo_audit_pre_resource = { RES = sr_dark_matter }
+	duo_audit_pre_resource = { RES = nanites }
+	duo_audit_pre_resource = { RES = minor_artifacts }
+	duo_audit_pre_resource = { RES = astral_threads }
+	duo_audit_pre_resource = { RES = biomass }
+}
+
+duo_audit_post_all = {
+	duo_audit_post_resource = { RES = energy }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit energy: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit energy: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit energy: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = minerals }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit minerals: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit minerals: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit minerals: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = food }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit food: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit food: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit food: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = influence }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit influence: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit influence: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit influence: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = unity }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit unity: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit unity: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit unity: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = trade }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit trade: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit trade: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit trade: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = consumer_goods }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit consumer_goods: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit consumer_goods: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit consumer_goods: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = alloys }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit alloys: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit alloys: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit alloys: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = volatile_motes }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit volatile_motes: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit volatile_motes: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit volatile_motes: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = exotic_gases }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit exotic_gases: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit exotic_gases: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit exotic_gases: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = rare_crystals }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit rare_crystals: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit rare_crystals: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit rare_crystals: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = sr_living_metal }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit sr_living_metal: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit sr_living_metal: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit sr_living_metal: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = sr_zro }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit sr_zro: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit sr_zro: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit sr_zro: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = sr_dark_matter }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit sr_dark_matter: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit sr_dark_matter: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit sr_dark_matter: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = nanites }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit nanites: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit nanites: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit nanites: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = minor_artifacts }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit minor_artifacts: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit minor_artifacts: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit minor_artifacts: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = astral_threads }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit astral_threads: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit astral_threads: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit astral_threads: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+	duo_audit_post_resource = { RES = biomass }
+	if = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool log = "duo audit biomass: MISMATCH pool ledger=\\[This.duo_a_ledger] auditor=\\[This.duo_a_auditor]" }
+	if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit biomass: MISMATCH top bar (scholar) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" }
+	event_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar log = "duo audit biomass: MISMATCH top bar (industrialist) stockpile=\\[This.duo_a_stk] expected=\\[This.duo_a_exp]" } }
+}
+
 # Scope: the Scholar.
 duo_budget_line_all = {
 	duo_budget_line_resource = { RES = energy }

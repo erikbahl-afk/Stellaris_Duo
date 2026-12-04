@@ -93,6 +93,16 @@ def main():
           '\tset_variable = { which = duo_tl value = 0 }', '}', '',
           '# Scope: the Scholar.',
           'duo_pool_sync_all = {'] + ['\tduo_pool_sync_resource = { RES = %s }' % r for r in pooled] + ['}', '',
+          '# Scope: the Scholar. Ledger auditor, before and after the sync.',
+          'duo_audit_pre_all = {'] + ['\tduo_audit_pre_resource = { RES = %s }' % r for r in pooled] + ['}', '',
+          'duo_audit_post_all = {'] + [line for r in pooled for line in (
+              '\tduo_audit_post_resource = { RES = %s }' % r,
+              '\tif = { limit = { has_country_flag = duo_a_log_pool } remove_country_flag = duo_a_log_pool '
+              'log = "duo audit %s: MISMATCH pool ledger=\\\\[This.duo_a_ledger] auditor=\\\\[This.duo_a_auditor]" }' % r,
+              '\tif = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar '
+              'log = "duo audit %s: MISMATCH top bar (scholar) stockpile=\\\\[This.duo_a_stk] expected=\\\\[This.duo_a_exp]" }' % r,
+              '\tevent_target:duo_industrialist = { if = { limit = { has_country_flag = duo_a_log_bar } remove_country_flag = duo_a_log_bar '
+              'log = "duo audit %s: MISMATCH top bar (industrialist) stockpile=\\\\[This.duo_a_stk] expected=\\\\[This.duo_a_exp]" } }' % r)] + ['}', '',
           '# Scope: the Scholar.',
           'duo_budget_line_all = {'] + ['\tduo_budget_line_resource = { RES = %s }' % r for r in lined] + ['}', '',
           '# Scope: the Scholar. Debug: the pool and both stockpiles for the main resources.',

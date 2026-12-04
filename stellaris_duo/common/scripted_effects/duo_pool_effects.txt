@@ -21,7 +21,12 @@ duo_pool_init = {
 	if = {
 		limit = { has_country_flag = duo_role_scholar }
 		set_variable = { which = duo_P_$RES$ value = 0 }
+		set_variable = { which = duo_aQ_$RES$ value = 0 }
+		set_variable = { which = duo_a_checks value = 0 }
+		set_variable = { which = duo_a_bad value = 0 }
+		set_variable = { which = duo_a_skipped value = 0 }
 	}
+	set_variable = { which = duo_a_prev_$RES$ value = 0 }
 }
 
 # Scope: either empire, inside a sync. Reads this empire's stockpile, cap and change since the
@@ -120,6 +125,151 @@ duo_pool_sync_resource = {
 	}
 	event_target:duo_industrialist = { duo_pool_write = { RES = $RES$ } }
 	duo_pool_write = { RES = $RES$ }
+}
+
+# Ledger auditor (DESIGN.md, exit criteria: "A second, independent calculation of the pool runs
+# inside the mod and logs any mismatch"). Separate code and separate variables from the ledger:
+#   duo_aQ_RES      the auditor's own pool (Scholar)
+#   duo_a_prev_RES  the stockpile the auditor read after the last write (each empire)
+#   duo_a_checks, duo_a_bad, duo_a_skipped  counters (Scholar)
+# It shares two inputs with the ledger: the budget lines in force (duo_bl_RES) and the pool's
+# cap rule. Each day it checks two invariants:
+#   1. Sharing creates and destroys nothing: its own pool, moved by the real changes in both
+#      stockpiles, matches the ledger's pool.
+#   2. Both top bars equal the pool: each stockpile equals the pool, limited to 0 and to its cap.
+# A mismatch sets a flag that the generated caller logs with the resource's name (a parameter
+# inside a log string is not substituted cleanly), and the auditor's pool is reset to the ledger's. On payday a
+# stockpile at its cap or at zero loses part of the payment to the engine's clamp; the ledger
+# corrects for it and the auditor skips that resource for the day.
+
+# Scope: the Scholar, before the ledger sync.
+duo_audit_pre_resource = {
+	export_resource_stockpile_to_variable = { resource = $RES$ variable = duo_a_stk }
+	event_target:duo_industrialist = { export_resource_stockpile_to_variable = { resource = $RES$ variable = duo_a_stk } }
+	change_variable = { which = duo_aQ_$RES$ value = duo_a_stk }
+	subtract_variable = { which = duo_aQ_$RES$ value = duo_a_prev_$RES$ }
+	change_variable = { which = duo_aQ_$RES$ value = event_target:duo_industrialist.duo_a_stk }
+	subtract_variable = { which = duo_aQ_$RES$ value = event_target:duo_industrialist.duo_a_prev_$RES$ }
+	remove_country_flag = duo_a_skip_$RES$
+	if = {
+		limit = { has_global_flag = duo_payday }
+		subtract_variable = { which = duo_aQ_$RES$ value = duo_bl_$RES$ }
+		subtract_variable = { which = duo_aQ_$RES$ value = event_target:duo_industrialist.duo_bl_$RES$ }
+		duo_audit_clamped = { RES = $RES$ }
+		event_target:duo_industrialist = { duo_audit_clamped = { RES = $RES$ } }
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = duo_a_clamped
+					event_target:duo_industrialist = { has_country_flag = duo_a_clamped }
+				}
+			}
+			set_country_flag = duo_a_skip_$RES$
+		}
+	}
+}
+
+# Scope: the Scholar, after the ledger sync.
+duo_audit_post_resource = {
+	# Invariant 1.
+	if = {
+		limit = { has_country_flag = duo_a_skip_$RES$ }
+		change_variable = { which = duo_a_skipped value = 1 }
+	}
+	else = {
+		# The pool's cap: the combined storage of both empires (same rule as the ledger).
+		export_resource_maximum_to_variable = { resource = $RES$ variable = duo_a_cap }
+		event_target:duo_industrialist = { export_resource_maximum_to_variable = { resource = $RES$ variable = duo_a_cap } }
+		if = {
+			limit = {
+				check_variable = { which = duo_a_cap value > 0 }
+				event_target:duo_industrialist = { check_variable = { which = duo_a_cap value > 0 } }
+			}
+			change_variable = { which = duo_a_cap value = event_target:duo_industrialist.duo_a_cap }
+			if = {
+				limit = { check_variable = { which = duo_aQ_$RES$ value > duo_a_cap } }
+				set_variable = { which = duo_aQ_$RES$ value = duo_a_cap }
+			}
+		}
+		change_variable = { which = duo_a_checks value = 1 }
+		set_variable = { which = duo_a_diff value = duo_aQ_$RES$ }
+		subtract_variable = { which = duo_a_diff value = duo_P_$RES$ }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { which = duo_a_diff value > 0.1 }
+					check_variable = { which = duo_a_diff value < -0.1 }
+				}
+			}
+			change_variable = { which = duo_a_bad value = 1 }
+			set_variable = { which = duo_a_ledger value = duo_P_$RES$ }
+			set_variable = { which = duo_a_auditor value = duo_aQ_$RES$ }
+			set_country_flag = duo_a_log_pool
+		}
+	}
+	set_variable = { which = duo_aQ_$RES$ value = duo_P_$RES$ }
+	# Invariant 2.
+	duo_audit_top_bar = { RES = $RES$ }
+	event_target:duo_industrialist = { duo_audit_top_bar = { RES = $RES$ } }
+}
+
+# Scope: either empire, after the write. Checks this empire's stockpile against the pool and
+# keeps it as the auditor's last read.
+duo_audit_top_bar = {
+	export_resource_stockpile_to_variable = { resource = $RES$ variable = duo_a_stk }
+	export_resource_maximum_to_variable = { resource = $RES$ variable = duo_a_cap }
+	set_variable = { which = duo_a_exp value = event_target:duo_scholar.duo_P_$RES$ }
+	if = {
+		limit = { check_variable = { which = duo_a_exp value < 0 } }
+		set_variable = { which = duo_a_exp value = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { which = duo_a_cap value > 0 }
+			check_variable = { which = duo_a_exp value > duo_a_cap }
+		}
+		set_variable = { which = duo_a_exp value = duo_a_cap }
+	}
+	set_variable = { which = duo_a_diff value = duo_a_stk }
+	subtract_variable = { which = duo_a_diff value = duo_a_exp }
+	event_target:duo_scholar = { change_variable = { which = duo_a_checks value = 1 } }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { which = duo_a_diff value > 0.1 }
+				check_variable = { which = duo_a_diff value < -0.1 }
+			}
+		}
+		event_target:duo_scholar = { change_variable = { which = duo_a_bad value = 1 } }
+		set_country_flag = duo_a_log_bar
+	}
+	set_variable = { which = duo_a_prev_$RES$ value = duo_a_stk }
+}
+
+# Scope: either empire, on payday, with duo_a_stk read. Sets duo_a_clamped when the payment was
+# clamped: a positive income into a full store, or a negative income from an empty one.
+duo_audit_clamped = {
+	remove_country_flag = duo_a_clamped
+	export_resource_maximum_to_variable = { resource = $RES$ variable = duo_a_cap }
+	export_resource_income_to_variable = { resource = $RES$ variable = duo_a_inc }
+	set_variable = { which = duo_a_tmp value = duo_a_cap }
+	subtract_variable = { which = duo_a_tmp value = duo_a_stk }
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					check_variable = { which = duo_a_inc value > 0 }
+					check_variable = { which = duo_a_cap value > 0 }
+					check_variable = { which = duo_a_tmp value < 1 }
+				}
+				AND = {
+					check_variable = { which = duo_a_inc value < 0 }
+					check_variable = { which = duo_a_stk value < 0.001 }
+				}
+			}
+		}
+		set_country_flag = duo_a_clamped
+	}
 }
 
 # Scope: the Scholar. Budget line for one resource (DESIGN.md "Budget line, for income"):

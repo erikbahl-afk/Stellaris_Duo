@@ -529,6 +529,36 @@ country_event = {
 		}
 		else = { log = "duo test scholar_options_given_back (35 days on): FAIL" }
 		duo_log_tech_options = yes
+		# Ledger auditor: 35 days of daily checks (the pool test included) with no mismatch.
+		if = {
+			limit = {
+				check_variable = { which = duo_a_checks value > 0 }
+				check_variable = { which = duo_a_bad value = 0 }
+			}
+			log = "duo test ledger_audit_clean (35 days on): PASS checks=[This.duo_a_checks] skipped=[This.duo_a_skipped]"
+		}
+		else = { log = "duo test ledger_audit_clean (35 days on): FAIL checks=[This.duo_a_checks] mismatches=[This.duo_a_bad]" }
+		# And it catches a pool that moved without a matching stockpile change: shift the auditor's
+		# own copy (the game's stockpiles are not touched) and look again two days later.
+		set_variable = { which = duo_a_bad_before value = duo_a_bad }
+		change_variable = { which = duo_aQ_sr_living_metal value = 50 }
+		country_event = { id = duo_debug.45 days = 2 }
+	}
+}
+
+# duo_debug.45  Scope: the Scholar. Second half of the auditor test from duo_debug.43.
+country_event = {
+	id = duo_debug.45
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { check_variable = { which = duo_a_bad value > duo_a_bad_before } }
+			log = "duo test ledger_audit_catches_mismatch: PASS"
+		}
+		else = { log = "duo test ledger_audit_catches_mismatch: FAIL" }
+		# The planted mismatch is not a real one.
+		set_variable = { which = duo_a_bad value = duo_a_bad_before }
 	}
 }
 
@@ -550,8 +580,10 @@ country_event = {
 	}
 }
 
-# Pool test. Zro, because no empire can spend it at game start. (AI stand-ins spent energy,
-# exotic gases and minor artifacts inside the test window in the solo runs of 2026-12-03.)
+# Pool test. Living metal, because no empire can spend it at game start. (AI stand-ins spent energy,
+# exotic gases and minor artifacts inside the test window in the solo runs of 2026-12-03, and in
+# three of five runs on 2026-12-04 something spent 50 zro around 2200.04.03, which the zro version
+# of this test counted as a ledger error.)
 # duo_debug.22 (day 1): the Scholar gains 200 from an event, and the Industrialist gets a test
 # income of +100 a month. The budget line pays the Scholar the same 100 from the second month,
 # and the ledger must remove the double payment, so the pool grows by exactly 100 a month.
@@ -561,8 +593,8 @@ country_event = {
 	is_triggered_only = yes
 	immediate = {
 		event_target:duo_scholar = {
-			export_resource_stockpile_to_variable = { resource = sr_zro variable = duo_test_base }
-			add_resource = { sr_zro = 200 }
+			export_resource_stockpile_to_variable = { resource = sr_living_metal variable = duo_test_base }
+			add_resource = { sr_living_metal = 200 } set_global_flag = duo_test_pool_trace
 		}
 		event_target:duo_industrialist = { add_modifier = { modifier = duo_debug_test_income days = -1 } }
 		# Day 3 and day 5: the daily sync has run in between whatever the order of same-day events.
@@ -578,7 +610,7 @@ country_event = {
 	hide_window = yes
 	is_triggered_only = yes
 	immediate = {
-		event_target:duo_industrialist = { add_resource = { sr_zro = -50 } }
+		event_target:duo_industrialist = { add_resource = { sr_living_metal = -50 } }
 	}
 }
 
@@ -591,18 +623,18 @@ country_event = {
 		event_target:duo_scholar = {
 			set_variable = { which = duo_test_exp value = duo_test_base }
 			change_variable = { which = duo_test_exp value = 150 }
-			export_resource_stockpile_to_variable = { resource = sr_zro variable = duo_test_g }
-			log = "duo test pool: scholar [This.duo_test_g], pool [This.duo_P_sr_zro], expected [This.duo_test_exp]"
+			export_resource_stockpile_to_variable = { resource = sr_living_metal variable = duo_test_g }
+			log = "duo test pool: scholar [This.duo_test_g], pool [This.duo_P_sr_living_metal], expected [This.duo_test_exp]"
 		}
 		event_target:duo_industrialist = {
-			export_resource_stockpile_to_variable = { resource = sr_zro variable = duo_test_g }
+			export_resource_stockpile_to_variable = { resource = sr_living_metal variable = duo_test_g }
 			log = "duo test pool: industrialist [This.duo_test_g]"
 		}
-		duo_debug_check_pool_value = { RES = sr_zro }
+		duo_debug_check_pool_value = { RES = sr_living_metal }
 		if = { limit = { has_global_flag = duo_test_ok } log = "duo test pool_gain_and_spending_shared: PASS" }
 		else = { log = "duo test pool_gain_and_spending_shared: FAIL" }
 		# Debt: put one resource of the pool below zero; the next sync shows the debt modifier.
-		event_target:duo_scholar = { set_variable = { which = duo_P_sr_dark_matter value = -100 } }
+		event_target:duo_scholar = { set_variable = { which = duo_P_sr_dark_matter value = -100 } set_variable = { which = duo_aQ_sr_dark_matter value = -100 } }
 		country_event = { id = duo_debug.26 days = 2 }
 		event_target:duo_scholar = { duo_debug_log_pool = yes }
 	}
@@ -623,7 +655,7 @@ country_event = {
 			log = "duo test pool_debt_shown: PASS"
 		}
 		else = { log = "duo test pool_debt_shown: FAIL" }
-		event_target:duo_scholar = { set_variable = { which = duo_P_sr_dark_matter value = 0 } }
+		event_target:duo_scholar = { set_variable = { which = duo_P_sr_dark_matter value = 0 } set_variable = { which = duo_aQ_sr_dark_matter value = 0 } }
 		country_event = { id = duo_debug.27 days = 2 }
 	}
 }
@@ -657,17 +689,17 @@ country_event = {
 			change_variable = { which = duo_test_exp value = 450 }
 		}
 		event_target:duo_industrialist = {
-			remove_modifier = duo_debug_test_income
-			export_resource_stockpile_to_variable = { resource = sr_zro variable = duo_test_g }
-			export_resource_income_to_variable = { resource = sr_zro variable = duo_test_gi }
+			remove_modifier = duo_debug_test_income remove_global_flag = duo_test_pool_trace
+			export_resource_stockpile_to_variable = { resource = sr_living_metal variable = duo_test_g }
+			export_resource_income_to_variable = { resource = sr_living_metal variable = duo_test_gi }
 			log = "duo test pool conservation: industrialist [This.duo_test_g], income [This.duo_test_gi]"
 		}
 		event_target:duo_scholar = {
-			export_resource_stockpile_to_variable = { resource = sr_zro variable = duo_test_g }
-			export_resource_income_to_variable = { resource = sr_zro variable = duo_test_gi }
-			log = "duo test pool conservation: scholar [This.duo_test_g], income [This.duo_test_gi], pool [This.duo_P_sr_zro], expected [This.duo_test_exp]"
+			export_resource_stockpile_to_variable = { resource = sr_living_metal variable = duo_test_g }
+			export_resource_income_to_variable = { resource = sr_living_metal variable = duo_test_gi }
+			log = "duo test pool conservation: scholar [This.duo_test_g], income [This.duo_test_gi], pool [This.duo_P_sr_living_metal], expected [This.duo_test_exp]"
 		}
-		duo_debug_check_pool_value = { RES = sr_zro }
+		duo_debug_check_pool_value = { RES = sr_living_metal }
 		if = { limit = { has_global_flag = duo_test_ok } log = "duo test pool_conservation: PASS" }
 		else = { log = "duo test pool_conservation: FAIL" }
 		if = {

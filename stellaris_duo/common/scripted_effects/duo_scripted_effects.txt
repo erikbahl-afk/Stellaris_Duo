@@ -201,6 +201,7 @@ duo_read_switches = {
 	set_variable = { which = duo_sw_pool value = @duo_switch_pool }
 	set_variable = { which = duo_sw_budget_line value = @duo_switch_budget_line }
 	set_variable = { which = duo_sw_trade_forwarding value = @duo_switch_trade_forwarding }
+	set_variable = { which = duo_sw_audit value = @duo_switch_audit }
 	set_variable = { which = duo_sw_retool value = @duo_switch_retool }
 	set_variable = { which = duo_sw_wormhole value = @duo_switch_wormhole }
 	set_variable = { which = duo_sw_free_pact value = @duo_switch_free_pact }

@@ -34,6 +34,9 @@
 @duo_switch_pool = 1
 @duo_switch_budget_line = 1
 @duo_switch_trade_forwarding = 1
+# Ledger auditor (exit criteria): a second calculation of the pool, checked daily; a mismatch
+# goes to game.log as a "duo audit" line. Needs the pool.
+@duo_switch_audit = 1
 
 # Day-1 setup (step 3), run once at pairing. Re-tool: the Scholar's capital swaps its rural
 # districts for urban ones and its industry zone for a consumer goods zone; the Industrialist's
