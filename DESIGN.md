@@ -407,7 +407,7 @@ From the 3.12 developer diary and older sources. The 4.6 numbers, costs and buil
 ### Consequences
 
 - An even split is the wrong target. A working shape is roughly two Industrialist planets for each Scholar planet early, drifting toward even by mid-game (low confidence).
-- Kilostructure sites belong inside the Industrialist's borders. The megastructure lock stops the Scholar from building on them, and a system with no colony cannot be handed over in v1.
+- Kilostructure sites belong inside the Industrialist's borders. The megastructure lock stops the Scholar from building on them; a system with such a site can be handed over, colonised or not (see Handover).
 - Megastructure perks are per empire. The Industrialist needs Galactic Wonders itself, and techs that hang off that perk are bound to it under the round 8 rule.
 - Relief already in the design: policy conversion of the Scholar's trade into basic resources, unpenalized stations and starbases in both empires, handover, and a vanilla migration treaty.
 
