@@ -32,11 +32,13 @@ Open in the spec: Ring World, Sentry Array, Gateway, Strategic Coordination Cent
 | Arkships, Waystation, Stellar Cannon | `29_`, `30_`, `31_` | Nomad fleets, a starbase, and weapons plus an energy storage cap | Open |
 | L-Gate | `lgate.txt` | Cannot be built | Open |
 
-## Open decisions
+## Decided (user, 2026-12-04)
 
-1. **Aetherophasic Engine.** Lock it to the Industrialist (by its output) or keep it open (crisis only, so it rarely matters)? It is open at the moment.
-2. **Wonder Sphere** (`dyson_sphere_disco`, `dyson_sphere_disco_restored`). These are upgrades of the Industrialist's Dyson Sphere, but they produce unity (750 and 500). Both need the Nemesis crisis. The options: open (current), Scholar (by output), or Industrialist (by family).
-3. **Galactic Crucible stage 5.** Lock it to the Industrialist for its alloys? It is open at the moment.
+All three stay open to both empires; they are crisis structures and are not expected to come up.
+
+1. **Aetherophasic Engine.** Open.
+2. **Wonder Sphere** (`dyson_sphere_disco`, `dyson_sphere_disco_restored`). Open.
+3. **Galactic Crucible stage 5.** Open.
 
 ## Known gaps
 

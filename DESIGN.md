@@ -199,7 +199,7 @@ The first group was listed after round 5. The second group was listed after roun
 - **Tech draws.** If the Industrialist qualifies for a tech that depends on what an empire owns or has met, and the Scholar does not, the Scholar is offered it. The list comes from the game files.
 - **Handover scope.** A system with no colony cannot be handed over in v1, because there is nowhere to click.
 - **Handover and megastructures.** A handed-over system brings its stations and megastructures with it. The megastructure lock does not block receiving one.
-- **Displaced scientist.** When the Head of Industry seat replaces the Industrialist's Head of Research seat, its starting research head is released to the leader pool.
+- **Displaced scientist.** When the Industrialist's Head of Research seat becomes the Head of Industry, its starting research head leaves the council and stays a leader of the empire.
 - **Leader traits.** Leader traits are not changed.
 
 Second group:
@@ -451,7 +451,7 @@ The cases below are not choices, so they need a rule.
 
 | Case | Dead for | Handling |
 | --- | --- | --- |
-| Head of Research council seat | Industrialist | Replaced by a Head of Industry seat of the same size (round 6). |
+| Head of Research council seat | Industrialist | Becomes a Head of Industry seat of the same size (round 6; built as the same seat, converted, 2026-12-04). |
 | Unity from ruler jobs in every capital building | Industrialist | Exempt from the −90%, since those jobs cannot be declined (round 6). |
 | Research and economy modifiers picked up from events, relic passives and enclaves | Either | Copied to the partner so they land where the stat lives (round 6). |
 | Tech options drawn from the Scholar's situation only | The pair | Offer the Scholar techs the Industrialist qualifies for. |
@@ -462,6 +462,14 @@ The cases below are not choices, so they need a rule.
 Council facts, from 2023 developer material and unverified for 4.6: the Head of Research gives 2% research speed per level, an empty seat costs 25% research speed, and with Galactic Paragons the default seats can be swapped out.
 
 **Head of Industry.** The seat is held by an official. Per level it raises the Industrialist's role output by the same percentage that the Head of Research adds to research speed. It is the one in-role bonus in the mod, an approved exception to the round 2 rule of penalties only. Gestalt councils are handled the same way if their seats can be swapped, which the hook check confirms. The numbers are taken from the 4.6 files.
+
+Build note (2026-12-04). The game creates council seats at game start and no effect removes one, so the first build left an empty Head of Research seat beside an added Head of Industry. Now the research seat itself is converted. The generated override of `00_councilors.txt` lets the seat take a scientist everywhere except in the Industrialist, where it takes an official. A triggered modifier, active only in the Industrialist, adds the role output per level and cancels the seat's research speed. At pairing, the scientist leaves the council and `set_council_position_title_male/female` renames the seat. The title is plain text, because a localisation key shows up raw. The seat keeps the research icon and description. Seen in game: an official at level 3 added 6% to job output, and the council showed four seats with no empty one.
+
+Alternatives for the seat's bonus, not built, for the user to choose (each per councilor level):
+- **Output (current).** +2% to energy, minerals, food, alloys and refining jobs. This mirrors the Head of Research's +2% research speed.
+- **Build speed.** About +5% building and district build speed and +3% megastructure build speed, for faster planet growth and megastructures.
+- **Upkeep.** About -2% job upkeep on the role jobs, or -1% building and district upkeep. This frees resources rather than adding output.
+- **Fleet.** About +2% alloys from jobs and +2% ship build speed. This fits the Industrialist as the fleet owner.
 
 ## Event, archaeology and rift rewards
 
@@ -539,7 +547,7 @@ What building and testing the day-1 setup settled (2026-12-03, solo runs through
 
 What building and testing the extras settled (2026-12-03, solo runs through the debug pairings `duo_debug.4` and `duo_debug.5`). Self-test `duo_debug.40` runs the day after the pairing.
 
-- **Megastructure lock.** `tools/gen_vanilla_overrides.py` writes whole-file overrides of 7 megastructure files (git-ignored). Each locked key gets a condition in its top-level `potential` (country scope for new sites and upgrades), read while the global flag `duo_megastructure_lock` is set (switch `@duo_switch_megastructure_lock`). Ruin repairs stay open. The full classification, the families outside the table above and three open decisions (Aetherophasic Engine, Wonder Sphere, Galactic Crucible stage 5) are in `data/megastructure_lock.md`. Known gap: script spawns skip `potential`, among them a free Arc Furnace from an event effect. Self-test `megastructure_lock_flag`.
+- **Megastructure lock.** `tools/gen_vanilla_overrides.py` writes whole-file overrides of 7 megastructure files (git-ignored). Each locked key gets a condition in its top-level `potential` (country scope for new sites and upgrades), read while the global flag `duo_megastructure_lock` is set (switch `@duo_switch_megastructure_lock`). Ruin repairs stay open. The full classification, the families outside the table above and three decisions are in `data/megastructure_lock.md` (Aetherophasic Engine, Wonder Sphere, Galactic Crucible stage 5: all open to both, decided 2026-12-04). Known gap: script spawns skip `potential`, among them a free Arc Furnace from an event effect. Self-test `megastructure_lock_flag`.
 - **Handover.** Decision `decision_duo_handover` on a non-capital colony whose system starbase the giver owns: the starbase, the giver's colonies and megastructures in the system pass to the partner (`duo_handover_system`). The trigger compares roles, not scopes. Console test `duo_debug.41` (fire it while playing an empire: after `observe`, `play 0` first, since the console gives observer mode no scope), checked 30 days later by `duo_debug.42`. Tested: an AI Industrialist's colony system passed to the Scholar, PASS.
 - **Relic gifting.** Edict `duo_gift_relic` (unity 1, 30 days, the AI never takes it) opens `duo_relic.1`, a generated list of the 68 relics (`tools/gen_relics.py`). The chosen relic moves with `remove_relic`/`add_relic`; the giver's `relic_activation_cooldown` goes with it for its remaining days (`export_modifier_duration_to_variable`, then `time_multiplier`), unless the partner already has one. Self-test `relic_gift_with_cooldown` (100 days carried).
 - **Research-option forwarding.** Generated in `tools/gen_mirror.py`. At pairing the Industrialist's current options are marked (`duo_preopt_<tech>`); each month an option the Industrialist holds that is not marked, that the Scholar lacks and may research, becomes a permanent option for the Scholar. Self-test `research_option_forwarded`.

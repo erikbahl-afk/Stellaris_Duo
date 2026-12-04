@@ -11,8 +11,10 @@
 @duo_penalty_exemption = 0.9
 
 # Research alternatives taken from the Industrialist (the research lock). Any value of
-# -3 or lower leaves zero new options per draw (probe 2026-12-03).
-@duo_tech_alternatives_lock = -20
+# -3 or lower leaves zero new options per draw (probe 2026-12-03). Every vanilla source of extra
+# options is +1 (one fallen-empire building +2) and there are about 26 of them, most of them
+# mutually exclusive, so -100 keeps the sum below zero whatever the Industrialist picks up.
+@duo_tech_alternatives_lock = -100
 
 # Research options per field given back to every empire except the Industrialist, since
 # common/defines/duo_defines.txt sets the game's own count to 0 (vanilla: 3).
@@ -58,7 +60,7 @@
 # Diplomatic weight from the economy, on both empires (Confirmed defaults: a rough
 # correction for the joint books). -0.5 halves it when nothing else changes it.
 @duo_diplo_weight_economy = -0.5
-# Head of Industry (the Industrialist's council seat in place of Head of Research): output of the
+# Head of Industry (the Industrialist's Head of Research seat, converted at pairing): output of the
 # Industrialist's role jobs per level of the councilor, the same rate as Head of Research's
 # research speed (0.02 per level, common/governments/councilors/00_councilors.txt).
 @duo_head_of_industry = 0.02
