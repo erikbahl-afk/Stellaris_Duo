@@ -1,0 +1,2507 @@
+# =====================================================================
+#  STELLARIS DUO - STORY POPUPS ("the journey of these two nations")
+#
+#  At each milestone a hidden detector fires once per game (the ascension paths: once per path per
+#  nation) and sends the Scholar its own popup and the Industrialist its own popup. Only a human
+#  partner sees one; an AI never does. The series is switched by @duo_switch_story
+#  (common/scripted_variables/duo_tunables.txt). Hooks: common/on_actions/duo_story_on_actions.txt.
+#  Text: localisation/english/duo_story_l_english.yml, keys duo_story.<id>.name / .desc / .a.
+#
+#  EVENT IDS: milestone number x 100 + n.
+#    1 to 9      housekeeping (game start, monthly and yearly checks)
+#    x00 to x09  the hidden detector of milestone x and its helpers
+#    x10, x11    the Scholar's popup, the Industrialist's popup
+#    Milestones with stages (11 techs, 15 Head of Industry) use x10/x11, x20/x21, x30/x31, x40/x41.
+#    Milestones with an actor (6, 14, 16, 18, 24, 27) have four popups:
+#      x10 the Scholar's popup when the Scholar acted          x11 the Industrialist's popup for it
+#      x12 the Scholar's popup when the Industrialist acted    x13 the Industrialist's popup for it
+#    14 (ascension paths): 1410-1413 Purity, 1420 Cloning, 1430 Mutation, 1440 Cybernetic,
+#      1450 Synthetic, 1460 Psionic, 1470 Modularity, 1480 Nanotech, 1490 Virtuality.
+#    So an even popup id is always the Scholar's popup and an odd one the Industrialist's.
+#
+#  GLOBAL FLAGS
+#    duo_story_on                 the switch as read at game start and every month (also needs both partners alive)
+#    duo_story_pact, duo_story_handover, duo_story_debt, duo_story_techs_50, duo_story_techs_100,
+#    duo_story_techs_200, duo_story_repeatable, duo_story_hoi_4, duo_story_hoi_8, duo_story_hoi_10,
+#    duo_story_megastructure, duo_story_ecumenopolis, duo_story_first_contact, duo_story_war,
+#    duo_story_loss, duo_story_federation, duo_story_custodian, duo_story_fallen_empire,
+#    duo_story_crisis, duo_story_crisis_defeated      one per milestone: it has fired
+#    duo_story_loss_destroyed     the lost world was destroyed, not taken (popup text may branch on it)
+#    duo_story_crisis_prethoryn, _unbidden, _contingency, _cetana     which crisis the two crisis
+#                                 milestones are about (chooses the popup text)
+#  COUNTRY FLAGS
+#    duo_story_asc_<path>         on the nation that took the path: its popups have fired
+#    duo_story_debt_poll          on the Scholar: the daily debt check has been started
+#  VARIABLES
+#    duo_sw_story (the Scholar; a human country before the pairing), duo_story_techs (the Scholar),
+#    duo_story_hoi (the Industrialist)
+#  GLOBAL EVENT TARGETS, saved for the popup text
+#    duo_story_handover_system, duo_story_hoi_leader, duo_story_great_work (the megastructure),
+#    duo_story_city, duo_story_alien, duo_story_ancients, duo_story_enemy, duo_story_lost_world,
+#    duo_story_taker (only when the world was taken), duo_story_union (the federation)
+#    PROBE: each gives a name in localisation ([duo_story_city.GetName] and so on).
+#  READ FROM THE REST OF THE MOD, never written here
+#    duo_active, duo_paired, duo_role_scholar, duo_role_industrialist, the modifier duo_pool_debt,
+#    the variable duo_sw_pool, the planet flag duo_handover_pending, and the country flags
+#    duo_hoi_reached_4 / _8 / _10 if the Head of Industry tiers set them.
+#
+#  TESTING FROM THE CONSOLE: "event duo_story.<popup id>" opens any popup on the played empire.
+#  The crisis popups (3210, 3211, 3310, 3311) pick their text by a duo_story_crisis_<name> flag:
+#  set one first (effect set_global_flag = duo_story_crisis_prethoryn).
+#
+#  Lines marked PROBE name what the first test game must confirm.
+# =====================================================================
+
+namespace = duo_story
+
+# Shared techs for the three knowledge popups, counted on the Scholar.
+# PROBE: what num_researched_techs counts (a pair starts near 30; are repeatable levels included?).
+# The detector writes the count to game.log each time a popup fires.
+@duo_story_techs_1 = 50
+@duo_story_techs_2 = 100
+@duo_story_techs_3 = 200
+
+
+# ---------------------------------------------------------------------
+#  Housekeeping
+# ---------------------------------------------------------------------
+
+# duo_story.1  Game start (no scope). Reads the switch and starts the daily check that waits for
+# the pairing (there is no on_action for it and no daily on_action).
+event = {
+	id = duo_story.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_playable_country = {
+			limit = { is_ai = no }
+			set_variable = { which = duo_sw_story value = @duo_switch_story }
+			if = {
+				limit = { check_variable = { which = duo_sw_story value = 1 } }
+				set_global_flag = duo_story_on
+				country_event = { id = duo_story.101 days = 1 }
+			}
+		}
+	}
+}
+
+# duo_story.2  Monthly (no scope). Reads the switch again, so a change in duo_tunables.txt takes
+# effect within a month of loading, and runs the checks that have no on_action or need a net.
+event = {
+	id = duo_story.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { has_global_flag = duo_active }
+
+	immediate = {
+		if = {
+			limit = {
+				exists = event_target:duo_scholar
+				exists = event_target:duo_industrialist
+			}
+			event_target:duo_scholar = { set_variable = { which = duo_sw_story value = @duo_switch_story } }
+			if = {
+				limit = { event_target:duo_scholar = { check_variable = { which = duo_sw_story value = 1 } } }
+				set_global_flag = duo_story_on
+			}
+			else = { remove_global_flag = duo_story_on }
+		}
+		else = { remove_global_flag = duo_story_on }
+		if = {
+			limit = { has_global_flag = duo_story_on }
+			event_target:duo_scholar = {
+				country_event = { id = duo_story.100 }		# the Pact, after a debug pairing
+				country_event = { id = duo_story.802 }		# starts the daily debt check if it never started
+				country_event = { id = duo_story.1400 }		# ascension: the genetic paths set a flag, no on_action
+				country_event = { id = duo_story.2200 }		# first war, if the partner joined late
+				country_event = { id = duo_story.2600 }		# federation
+				country_event = { id = duo_story.2700 }		# Custodian
+				country_event = { id = duo_story.3200 }		# crisis arrives
+				country_event = { id = duo_story.3300 }		# crisis defeated
+			}
+			event_target:duo_industrialist = {
+				country_event = { id = duo_story.1400 }
+				country_event = { id = duo_story.1500 }		# Head of Industry: a higher-level official was seated
+			}
+		}
+	}
+}
+
+# duo_story.3  Yearly (no scope). An ecumenopolis that came by conquest, handover or an event
+# never passes on_planet_class_changed under one of the pair.
+event = {
+	id = duo_story.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_ecumenopolis }
+	}
+
+	immediate = {
+		event_target:duo_scholar = {
+			if = {
+				limit = { any_owned_colony = { is_planet_class = pc_city } }
+				set_global_flag = duo_story_ecumenopolis
+				random_owned_colony = {
+					limit = { is_planet_class = pc_city }
+					save_global_event_target_as = duo_story_city
+				}
+				country_event = { id = duo_story.1801 }
+			}
+		}
+		event_target:duo_industrialist = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = duo_story_ecumenopolis }
+					any_owned_colony = { is_planet_class = pc_city }
+				}
+				set_global_flag = duo_story_ecumenopolis
+				random_owned_colony = {
+					limit = { is_planet_class = pc_city }
+					save_global_event_target_as = duo_story_city
+				}
+				country_event = { id = duo_story.1801 }
+			}
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  1  The Pact: the day after the pairing
+# ---------------------------------------------------------------------
+
+# duo_story.100  Detector. Scope: any country. Fired by the daily check below and by the monthly
+# check (a debug pairing later in the game). Also starts the daily debt check.
+country_event = {
+	id = duo_story.100
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_pact }
+	}
+
+	immediate = {
+		set_global_flag = duo_story_pact
+		log = "duo story pact"
+		event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.110 } } }
+		event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.111 } } }
+		event_target:duo_scholar = { country_event = { id = duo_story.802 } }
+	}
+}
+
+# duo_story.101  Daily check for the pairing, carried by one human country from game start. It
+# stops at the pairing, or after a year without one (the monthly check goes on).
+country_event = {
+	id = duo_story.101
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_active }
+			country_event = { id = duo_story.100 }
+		}
+		else_if = {
+			limit = { days_passed < 360 }
+			country_event = { id = duo_story.101 days = 1 }
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  6  A world given: the first system handed over
+# ---------------------------------------------------------------------
+# The handover (duo_handover_system) sets the owner of the starbase, the colonies and the
+# megastructures. Three vanilla on_actions may see that; the first to fire sets the flag.
+# PROBE: which of the three fire for set_owner, and whether on_starbase_transfer runs after the
+# owner has changed. If none fires, the fallback is one line in duo.61 (a shared file).
+
+# duo_story.600  on_system_lost. This = previous owner, From = system, FromFrom = new owner.
+country_event = {
+	id = duo_story.600
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_handover }
+		exists = fromfrom
+		OR = {
+			AND = { has_country_flag = duo_role_scholar fromfrom = { has_country_flag = duo_role_industrialist } }
+			AND = { has_country_flag = duo_role_industrialist fromfrom = { has_country_flag = duo_role_scholar } }
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_handover
+		from = { save_global_event_target_as = duo_story_handover_system }
+		country_event = { id = duo_story.605 }
+	}
+}
+
+# duo_story.601  on_starbase_transfer. This = the starbase's ship, From = former owner.
+ship_event = {
+	id = duo_story.601
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_handover }
+		exists = from
+		exists = owner
+		OR = {
+			AND = { from = { has_country_flag = duo_role_scholar } owner = { has_country_flag = duo_role_industrialist } }
+			AND = { from = { has_country_flag = duo_role_industrialist } owner = { has_country_flag = duo_role_scholar } }
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_handover
+		solar_system = { save_global_event_target_as = duo_story_handover_system }
+		from = { country_event = { id = duo_story.605 } }
+	}
+}
+
+# duo_story.602  on_colony_transfer. This = the colony's planet, From = new owner, FromFrom =
+# previous owner. Covers a system with colonies.
+carrier_event = {
+	id = duo_story.602
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_handover }
+		exists = from
+		exists = fromfrom
+		OR = {
+			AND = { fromfrom = { has_country_flag = duo_role_scholar } from = { has_country_flag = duo_role_industrialist } }
+			AND = { fromfrom = { has_country_flag = duo_role_industrialist } from = { has_country_flag = duo_role_scholar } }
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_handover
+		solar_system = { save_global_event_target_as = duo_story_handover_system }
+		fromfrom = { country_event = { id = duo_story.605 } }
+	}
+}
+
+# duo_story.605  Sends the popups. Scope: the giver.
+country_event = {
+	id = duo_story.605
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = duo_paired }
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = duo_role_scholar }
+			log = "duo story handover: the Scholar"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.610 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.611 } } }
+		}
+		else = {
+			log = "duo story handover: the Industrialist"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.612 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.613 } } }
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  8  Shared debt: the shared treasury in the red for the first time
+# ---------------------------------------------------------------------
+
+# duo_story.800  Detector. Scope: the Scholar, who holds the pool. The ledger (duo.40) puts the
+# modifier duo_pool_debt on both empires while a pooled resource is below zero.
+country_event = {
+	id = duo_story.800
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_debt }
+		has_modifier = duo_pool_debt
+	}
+
+	immediate = {
+		set_global_flag = duo_story_debt
+		log = "duo story debt"
+		event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.810 } } }
+		event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.811 } } }
+	}
+}
+
+# duo_story.801  Daily check, on the Scholar, until the first debt: a monthly check would miss a
+# debt repaid within the month. It keeps running while the series is switched off, so that it
+# never has to be restarted, and only then fires nothing.
+country_event = {
+	id = duo_story.801
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		NOT = { has_global_flag = duo_story_debt }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_global_flag = duo_story_on
+				has_modifier = duo_pool_debt
+			}
+			country_event = { id = duo_story.800 }
+		}
+		else = {
+			country_event = { id = duo_story.801 days = 1 }
+		}
+	}
+}
+
+# duo_story.802  Starts the daily check once: at the Pact, or from the monthly check when the
+# series was switched on later. Only while the pool is on.
+country_event = {
+	id = duo_story.802
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_debt }
+		has_country_flag = duo_role_scholar
+		NOT = { has_country_flag = duo_story_debt_poll }
+		is_variable_set = duo_sw_pool
+		check_variable = { which = duo_sw_pool value = 1 }
+	}
+
+	immediate = {
+		set_country_flag = duo_story_debt_poll
+		country_event = { id = duo_story.801 days = 1 }
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  11  Knowledge: 50, 100 and 200 shared techs, and the first repeatable
+# ---------------------------------------------------------------------
+
+# duo_story.1100  Detector, on_tech_increased. This = the country that gained the tech (either
+# partner: a mirrored tech fires it again). The count is the Scholar's. A threshold passed by more
+# than one step (the series switched on late) shows only the highest popup.
+country_event = {
+	id = duo_story.1100
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		has_country_flag = duo_paired
+		OR = {
+			NOT = { has_global_flag = duo_story_techs_200 }
+			NOT = { has_global_flag = duo_story_repeatable }
+		}
+	}
+
+	immediate = {
+		event_target:duo_scholar = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = duo_story_techs_200 }
+					num_researched_techs >= @duo_story_techs_3
+				}
+				set_global_flag = duo_story_techs_50
+				set_global_flag = duo_story_techs_100
+				set_global_flag = duo_story_techs_200
+				export_trigger_value_to_variable = { trigger = num_researched_techs variable = duo_story_techs }
+				log = "duo story techs_200: the Scholar has [This.duo_story_techs] techs"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1130 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1131 } } }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_global_flag = duo_story_techs_100 }
+					num_researched_techs >= @duo_story_techs_2
+				}
+				set_global_flag = duo_story_techs_50
+				set_global_flag = duo_story_techs_100
+				export_trigger_value_to_variable = { trigger = num_researched_techs variable = duo_story_techs }
+				log = "duo story techs_100: the Scholar has [This.duo_story_techs] techs"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1120 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1121 } } }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_global_flag = duo_story_techs_50 }
+					num_researched_techs >= @duo_story_techs_1
+				}
+				set_global_flag = duo_story_techs_50
+				export_trigger_value_to_variable = { trigger = num_researched_techs variable = duo_story_techs }
+				log = "duo story techs_50: the Scholar has [This.duo_story_techs] techs"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1110 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1111 } } }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = duo_story_repeatable }
+				OR = {
+					is_last_increased_tech_repeatable = yes
+					event_target:duo_scholar = { num_repeatable_techs > 0 }
+				}
+			}
+			set_global_flag = duo_story_repeatable
+			log = "duo story repeatable"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1140 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1141 } } }
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  14  An ascension path chosen: once per path for each nation
+# ---------------------------------------------------------------------
+
+# duo_story.1400  Detector, on_ascension_perk_picked and on_tradition_picked, and monthly on both
+# partners. This = the nation. A path counts as chosen with its ascension perk or with its
+# tradition tree adopted, whichever comes first; an origin that starts on a path has no perk to
+# pick and gets its popups when it adopts the tree. The three genetic paths are chosen in a
+# situation that sets a country flag, which the monthly check reads. The machine paths have no
+# perk of their own (Synthetic Age opens all three), so they count from the tree.
+# Without their DLC, the plain genetics tree and Synthetic Age alone show no popup.
+# PROBE: has_ascension_perk and has_tradition are already true when the two on_actions fire.
+country_event = {
+	id = duo_story.1400
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		has_country_flag = duo_paired
+	}
+
+	immediate = {
+		# Purity
+		if = {
+			limit = {
+				NOT = { has_country_flag = duo_story_asc_purity }
+				OR = {
+					has_country_flag = purity_tradition_unlocked
+					has_tradition = tr_purity_adopt
+				}
+			}
+			set_country_flag = duo_story_asc_purity
+			if = {
+				limit = { has_country_flag = duo_role_scholar }
+				log = "duo story ascension_purity: the Scholar"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1410 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1411 } } }
+			}
+			else = {
+				log = "duo story ascension_purity: the Industrialist"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1412 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1413 } } }
+			}
+		}
+		# Cloning
+		if = {
+			limit = {
+				NOT = { has_country_flag = duo_story_asc_cloning }
+				OR = {
+					has_country_flag = cloning_tradition_unlocked
+					has_tradition = tr_cloning_adopt
+				}
+			}
+			set_country_flag = duo_story_asc_cloning
+			if = {
+				limit = { has_country_flag = duo_role_scholar }
+				log = "duo story ascension_cloning: the Scholar"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1420 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1421 } } }
+			}
+			else = {
+				log = "duo story ascension_cloning: the Industrialist"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1422 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1423 } } }
+			}
+		}
+		# Mutation
+		if = {
+			limit = {
+				NOT = { has_country_flag = duo_story_asc_mutation }
+				OR = {
+					has_country_flag = mutation_tradition_unlocked
+					has_tradition = tr_mutation_adopt
+				}
+			}
+			set_country_flag = duo_story_asc_mutation
+			if = {
+				limit = { has_country_flag = duo_role_scholar }
+				log = "duo story ascension_mutation: the Scholar"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1430 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1431 } } }
+			}
+			else = {
+				log = "duo story ascension_mutation: the Industrialist"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1432 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1433 } } }
+			}
+		}
+		# Cybernetic (regular, hive and driven assimilator)
+		if = {
+			limit = {
+				NOT = { has_country_flag = duo_story_asc_cybernetic }
+				OR = {
+					has_ascension_perk = ap_the_flesh_is_weak
+					has_ascension_perk = ap_organo_machine_interfacing
+					has_ascension_perk = ap_organo_machine_interfacing_assimilator
+					has_tradition = tr_cybernetics_adopt
+					has_tradition = tr_cybernetics_assimilator_adopt
+				}
+			}
+			set_country_flag = duo_story_asc_cybernetic
+			if = {
+				limit = { has_country_flag = duo_role_scholar }
+				log = "duo story ascension_cybernetic: the Scholar"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1440 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1441 } } }
+			}
+			else = {
+				log = "duo story ascension_cybernetic: the Industrialist"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1442 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1443 } } }
+			}
+		}
+		# Synthetic
+		if = {
+			limit = {
+				NOT = { has_country_flag = duo_story_asc_synthetic }
+				OR = {
+					has_ascension_perk = ap_synthetic_evolution
+					has_tradition = tr_synthetics_adopt
+				}
+			}
+			set_country_flag = duo_story_asc_synthetic
+			if = {
+				limit = { has_country_flag = duo_role_scholar }
+				log = "duo story ascension_synthetic: the Scholar"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1450 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1451 } } }
+			}
+			else = {
+				log = "duo story ascension_synthetic: the Industrialist"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1452 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1453 } } }
+			}
+		}
+		# Psionic
+		if = {
+			limit = {
+				NOT = { has_country_flag = duo_story_asc_psionic }
+				OR = {
+					has_ascension_perk = ap_mind_over_matter
+					has_tradition = tr_psionics_adopt
+					has_tradition = tr_psionics_shroud_adopt
+				}
+			}
+			set_country_flag = duo_story_asc_psionic
+			if = {
+				limit = { has_country_flag = duo_role_scholar }
+				log = "duo story ascension_psionic: the Scholar"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1460 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1461 } } }
+			}
+			else = {
+				log = "duo story ascension_psionic: the Industrialist"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1462 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1463 } } }
+			}
+		}
+		# Modularity
+		if = {
+			limit = {
+				NOT = { has_country_flag = duo_story_asc_modularity }
+				has_tradition = tr_modularity_adopt
+			}
+			set_country_flag = duo_story_asc_modularity
+			if = {
+				limit = { has_country_flag = duo_role_scholar }
+				log = "duo story ascension_modularity: the Scholar"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1470 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1471 } } }
+			}
+			else = {
+				log = "duo story ascension_modularity: the Industrialist"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1472 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1473 } } }
+			}
+		}
+		# Nanotech
+		if = {
+			limit = {
+				NOT = { has_country_flag = duo_story_asc_nanotech }
+				has_tradition = tr_nanotech_adopt
+			}
+			set_country_flag = duo_story_asc_nanotech
+			if = {
+				limit = { has_country_flag = duo_role_scholar }
+				log = "duo story ascension_nanotech: the Scholar"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1480 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1481 } } }
+			}
+			else = {
+				log = "duo story ascension_nanotech: the Industrialist"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1482 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1483 } } }
+			}
+		}
+		# Virtuality
+		if = {
+			limit = {
+				NOT = { has_country_flag = duo_story_asc_virtuality }
+				has_tradition = tr_virtuality_adopt
+			}
+			set_country_flag = duo_story_asc_virtuality
+			if = {
+				limit = { has_country_flag = duo_role_scholar }
+				log = "duo story ascension_virtuality: the Scholar"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1490 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1491 } } }
+			}
+			else = {
+				log = "duo story ascension_virtuality: the Industrialist"
+				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1492 } } }
+				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1493 } } }
+			}
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  15  Head of Industry: the Industrialist's councilor reaches level 4, 8 and 10
+# ---------------------------------------------------------------------
+
+# duo_story.1500  Detector, on_leader_level_up (This = country, From = leader) and monthly (a
+# higher-level official was seated). Scope: the Industrialist. The seat is the converted research
+# seat. Three readings, any of which counts: the vanilla councilor-level value, the flags the
+# Head of Industry tiers set when they unlock, and the seated leader's own level. A level reached
+# in one step past a lower one shows only the highest popup.
+# PROBE: the councilor-level value read in country scope (0 if it does not resolve there), and
+# that it equals the level the tiers use, so the popup and the new bonus arrive together.
+country_event = {
+	id = duo_story.1500
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		has_country_flag = duo_role_industrialist
+		NOT = { has_global_flag = duo_story_hoi_10 }
+	}
+
+	immediate = {
+		if = {
+			limit = { is_gestalt = yes }
+			set_variable = { which = duo_story_hoi value = value:councilor_level|TYPE|councilor_gestalt_cognitive| }
+		}
+		else_if = {
+			limit = { is_nomadic = yes }
+			set_variable = { which = duo_story_hoi value = value:councilor_level|TYPE|councilor_research_nomadic| }
+		}
+		else = {
+			set_variable = { which = duo_story_hoi value = value:councilor_level|TYPE|councilor_research| }
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { which = duo_story_hoi value >= 10 }
+					has_country_flag = duo_hoi_reached_10
+					any_owned_leader = {
+						is_councilor = yes
+						OR = {
+							is_councilor_type = councilor_research
+							is_councilor_type = councilor_research_nomadic
+							is_councilor_type = councilor_gestalt_cognitive
+						}
+						has_base_skill >= 10
+					}
+				}
+			}
+			set_global_flag = duo_story_hoi_4
+			set_global_flag = duo_story_hoi_8
+			set_global_flag = duo_story_hoi_10
+			log = "duo story hoi_10: councilor level value [This.duo_story_hoi]"
+			random_owned_leader = {
+				limit = {
+					is_councilor = yes
+					OR = {
+						is_councilor_type = councilor_research
+						is_councilor_type = councilor_research_nomadic
+						is_councilor_type = councilor_gestalt_cognitive
+					}
+				}
+				save_global_event_target_as = duo_story_hoi_leader
+			}
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1530 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1531 } } }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = duo_story_hoi_8 }
+				OR = {
+					check_variable = { which = duo_story_hoi value >= 8 }
+					has_country_flag = duo_hoi_reached_8
+					any_owned_leader = {
+						is_councilor = yes
+						OR = {
+							is_councilor_type = councilor_research
+							is_councilor_type = councilor_research_nomadic
+							is_councilor_type = councilor_gestalt_cognitive
+						}
+						has_base_skill >= 8
+					}
+				}
+			}
+			set_global_flag = duo_story_hoi_4
+			set_global_flag = duo_story_hoi_8
+			log = "duo story hoi_8: councilor level value [This.duo_story_hoi]"
+			random_owned_leader = {
+				limit = {
+					is_councilor = yes
+					OR = {
+						is_councilor_type = councilor_research
+						is_councilor_type = councilor_research_nomadic
+						is_councilor_type = councilor_gestalt_cognitive
+					}
+				}
+				save_global_event_target_as = duo_story_hoi_leader
+			}
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1520 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1521 } } }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = duo_story_hoi_4 }
+				OR = {
+					check_variable = { which = duo_story_hoi value >= 4 }
+					has_country_flag = duo_hoi_reached_4
+					any_owned_leader = {
+						is_councilor = yes
+						OR = {
+							is_councilor_type = councilor_research
+							is_councilor_type = councilor_research_nomadic
+							is_councilor_type = councilor_gestalt_cognitive
+						}
+						has_base_skill >= 4
+					}
+				}
+			}
+			set_global_flag = duo_story_hoi_4
+			log = "duo story hoi_4: councilor level value [This.duo_story_hoi]"
+			random_owned_leader = {
+				limit = {
+					is_councilor = yes
+					OR = {
+						is_councilor_type = councilor_research
+						is_councilor_type = councilor_research_nomadic
+						is_councilor_type = councilor_gestalt_cognitive
+					}
+				}
+				save_global_event_target_as = duo_story_hoi_leader
+			}
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1510 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1511 } } }
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  16  A great work: the first megastructure completed by either empire
+# ---------------------------------------------------------------------
+
+# duo_story.1600  Detector, on_megastructure_built and on_megastructure_upgraded. Root = the
+# builder, From = the megastructure (already of its new type after an upgrade), FromFrom = system.
+# A great work is the first finished stage of a megastructure: the list holds every stage past the
+# construction site, the megastructures that are built in one step, and repaired ruins. Gateways,
+# hyper relays, orbital rings, habitats and the nomad structures are left out on purpose.
+country_event = {
+	id = duo_story.1600
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_megastructure }
+		has_country_flag = duo_paired
+		exists = from
+		from = {
+			OR = {
+				is_megastructure_type = ring_world_2_intermediate
+				is_megastructure_type = ring_world_3_intermediate
+				is_megastructure_type = ring_world_restored
+				is_megastructure_type = dyson_sphere_1
+				is_megastructure_type = dyson_sphere_2
+				is_megastructure_type = dyson_sphere_3
+				is_megastructure_type = dyson_sphere_4
+				is_megastructure_type = dyson_sphere_5
+				is_megastructure_type = dyson_sphere_restored
+				is_megastructure_type = spy_orb_1
+				is_megastructure_type = spy_orb_2
+				is_megastructure_type = spy_orb_3
+				is_megastructure_type = spy_orb_4
+				is_megastructure_type = spy_orb_restored
+				is_megastructure_type = think_tank_1
+				is_megastructure_type = think_tank_2
+				is_megastructure_type = think_tank_3
+				is_megastructure_type = think_tank_4
+				is_megastructure_type = think_tank_restored
+				is_megastructure_type = matter_decompressor_1
+				is_megastructure_type = matter_decompressor_2
+				is_megastructure_type = matter_decompressor_3
+				is_megastructure_type = matter_decompressor_4
+				is_megastructure_type = matter_decompressor_restored
+				is_megastructure_type = strategic_coordination_center_1
+				is_megastructure_type = strategic_coordination_center_2
+				is_megastructure_type = strategic_coordination_center_3
+				is_megastructure_type = strategic_coordination_center_restored
+				is_megastructure_type = mega_art_installation_1
+				is_megastructure_type = mega_art_installation_2
+				is_megastructure_type = mega_art_installation_3
+				is_megastructure_type = mega_art_installation_4
+				is_megastructure_type = mega_art_installation_restored
+				is_megastructure_type = mega_art_installation_restored_2
+				is_megastructure_type = interstellar_assembly_1
+				is_megastructure_type = interstellar_assembly_2
+				is_megastructure_type = interstellar_assembly_3
+				is_megastructure_type = interstellar_assembly_4
+				is_megastructure_type = interstellar_assembly_restored
+				is_megastructure_type = mega_shipyard_1
+				is_megastructure_type = mega_shipyard_2
+				is_megastructure_type = mega_shipyard_3
+				is_megastructure_type = mega_shipyard_restored
+				is_megastructure_type = quantum_catapult_1
+				is_megastructure_type = quantum_catapult_2
+				is_megastructure_type = quantum_catapult_3
+				is_megastructure_type = quantum_catapult_restored
+				is_megastructure_type = quantum_catapult_restored_slingshot
+				is_megastructure_type = quantum_catapult_improved_slingshot
+				is_megastructure_type = crisis_sphere_1
+				is_megastructure_type = crisis_sphere_2
+				is_megastructure_type = crisis_sphere_3
+				is_megastructure_type = crisis_sphere_4
+				is_megastructure_type = orbital_arc_furnace_1
+				is_megastructure_type = orbital_arc_furnace_2
+				is_megastructure_type = orbital_arc_furnace_3
+				is_megastructure_type = orbital_arc_furnace_4
+				is_megastructure_type = orbital_arc_furnace_restored
+				is_megastructure_type = dyson_swarm_1
+				is_megastructure_type = dyson_swarm_2
+				is_megastructure_type = dyson_swarm_3
+				is_megastructure_type = galactic_crucible_1
+				is_megastructure_type = galactic_crucible_2
+				is_megastructure_type = galactic_crucible_3
+				is_megastructure_type = galactic_crucible_4
+				is_megastructure_type = galactic_crucible_5
+				is_megastructure_type = deep_space_citadel_0
+				is_megastructure_type = grand_archive_0
+				is_megastructure_type = cosmogenesis_world_0
+				is_megastructure_type = galactic_halls_0_empty
+				is_megastructure_type = galactic_halls_0_militarist
+				is_megastructure_type = galactic_halls_0_pacifist
+				is_megastructure_type = galactic_halls_0_xenophile
+				is_megastructure_type = galactic_halls_0_xenophobe
+				is_megastructure_type = galactic_halls_0_materialist
+				is_megastructure_type = galactic_halls_0_spiritualist
+				is_megastructure_type = galactic_halls_0_authoritarian
+				is_megastructure_type = galactic_halls_0_egalitarian
+			}
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_megastructure
+		from = { save_global_event_target_as = duo_story_great_work }
+		if = {
+			limit = { has_country_flag = duo_role_scholar }
+			log = "duo story megastructure: the Scholar"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1610 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1611 } } }
+		}
+		else = {
+			log = "duo story megastructure: the Industrialist"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1612 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1613 } } }
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  18  A capital comes of age: the first ecumenopolis
+# ---------------------------------------------------------------------
+
+# duo_story.1800  Detector, on_planet_class_changed. This = the planet. The yearly check
+# (duo_story.3) covers a city world that changed hands instead of changing class.
+carrier_event = {
+	id = duo_story.1800
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_ecumenopolis }
+		is_planet_class = pc_city
+		exists = owner
+		owner = { has_country_flag = duo_paired }
+	}
+
+	immediate = {
+		set_global_flag = duo_story_ecumenopolis
+		save_global_event_target_as = duo_story_city
+		owner = { country_event = { id = duo_story.1801 } }
+	}
+}
+
+# duo_story.1801  Sends the popups. Scope: the owner of the city world.
+country_event = {
+	id = duo_story.1801
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = duo_paired }
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = duo_role_scholar }
+			log = "duo story ecumenopolis: the Scholar"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1810 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1811 } } }
+		}
+		else = {
+			log = "duo story ecumenopolis: the Industrialist"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1812 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1813 } } }
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  21  First contact: communications with another empire
+# ---------------------------------------------------------------------
+
+# duo_story.2100  Detector, on_post_communications_established_always_fire. This = the partner
+# that made contact, From = the other empire (a regular empire outside the pair).
+country_event = {
+	id = duo_story.2100
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_first_contact }
+		has_country_flag = duo_paired
+		exists = from
+		from = {
+			is_country_type = default
+			NOT = { has_country_flag = duo_paired }
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_first_contact
+		log = "duo story first_contact"
+		from = { save_global_event_target_as = duo_story_alien }
+		event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.2110 } } }
+		event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.2111 } } }
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  22  The first war: the pair at war together
+# ---------------------------------------------------------------------
+
+# duo_story.2200  Detector, on_war_beginning (Root = a country in the war), on_war_entered (This =
+# the country that joined) and monthly. Together means both partners are at war with the same
+# country.
+# PROBE: both partners already count as at war when on_war_beginning fires for the first of them
+# (if not, on_war_entered or the monthly check fires it).
+country_event = {
+	id = duo_story.2200
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_war }
+		has_country_flag = duo_paired
+		event_target:duo_scholar = { is_at_war = yes }
+		event_target:duo_industrialist = { is_at_war = yes }
+		any_country = {
+			is_at_war_with = event_target:duo_scholar
+			is_at_war_with = event_target:duo_industrialist
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_war
+		log = "duo story war"
+		# The enemy named in the text: any common enemy, or a war leader among them if there is one.
+		random_country = {
+			limit = {
+				is_at_war_with = event_target:duo_scholar
+				is_at_war_with = event_target:duo_industrialist
+			}
+			save_global_event_target_as = duo_story_enemy
+		}
+		random_country = {
+			limit = {
+				is_at_war_with = event_target:duo_scholar
+				is_at_war_with = event_target:duo_industrialist
+				is_war_leader = yes
+			}
+			save_global_event_target_as = duo_story_enemy
+		}
+		event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.2210 } } }
+		event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.2211 } } }
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  24  A loss: one of the two loses a planet for the first time
+# ---------------------------------------------------------------------
+# A loss is a colony taken by a country outside the pair (conquered, ceded, taken by rebels), or
+# destroyed while its owner is at war or the world is under bombardment. Occupation, giving the
+# world to the partner, releasing it to an own subject and abandoning it in peace do not count.
+
+# duo_story.2400  on_colony_transfer. This = the planet, From = new owner, FromFrom = previous owner.
+# PROBE: a world released to a new subject already has that subject's overlord set here.
+carrier_event = {
+	id = duo_story.2400
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_loss }
+		exists = fromfrom
+		fromfrom = { has_country_flag = duo_paired }
+		exists = from
+		from = {
+			NOT = { has_country_flag = duo_paired }
+			NOT = {
+				AND = {
+					is_subject = yes
+					exists = overlord
+					overlord = { has_country_flag = duo_paired }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_loss
+		save_global_event_target_as = duo_story_lost_world
+		from = { save_global_event_target_as = duo_story_taker }
+		fromfrom = { country_event = { id = duo_story.2402 } }
+	}
+}
+
+# duo_story.2401  on_colony_destroyed. This = the planet, just before its owner is cleared. The
+# planet flag is the handover's (its second step empties and re-seeds the colonies).
+# PROBE: the owner is still set and reads as at war here; a world killed by a crisis or a colossus.
+carrier_event = {
+	id = duo_story.2401
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_loss }
+		NOT = { has_planet_flag = duo_handover_pending }
+		exists = owner
+		owner = { has_country_flag = duo_paired }
+		OR = {
+			owner = { is_at_war = yes }
+			has_orbital_bombardment = yes
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_loss
+		set_global_flag = duo_story_loss_destroyed
+		save_global_event_target_as = duo_story_lost_world
+		owner = { country_event = { id = duo_story.2402 } }
+	}
+}
+
+# duo_story.2402  Sends the popups. Scope: the partner that lost the world.
+country_event = {
+	id = duo_story.2402
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = duo_paired }
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = duo_role_scholar }
+			log = "duo story loss: the Scholar"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.2410 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.2411 } } }
+		}
+		else = {
+			log = "duo story loss: the Industrialist"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.2412 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.2413 } } }
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  26  A federation founded or joined together
+# ---------------------------------------------------------------------
+
+# duo_story.2600  Detector, on_join_federation (This = federation leader, From = new member) and
+# monthly. Fires when both partners are in the same federation.
+# PROBE: on_join_federation also fires for the founders (if not, the monthly check fires it).
+country_event = {
+	id = duo_story.2600
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_federation }
+		event_target:duo_scholar = {
+			has_federation = yes
+			is_in_federation_with = event_target:duo_industrialist
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_federation
+		log = "duo story federation"
+		event_target:duo_scholar = { federation = { save_global_event_target_as = duo_story_union } }
+		event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.2610 } } }
+		event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.2611 } } }
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  27  Custodian: one of the two becomes Custodian of the Galactic Community
+# ---------------------------------------------------------------------
+
+# duo_story.2700  Detector, on_resolution_passed (Root = the proposer) and monthly: there is no
+# on_action for the Custodian.
+# PROBE: the Custodian is already named when on_resolution_passed fires (if not, monthly).
+country_event = {
+	id = duo_story.2700
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_custodian }
+		OR = {
+			event_target:duo_scholar = { is_galactic_custodian = yes }
+			event_target:duo_industrialist = { is_galactic_custodian = yes }
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_custodian
+		if = {
+			limit = { event_target:duo_scholar = { is_galactic_custodian = yes } }
+			log = "duo story custodian: the Scholar"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.2710 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.2711 } } }
+		}
+		else = {
+			log = "duo story custodian: the Industrialist"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.2712 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.2713 } } }
+		}
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  28  The ancients: first contact with a Fallen Empire
+# ---------------------------------------------------------------------
+
+# duo_story.2800  Detector, on_post_communications_established_always_fire, as duo_story.2100.
+country_event = {
+	id = duo_story.2800
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_fallen_empire }
+		has_country_flag = duo_paired
+		exists = from
+		from = {
+			OR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_fallen_empire
+		log = "duo story fallen_empire"
+		from = { save_global_event_target_as = duo_story_ancients }
+		event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.2810 } } }
+		event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.2811 } } }
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  32  The crisis arrives
+# ---------------------------------------------------------------------
+# The four endgame crises: the Prethoryn Scourge, the Unbidden, the Contingency and Cetana. Not the
+# Great Khan, the Gray Tempest or an empire that becomes the crisis. Vanilla's own flag
+# galactic_crisis_happened is not used: for the Prethoryn it is set long before anything appears.
+# With more than one crisis in a game, both crisis milestones are about the first to arrive.
+
+# duo_story.3200  Detector. Scope: the Scholar. Fired by duo_story.3201 with the crisis already
+# named, and monthly, when it reads vanilla's own flags (Cetana has no country to watch for: her
+# crisis starts with a global flag).
+country_event = {
+	id = duo_story.3200
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_crisis }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOR = {
+					has_global_flag = duo_story_crisis_prethoryn
+					has_global_flag = duo_story_crisis_unbidden
+					has_global_flag = duo_story_crisis_contingency
+					has_global_flag = duo_story_crisis_cetana
+				}
+			}
+			if = {
+				limit = { has_global_flag = prethoryn_arrival NOT = { has_global_flag = prethoryn_invasion_defeated } }
+				set_global_flag = duo_story_crisis_prethoryn
+			}
+			else_if = {
+				limit = { has_global_flag = extradimensional_invasion_happened NOT = { has_global_flag = extradimensional_invasion_defeated } }
+				set_global_flag = duo_story_crisis_unbidden
+			}
+			else_if = {
+				limit = { has_global_flag = ai_invasion_ongoing NOT = { has_global_flag = ai_invasion_defeated } }
+				set_global_flag = duo_story_crisis_contingency
+			}
+			else_if = {
+				limit = { has_global_flag = synth_queen_ongoing NOT = { has_global_flag = synth_queen_defeated } }
+				set_global_flag = duo_story_crisis_cetana
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_global_flag = duo_story_crisis_prethoryn
+					has_global_flag = duo_story_crisis_unbidden
+					has_global_flag = duo_story_crisis_contingency
+					has_global_flag = duo_story_crisis_cetana
+				}
+			}
+			set_global_flag = duo_story_crisis
+			log = "duo story crisis_arrives"
+			event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.3210 } } }
+			event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.3211 } } }
+		}
+	}
+}
+
+# duo_story.3201  on_country_created. This = the new country: the crisis country of the Prethoryn,
+# the Unbidden or the Contingency.
+# PROBE: on_country_created fires for the crisis countries (if not, the monthly check fires it).
+country_event = {
+	id = duo_story.3201
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		NOT = { has_global_flag = duo_story_crisis }
+		OR = {
+			is_country_type = swarm
+			is_country_type = extradimensional
+			is_country_type = ai_empire
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { is_country_type = swarm }
+			set_global_flag = duo_story_crisis_prethoryn
+		}
+		else_if = {
+			limit = { is_country_type = extradimensional }
+			set_global_flag = duo_story_crisis_unbidden
+		}
+		else = { set_global_flag = duo_story_crisis_contingency }
+		event_target:duo_scholar = { country_event = { id = duo_story.3200 } }
+	}
+}
+
+
+# ---------------------------------------------------------------------
+#  33  The crisis defeated
+# ---------------------------------------------------------------------
+
+# duo_story.3300  Detector. Scope: the Scholar. Monthly, and a day after a crisis country is
+# destroyed. Reads vanilla's "defeated" flag of the crisis whose arrival was shown.
+# PROBE: how soon after the last blow vanilla sets each flag (the monthly check is the net).
+country_event = {
+	id = duo_story.3300
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		has_global_flag = duo_story_crisis
+		NOT = { has_global_flag = duo_story_crisis_defeated }
+		OR = {
+			AND = { has_global_flag = duo_story_crisis_prethoryn has_global_flag = prethoryn_invasion_defeated }
+			AND = { has_global_flag = duo_story_crisis_unbidden has_global_flag = extradimensional_invasion_defeated }
+			AND = { has_global_flag = duo_story_crisis_contingency has_global_flag = ai_invasion_defeated }
+			AND = { has_global_flag = duo_story_crisis_cetana has_global_flag = synth_queen_defeated }
+		}
+	}
+
+	immediate = {
+		set_global_flag = duo_story_crisis_defeated
+		log = "duo story crisis_defeated"
+		event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.3310 } } }
+		event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.3311 } } }
+	}
+}
+
+# duo_story.3301  on_country_destroyed. This = the destroyed country.
+country_event = {
+	id = duo_story.3301
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		has_global_flag = duo_story_on
+		has_global_flag = duo_story_crisis
+		NOT = { has_global_flag = duo_story_crisis_defeated }
+		OR = {
+			is_country_type = swarm
+			is_country_type = extradimensional
+			is_country_type = extradimensional_2
+			is_country_type = extradimensional_3
+			is_country_type = ai_empire
+			is_country_type = synth_queen
+		}
+	}
+
+	immediate = {
+		event_target:duo_scholar = { country_event = { id = duo_story.3300 days = 1 } }
+	}
+}
+
+
+# =====================================================================
+#  THE POPUPS
+#  One event per reader and, where a milestone has an actor, per actor. Every option is empty:
+#  the game evaluates option effects when the window opens (DESIGN.md, step 1 build notes).
+#  Hive and machine wording goes in with the text, as extra desc blocks on the popup:
+#      desc = { trigger = { is_gestalt = no } text = duo_story.<id>.desc }
+#      desc = { trigger = { is_hive_empire = yes } text = duo_story.<id>.desc.hive }
+#      desc = { trigger = { is_machine_empire = yes } text = duo_story.<id>.desc.machine }
+# =====================================================================
+
+# ----- 1  The Pact -----
+
+# duo_story.110  The Pact: the Scholar's popup.
+country_event = {
+	id = duo_story.110
+	title = duo_story.110.name
+	desc = duo_story.110.desc
+	picture = GFX_evt_wormhole
+	is_triggered_only = yes
+
+	option = { name = duo_story.110.a }
+}
+
+# duo_story.111  The Pact: the Industrialist's popup.
+country_event = {
+	id = duo_story.111
+	title = duo_story.111.name
+	desc = duo_story.111.desc
+	picture = GFX_evt_wormhole
+	is_triggered_only = yes
+
+	option = { name = duo_story.111.a }
+}
+
+# ----- 6  A world given -----
+
+# duo_story.610  A world given. The Scholar's popup: we gave a system.
+country_event = {
+	id = duo_story.610
+	title = duo_story.610.name
+	desc = duo_story.610.desc
+	picture = GFX_evt_colony_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.610.a }
+}
+
+# duo_story.611  A world given. The Industrialist's popup: the Scholar gave us a system.
+country_event = {
+	id = duo_story.611
+	title = duo_story.611.name
+	desc = duo_story.611.desc
+	picture = GFX_evt_colony_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.611.a }
+}
+
+# duo_story.612  A world given. The Scholar's popup: the Industrialist gave us a system.
+country_event = {
+	id = duo_story.612
+	title = duo_story.612.name
+	desc = duo_story.612.desc
+	picture = GFX_evt_colony_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.612.a }
+}
+
+# duo_story.613  A world given. The Industrialist's popup: we gave a system.
+country_event = {
+	id = duo_story.613
+	title = duo_story.613.name
+	desc = duo_story.613.desc
+	picture = GFX_evt_colony_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.613.a }
+}
+
+# ----- 8  Shared debt -----
+
+# duo_story.810  Shared debt: the Scholar's popup.
+country_event = {
+	id = duo_story.810
+	title = duo_story.810.name
+	desc = duo_story.810.desc
+	picture = GFX_evt_financial_instruments
+	is_triggered_only = yes
+
+	option = { name = duo_story.810.a }
+}
+
+# duo_story.811  Shared debt: the Industrialist's popup.
+country_event = {
+	id = duo_story.811
+	title = duo_story.811.name
+	desc = duo_story.811.desc
+	picture = GFX_evt_financial_instruments
+	is_triggered_only = yes
+
+	option = { name = duo_story.811.a }
+}
+
+# ----- 11  Knowledge -----
+
+# duo_story.1110  50 shared techs: the Scholar's popup.
+country_event = {
+	id = duo_story.1110
+	title = duo_story.1110.name
+	desc = duo_story.1110.desc
+	picture = GFX_evt_physics_research
+	is_triggered_only = yes
+
+	option = { name = duo_story.1110.a }
+}
+
+# duo_story.1111  50 shared techs: the Industrialist's popup.
+country_event = {
+	id = duo_story.1111
+	title = duo_story.1111.name
+	desc = duo_story.1111.desc
+	picture = GFX_evt_physics_research
+	is_triggered_only = yes
+
+	option = { name = duo_story.1111.a }
+}
+
+# duo_story.1120  100 shared techs: the Scholar's popup.
+country_event = {
+	id = duo_story.1120
+	title = duo_story.1120.name
+	desc = duo_story.1120.desc
+	picture = GFX_evt_society_research
+	is_triggered_only = yes
+
+	option = { name = duo_story.1120.a }
+}
+
+# duo_story.1121  100 shared techs: the Industrialist's popup.
+country_event = {
+	id = duo_story.1121
+	title = duo_story.1121.name
+	desc = duo_story.1121.desc
+	picture = GFX_evt_society_research
+	is_triggered_only = yes
+
+	option = { name = duo_story.1121.a }
+}
+
+# duo_story.1130  200 shared techs: the Scholar's popup.
+country_event = {
+	id = duo_story.1130
+	title = duo_story.1130.name
+	desc = duo_story.1130.desc
+	picture = GFX_evt_engineering_research
+	is_triggered_only = yes
+
+	option = { name = duo_story.1130.a }
+}
+
+# duo_story.1131  200 shared techs: the Industrialist's popup.
+country_event = {
+	id = duo_story.1131
+	title = duo_story.1131.name
+	desc = duo_story.1131.desc
+	picture = GFX_evt_engineering_research
+	is_triggered_only = yes
+
+	option = { name = duo_story.1131.a }
+}
+
+# duo_story.1140  The first repeatable tech: the Scholar's popup.
+country_event = {
+	id = duo_story.1140
+	title = duo_story.1140.name
+	desc = duo_story.1140.desc
+	picture = GFX_evt_scientific_experiments
+	is_triggered_only = yes
+
+	option = { name = duo_story.1140.a }
+}
+
+# duo_story.1141  The first repeatable tech: the Industrialist's popup.
+country_event = {
+	id = duo_story.1141
+	title = duo_story.1141.name
+	desc = duo_story.1141.desc
+	picture = GFX_evt_scientific_experiments
+	is_triggered_only = yes
+
+	option = { name = duo_story.1141.a }
+}
+
+# ----- 14  An ascension path chosen -----
+
+# duo_story.1410  Purity path. The Scholar's popup: our path.
+country_event = {
+	id = duo_story.1410
+	title = duo_story.1410.name
+	desc = duo_story.1410.desc
+	picture = GFX_evt_genetic_ascension_purity
+	is_triggered_only = yes
+
+	option = { name = duo_story.1410.a }
+}
+
+# duo_story.1411  Purity path. The Industrialist's popup: the Scholar's path.
+country_event = {
+	id = duo_story.1411
+	title = duo_story.1411.name
+	desc = duo_story.1411.desc
+	picture = GFX_evt_genetic_ascension_purity
+	is_triggered_only = yes
+
+	option = { name = duo_story.1411.a }
+}
+
+# duo_story.1412  Purity path. The Scholar's popup: the Industrialist's path.
+country_event = {
+	id = duo_story.1412
+	title = duo_story.1412.name
+	desc = duo_story.1412.desc
+	picture = GFX_evt_genetic_ascension_purity
+	is_triggered_only = yes
+
+	option = { name = duo_story.1412.a }
+}
+
+# duo_story.1413  Purity path. The Industrialist's popup: our path.
+country_event = {
+	id = duo_story.1413
+	title = duo_story.1413.name
+	desc = duo_story.1413.desc
+	picture = GFX_evt_genetic_ascension_purity
+	is_triggered_only = yes
+
+	option = { name = duo_story.1413.a }
+}
+
+# duo_story.1420  Cloning path. The Scholar's popup: our path.
+country_event = {
+	id = duo_story.1420
+	title = duo_story.1420.name
+	desc = duo_story.1420.desc
+	picture = GFX_evt_genetic_ascention_cloning
+	is_triggered_only = yes
+
+	option = { name = duo_story.1420.a }
+}
+
+# duo_story.1421  Cloning path. The Industrialist's popup: the Scholar's path.
+country_event = {
+	id = duo_story.1421
+	title = duo_story.1421.name
+	desc = duo_story.1421.desc
+	picture = GFX_evt_genetic_ascention_cloning
+	is_triggered_only = yes
+
+	option = { name = duo_story.1421.a }
+}
+
+# duo_story.1422  Cloning path. The Scholar's popup: the Industrialist's path.
+country_event = {
+	id = duo_story.1422
+	title = duo_story.1422.name
+	desc = duo_story.1422.desc
+	picture = GFX_evt_genetic_ascention_cloning
+	is_triggered_only = yes
+
+	option = { name = duo_story.1422.a }
+}
+
+# duo_story.1423  Cloning path. The Industrialist's popup: our path.
+country_event = {
+	id = duo_story.1423
+	title = duo_story.1423.name
+	desc = duo_story.1423.desc
+	picture = GFX_evt_genetic_ascention_cloning
+	is_triggered_only = yes
+
+	option = { name = duo_story.1423.a }
+}
+
+# duo_story.1430  Mutation path. The Scholar's popup: our path.
+country_event = {
+	id = duo_story.1430
+	title = duo_story.1430.name
+	desc = duo_story.1430.desc
+	picture = GFX_evt_genetic_ascension_mutation
+	is_triggered_only = yes
+
+	option = { name = duo_story.1430.a }
+}
+
+# duo_story.1431  Mutation path. The Industrialist's popup: the Scholar's path.
+country_event = {
+	id = duo_story.1431
+	title = duo_story.1431.name
+	desc = duo_story.1431.desc
+	picture = GFX_evt_genetic_ascension_mutation
+	is_triggered_only = yes
+
+	option = { name = duo_story.1431.a }
+}
+
+# duo_story.1432  Mutation path. The Scholar's popup: the Industrialist's path.
+country_event = {
+	id = duo_story.1432
+	title = duo_story.1432.name
+	desc = duo_story.1432.desc
+	picture = GFX_evt_genetic_ascension_mutation
+	is_triggered_only = yes
+
+	option = { name = duo_story.1432.a }
+}
+
+# duo_story.1433  Mutation path. The Industrialist's popup: our path.
+country_event = {
+	id = duo_story.1433
+	title = duo_story.1433.name
+	desc = duo_story.1433.desc
+	picture = GFX_evt_genetic_ascension_mutation
+	is_triggered_only = yes
+
+	option = { name = duo_story.1433.a }
+}
+
+# duo_story.1440  Cybernetic path. The Scholar's popup: our path.
+country_event = {
+	id = duo_story.1440
+	title = duo_story.1440.name
+	desc = duo_story.1440.desc
+	picture = GFX_evt_cybernetics
+	is_triggered_only = yes
+
+	option = { name = duo_story.1440.a }
+}
+
+# duo_story.1441  Cybernetic path. The Industrialist's popup: the Scholar's path.
+country_event = {
+	id = duo_story.1441
+	title = duo_story.1441.name
+	desc = duo_story.1441.desc
+	picture = GFX_evt_cybernetics
+	is_triggered_only = yes
+
+	option = { name = duo_story.1441.a }
+}
+
+# duo_story.1442  Cybernetic path. The Scholar's popup: the Industrialist's path.
+country_event = {
+	id = duo_story.1442
+	title = duo_story.1442.name
+	desc = duo_story.1442.desc
+	picture = GFX_evt_cybernetics
+	is_triggered_only = yes
+
+	option = { name = duo_story.1442.a }
+}
+
+# duo_story.1443  Cybernetic path. The Industrialist's popup: our path.
+country_event = {
+	id = duo_story.1443
+	title = duo_story.1443.name
+	desc = duo_story.1443.desc
+	picture = GFX_evt_cybernetics
+	is_triggered_only = yes
+
+	option = { name = duo_story.1443.a }
+}
+
+# duo_story.1450  Synthetic path. The Scholar's popup: our path.
+country_event = {
+	id = duo_story.1450
+	title = duo_story.1450.name
+	desc = duo_story.1450.desc
+	picture = GFX_evt_synth_life
+	is_triggered_only = yes
+
+	option = { name = duo_story.1450.a }
+}
+
+# duo_story.1451  Synthetic path. The Industrialist's popup: the Scholar's path.
+country_event = {
+	id = duo_story.1451
+	title = duo_story.1451.name
+	desc = duo_story.1451.desc
+	picture = GFX_evt_synth_life
+	is_triggered_only = yes
+
+	option = { name = duo_story.1451.a }
+}
+
+# duo_story.1452  Synthetic path. The Scholar's popup: the Industrialist's path.
+country_event = {
+	id = duo_story.1452
+	title = duo_story.1452.name
+	desc = duo_story.1452.desc
+	picture = GFX_evt_synth_life
+	is_triggered_only = yes
+
+	option = { name = duo_story.1452.a }
+}
+
+# duo_story.1453  Synthetic path. The Industrialist's popup: our path.
+country_event = {
+	id = duo_story.1453
+	title = duo_story.1453.name
+	desc = duo_story.1453.desc
+	picture = GFX_evt_synth_life
+	is_triggered_only = yes
+
+	option = { name = duo_story.1453.a }
+}
+
+# duo_story.1460  Psionic path. The Scholar's popup: our path.
+country_event = {
+	id = duo_story.1460
+	title = duo_story.1460.name
+	desc = duo_story.1460.desc
+	picture = GFX_evt_psionics
+	is_triggered_only = yes
+
+	option = { name = duo_story.1460.a }
+}
+
+# duo_story.1461  Psionic path. The Industrialist's popup: the Scholar's path.
+country_event = {
+	id = duo_story.1461
+	title = duo_story.1461.name
+	desc = duo_story.1461.desc
+	picture = GFX_evt_psionics
+	is_triggered_only = yes
+
+	option = { name = duo_story.1461.a }
+}
+
+# duo_story.1462  Psionic path. The Scholar's popup: the Industrialist's path.
+country_event = {
+	id = duo_story.1462
+	title = duo_story.1462.name
+	desc = duo_story.1462.desc
+	picture = GFX_evt_psionics
+	is_triggered_only = yes
+
+	option = { name = duo_story.1462.a }
+}
+
+# duo_story.1463  Psionic path. The Industrialist's popup: our path.
+country_event = {
+	id = duo_story.1463
+	title = duo_story.1463.name
+	desc = duo_story.1463.desc
+	picture = GFX_evt_psionics
+	is_triggered_only = yes
+
+	option = { name = duo_story.1463.a }
+}
+
+# duo_story.1470  Modularity path. The Scholar's popup: our path.
+country_event = {
+	id = duo_story.1470
+	title = duo_story.1470.name
+	desc = duo_story.1470.desc
+	picture = GFX_evt_robot_assembly_plant
+	is_triggered_only = yes
+
+	option = { name = duo_story.1470.a }
+}
+
+# duo_story.1471  Modularity path. The Industrialist's popup: the Scholar's path.
+country_event = {
+	id = duo_story.1471
+	title = duo_story.1471.name
+	desc = duo_story.1471.desc
+	picture = GFX_evt_robot_assembly_plant
+	is_triggered_only = yes
+
+	option = { name = duo_story.1471.a }
+}
+
+# duo_story.1472  Modularity path. The Scholar's popup: the Industrialist's path.
+country_event = {
+	id = duo_story.1472
+	title = duo_story.1472.name
+	desc = duo_story.1472.desc
+	picture = GFX_evt_robot_assembly_plant
+	is_triggered_only = yes
+
+	option = { name = duo_story.1472.a }
+}
+
+# duo_story.1473  Modularity path. The Industrialist's popup: our path.
+country_event = {
+	id = duo_story.1473
+	title = duo_story.1473.name
+	desc = duo_story.1473.desc
+	picture = GFX_evt_robot_assembly_plant
+	is_triggered_only = yes
+
+	option = { name = duo_story.1473.a }
+}
+
+# duo_story.1480  Nanotech path. The Scholar's popup: our path.
+country_event = {
+	id = duo_story.1480
+	title = duo_story.1480.name
+	desc = duo_story.1480.desc
+	picture = GFX_evt_gray_goo
+	is_triggered_only = yes
+
+	option = { name = duo_story.1480.a }
+}
+
+# duo_story.1481  Nanotech path. The Industrialist's popup: the Scholar's path.
+country_event = {
+	id = duo_story.1481
+	title = duo_story.1481.name
+	desc = duo_story.1481.desc
+	picture = GFX_evt_gray_goo
+	is_triggered_only = yes
+
+	option = { name = duo_story.1481.a }
+}
+
+# duo_story.1482  Nanotech path. The Scholar's popup: the Industrialist's path.
+country_event = {
+	id = duo_story.1482
+	title = duo_story.1482.name
+	desc = duo_story.1482.desc
+	picture = GFX_evt_gray_goo
+	is_triggered_only = yes
+
+	option = { name = duo_story.1482.a }
+}
+
+# duo_story.1483  Nanotech path. The Industrialist's popup: our path.
+country_event = {
+	id = duo_story.1483
+	title = duo_story.1483.name
+	desc = duo_story.1483.desc
+	picture = GFX_evt_gray_goo
+	is_triggered_only = yes
+
+	option = { name = duo_story.1483.a }
+}
+
+# duo_story.1490  Virtuality path. The Scholar's popup: our path.
+country_event = {
+	id = duo_story.1490
+	title = duo_story.1490.name
+	desc = duo_story.1490.desc
+	picture = GFX_evt_virtual_world
+	is_triggered_only = yes
+
+	option = { name = duo_story.1490.a }
+}
+
+# duo_story.1491  Virtuality path. The Industrialist's popup: the Scholar's path.
+country_event = {
+	id = duo_story.1491
+	title = duo_story.1491.name
+	desc = duo_story.1491.desc
+	picture = GFX_evt_virtual_world
+	is_triggered_only = yes
+
+	option = { name = duo_story.1491.a }
+}
+
+# duo_story.1492  Virtuality path. The Scholar's popup: the Industrialist's path.
+country_event = {
+	id = duo_story.1492
+	title = duo_story.1492.name
+	desc = duo_story.1492.desc
+	picture = GFX_evt_virtual_world
+	is_triggered_only = yes
+
+	option = { name = duo_story.1492.a }
+}
+
+# duo_story.1493  Virtuality path. The Industrialist's popup: our path.
+country_event = {
+	id = duo_story.1493
+	title = duo_story.1493.name
+	desc = duo_story.1493.desc
+	picture = GFX_evt_virtual_world
+	is_triggered_only = yes
+
+	option = { name = duo_story.1493.a }
+}
+
+# ----- 15  Head of Industry -----
+
+# duo_story.1510  Head of Industry, level 4: the Scholar's popup.
+country_event = {
+	id = duo_story.1510
+	title = duo_story.1510.name
+	desc = duo_story.1510.desc
+	picture = GFX_evt_mining_station
+	is_triggered_only = yes
+
+	option = { name = duo_story.1510.a }
+}
+
+# duo_story.1511  Head of Industry, level 4: the Industrialist's popup.
+country_event = {
+	id = duo_story.1511
+	title = duo_story.1511.name
+	desc = duo_story.1511.desc
+	picture = GFX_evt_mining_station
+	is_triggered_only = yes
+
+	option = { name = duo_story.1511.a }
+}
+
+# duo_story.1520  Head of Industry, level 8: the Scholar's popup.
+country_event = {
+	id = duo_story.1520
+	title = duo_story.1520.name
+	desc = duo_story.1520.desc
+	picture = GFX_evt_mining_operations
+	is_triggered_only = yes
+
+	option = { name = duo_story.1520.a }
+}
+
+# duo_story.1521  Head of Industry, level 8: the Industrialist's popup.
+country_event = {
+	id = duo_story.1521
+	title = duo_story.1521.name
+	desc = duo_story.1521.desc
+	picture = GFX_evt_mining_operations
+	is_triggered_only = yes
+
+	option = { name = duo_story.1521.a }
+}
+
+# duo_story.1530  Head of Industry, level 10: the Scholar's popup.
+country_event = {
+	id = duo_story.1530
+	title = duo_story.1530.name
+	desc = duo_story.1530.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.1530.a }
+}
+
+# duo_story.1531  Head of Industry, level 10: the Industrialist's popup.
+country_event = {
+	id = duo_story.1531
+	title = duo_story.1531.name
+	desc = duo_story.1531.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.1531.a }
+}
+
+# ----- 16  A great work -----
+
+# duo_story.1610  A great work. The Scholar's popup: we built it.
+country_event = {
+	id = duo_story.1610
+	title = duo_story.1610.name
+	desc = duo_story.1610.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.1610.a }
+}
+
+# duo_story.1611  A great work. The Industrialist's popup: the Scholar built it.
+country_event = {
+	id = duo_story.1611
+	title = duo_story.1611.name
+	desc = duo_story.1611.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.1611.a }
+}
+
+# duo_story.1612  A great work. The Scholar's popup: the Industrialist built it.
+country_event = {
+	id = duo_story.1612
+	title = duo_story.1612.name
+	desc = duo_story.1612.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.1612.a }
+}
+
+# duo_story.1613  A great work. The Industrialist's popup: we built it.
+country_event = {
+	id = duo_story.1613
+	title = duo_story.1613.name
+	desc = duo_story.1613.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.1613.a }
+}
+
+# ----- 18  A capital comes of age -----
+
+# duo_story.1810  The first ecumenopolis. The Scholar's popup: ours.
+country_event = {
+	id = duo_story.1810
+	title = duo_story.1810.name
+	desc = duo_story.1810.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.1810.a }
+}
+
+# duo_story.1811  The first ecumenopolis. The Industrialist's popup: the Scholar's.
+country_event = {
+	id = duo_story.1811
+	title = duo_story.1811.name
+	desc = duo_story.1811.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.1811.a }
+}
+
+# duo_story.1812  The first ecumenopolis. The Scholar's popup: the Industrialist's.
+country_event = {
+	id = duo_story.1812
+	title = duo_story.1812.name
+	desc = duo_story.1812.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.1812.a }
+}
+
+# duo_story.1813  The first ecumenopolis. The Industrialist's popup: ours.
+country_event = {
+	id = duo_story.1813
+	title = duo_story.1813.name
+	desc = duo_story.1813.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.1813.a }
+}
+
+# ----- 21  First contact -----
+
+# duo_story.2110  First contact: the Scholar's popup.
+country_event = {
+	id = duo_story.2110
+	title = duo_story.2110.name
+	desc = duo_story.2110.desc
+	picture = GFX_evt_communication_event
+	is_triggered_only = yes
+
+	option = { name = duo_story.2110.a }
+}
+
+# duo_story.2111  First contact: the Industrialist's popup.
+country_event = {
+	id = duo_story.2111
+	title = duo_story.2111.name
+	desc = duo_story.2111.desc
+	picture = GFX_evt_communication_event
+	is_triggered_only = yes
+
+	option = { name = duo_story.2111.a }
+}
+
+# ----- 22  The first war -----
+
+# duo_story.2210  The first war together: the Scholar's popup.
+country_event = {
+	id = duo_story.2210
+	title = duo_story.2210.name
+	desc = duo_story.2210.desc
+	picture = GFX_evt_fleet_neutral
+	is_triggered_only = yes
+
+	option = { name = duo_story.2210.a }
+}
+
+# duo_story.2211  The first war together: the Industrialist's popup.
+country_event = {
+	id = duo_story.2211
+	title = duo_story.2211.name
+	desc = duo_story.2211.desc
+	picture = GFX_evt_fleet_neutral
+	is_triggered_only = yes
+
+	option = { name = duo_story.2211.a }
+}
+
+# ----- 24  A loss -----
+
+# duo_story.2410  A loss. The Scholar's popup: we lost a world.
+country_event = {
+	id = duo_story.2410
+	title = duo_story.2410.name
+	desc = duo_story.2410.desc
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.2410.a }
+}
+
+# duo_story.2411  A loss. The Industrialist's popup: the Scholar lost a world.
+country_event = {
+	id = duo_story.2411
+	title = duo_story.2411.name
+	desc = duo_story.2411.desc
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.2411.a }
+}
+
+# duo_story.2412  A loss. The Scholar's popup: the Industrialist lost a world.
+country_event = {
+	id = duo_story.2412
+	title = duo_story.2412.name
+	desc = duo_story.2412.desc
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.2412.a }
+}
+
+# duo_story.2413  A loss. The Industrialist's popup: we lost a world.
+country_event = {
+	id = duo_story.2413
+	title = duo_story.2413.name
+	desc = duo_story.2413.desc
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.2413.a }
+}
+
+# ----- 26  A federation -----
+
+# duo_story.2610  A federation together: the Scholar's popup.
+country_event = {
+	id = duo_story.2610
+	title = duo_story.2610.name
+	desc = duo_story.2610.desc
+	picture = GFX_evt_federation_fleet
+	is_triggered_only = yes
+
+	option = { name = duo_story.2610.a }
+}
+
+# duo_story.2611  A federation together: the Industrialist's popup.
+country_event = {
+	id = duo_story.2611
+	title = duo_story.2611.name
+	desc = duo_story.2611.desc
+	picture = GFX_evt_federation_fleet
+	is_triggered_only = yes
+
+	option = { name = duo_story.2611.a }
+}
+
+# ----- 27  Custodian -----
+
+# duo_story.2710  Custodian. The Scholar's popup: we are the Custodian.
+country_event = {
+	id = duo_story.2710
+	title = duo_story.2710.name
+	desc = duo_story.2710.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.2710.a }
+}
+
+# duo_story.2711  Custodian. The Industrialist's popup: the Scholar is the Custodian.
+country_event = {
+	id = duo_story.2711
+	title = duo_story.2711.name
+	desc = duo_story.2711.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.2711.a }
+}
+
+# duo_story.2712  Custodian. The Scholar's popup: the Industrialist is the Custodian.
+country_event = {
+	id = duo_story.2712
+	title = duo_story.2712.name
+	desc = duo_story.2712.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.2712.a }
+}
+
+# duo_story.2713  Custodian. The Industrialist's popup: we are the Custodian.
+country_event = {
+	id = duo_story.2713
+	title = duo_story.2713.name
+	desc = duo_story.2713.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.2713.a }
+}
+
+# ----- 28  The ancients -----
+
+# duo_story.2810  The ancients: the Scholar's popup.
+country_event = {
+	id = duo_story.2810
+	title = duo_story.2810.name
+	desc = duo_story.2810.desc
+	picture = GFX_evt_fallen_empire
+	is_triggered_only = yes
+
+	option = { name = duo_story.2810.a }
+}
+
+# duo_story.2811  The ancients: the Industrialist's popup.
+country_event = {
+	id = duo_story.2811
+	title = duo_story.2811.name
+	desc = duo_story.2811.desc
+	picture = GFX_evt_fallen_empire
+	is_triggered_only = yes
+
+	option = { name = duo_story.2811.a }
+}
+
+# ----- 32  The crisis arrives (text by crisis) -----
+
+# duo_story.3210  The crisis arrives: the Scholar's popup.
+country_event = {
+	id = duo_story.3210
+	title = duo_story.3210.name
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_prethoryn }
+		text = duo_story.3210.desc.prethoryn
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_unbidden }
+		text = duo_story.3210.desc.unbidden
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_contingency }
+		text = duo_story.3210.desc.contingency
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_cetana }
+		text = duo_story.3210.desc.cetana
+	}
+	picture = GFX_evt_crisis_declared
+	is_triggered_only = yes
+
+	option = { name = duo_story.3210.a }
+}
+
+# duo_story.3211  The crisis arrives: the Industrialist's popup.
+country_event = {
+	id = duo_story.3211
+	title = duo_story.3211.name
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_prethoryn }
+		text = duo_story.3211.desc.prethoryn
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_unbidden }
+		text = duo_story.3211.desc.unbidden
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_contingency }
+		text = duo_story.3211.desc.contingency
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_cetana }
+		text = duo_story.3211.desc.cetana
+	}
+	picture = GFX_evt_crisis_declared
+	is_triggered_only = yes
+
+	option = { name = duo_story.3211.a }
+}
+
+# ----- 33  The crisis defeated (text by crisis) -----
+
+# duo_story.3310  The crisis defeated: the Scholar's popup.
+country_event = {
+	id = duo_story.3310
+	title = duo_story.3310.name
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_prethoryn }
+		text = duo_story.3310.desc.prethoryn
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_unbidden }
+		text = duo_story.3310.desc.unbidden
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_contingency }
+		text = duo_story.3310.desc.contingency
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_cetana }
+		text = duo_story.3310.desc.cetana
+	}
+	picture = GFX_evt_crisis_defeated
+	is_triggered_only = yes
+
+	option = { name = duo_story.3310.a }
+}
+
+# duo_story.3311  The crisis defeated: the Industrialist's popup.
+country_event = {
+	id = duo_story.3311
+	title = duo_story.3311.name
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_prethoryn }
+		text = duo_story.3311.desc.prethoryn
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_unbidden }
+		text = duo_story.3311.desc.unbidden
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_contingency }
+		text = duo_story.3311.desc.contingency
+	}
+	desc = {
+		trigger = { has_global_flag = duo_story_crisis_cetana }
+		text = duo_story.3311.desc.cetana
+	}
+	picture = GFX_evt_crisis_defeated
+	is_triggered_only = yes
+
+	option = { name = duo_story.3311.a }
+}

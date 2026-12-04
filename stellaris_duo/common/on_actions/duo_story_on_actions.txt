@@ -1,0 +1,149 @@
+# Stellaris Duo story popups: hooks for events/duo_story_events.txt. on_action event lists merge
+# with vanilla's and with duo_on_actions.txt; nothing here replaces a list.
+
+# No scope.
+on_game_start = {
+	events = {
+		duo_story.1
+	}
+}
+
+on_monthly_pulse = {
+	events = {
+		duo_story.2
+	}
+}
+
+on_yearly_pulse = {
+	events = {
+		duo_story.3
+	}
+}
+
+# 6  A world given. Three hooks for the handover's set_owner; the first to fire wins.
+# This = previous owner, From = system, FromFrom = new owner.
+on_system_lost = {
+	events = {
+		duo_story.600
+	}
+}
+
+# This = the starbase's ship, From = former owner.
+on_starbase_transfer = {
+	events = {
+		duo_story.601
+	}
+}
+
+# This = the colony's planet, From = new owner, FromFrom = previous owner.
+# 6 (a handed-over colony) and 24 (a colony taken by a country outside the pair).
+on_colony_transfer = {
+	events = {
+		duo_story.602
+		duo_story.2400
+	}
+}
+
+# 24  A loss. This = the planet, just before its owner is cleared.
+on_colony_destroyed = {
+	events = {
+		duo_story.2401
+	}
+}
+
+# 11  Knowledge. This = the country that gained the tech.
+on_tech_increased = {
+	events = {
+		duo_story.1100
+	}
+}
+
+# 14  Ascension paths. This = the country.
+on_ascension_perk_picked = {
+	events = {
+		duo_story.1400
+	}
+}
+
+on_tradition_picked = {
+	events = {
+		duo_story.1400
+	}
+}
+
+# 15  Head of Industry. This = the country, From = the leader.
+on_leader_level_up = {
+	events = {
+		duo_story.1500
+	}
+}
+
+# 16  A great work. Root = the builder, From = the megastructure, FromFrom = the system.
+on_megastructure_built = {
+	events = {
+		duo_story.1600
+	}
+}
+
+on_megastructure_upgraded = {
+	events = {
+		duo_story.1600
+	}
+}
+
+# 18  The first ecumenopolis. This = the planet.
+on_planet_class_changed = {
+	events = {
+		duo_story.1800
+	}
+}
+
+# 21 First contact and 28 The ancients. This = the country that made contact, From = the other.
+on_post_communications_established_always_fire = {
+	events = {
+		duo_story.2100
+		duo_story.2800
+	}
+}
+
+# 22  The first war. Root = a country in the war, From = the war.
+on_war_beginning = {
+	events = {
+		duo_story.2200
+	}
+}
+
+# This = the country that joined, From = the opposing war leader.
+on_war_entered = {
+	events = {
+		duo_story.2200
+	}
+}
+
+# 26  A federation. This = the federation leader, From = the new member.
+on_join_federation = {
+	events = {
+		duo_story.2600
+	}
+}
+
+# 27  Custodian. Root = the proposer of the resolution.
+on_resolution_passed = {
+	events = {
+		duo_story.2700
+	}
+}
+
+# 32  The crisis arrives. This = the new country.
+on_country_created = {
+	events = {
+		duo_story.3201
+	}
+}
+
+# 33  The crisis defeated. This = the destroyed country.
+on_country_destroyed = {
+	events = {
+		duo_story.3301
+	}
+}
