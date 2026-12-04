@@ -21,8 +21,8 @@
 #
 #  GLOBAL FLAGS
 #    duo_story_on                 the switch as read at game start and every month (also needs both partners alive)
-#    duo_story_pact, duo_story_handover, duo_story_debt, duo_story_techs_50, duo_story_techs_100,
-#    duo_story_techs_200, duo_story_repeatable, duo_story_hoi_4, duo_story_hoi_8, duo_story_hoi_10,
+#    duo_story_pact, duo_story_handover, duo_story_debt, duo_story_techs_step1, duo_story_techs_step2,
+#    duo_story_techs_step3, duo_story_repeatable, duo_story_hoi_4, duo_story_hoi_8, duo_story_hoi_10,
 #    duo_story_megastructure, duo_story_ecumenopolis, duo_story_first_contact, duo_story_war,
 #    duo_story_loss, duo_story_federation, duo_story_custodian, duo_story_fallen_empire,
 #    duo_story_crisis, duo_story_crisis_defeated      one per milestone: it has fired
@@ -57,9 +57,9 @@ namespace = duo_story
 # Shared techs for the three knowledge popups, counted on the Scholar.
 # PROBE: what num_researched_techs counts (a pair starts near 30; are repeatable levels included?).
 # The detector writes the count to game.log each time a popup fires.
-@duo_story_techs_1 = 50
-@duo_story_techs_2 = 100
-@duo_story_techs_3 = 200
+@duo_story_techs_1 = 75
+@duo_story_techs_2 = 150
+@duo_story_techs_3 = 300
 
 
 # ---------------------------------------------------------------------
@@ -403,7 +403,7 @@ country_event = {
 
 
 # ---------------------------------------------------------------------
-#  11  Knowledge: 50, 100 and 200 shared techs, and the first repeatable
+#  11  Knowledge: 75, 150 and 300 shared techs, and the first repeatable
 # ---------------------------------------------------------------------
 
 # duo_story.1100  Detector, on_tech_increased. This = the country that gained the tech (either
@@ -419,7 +419,7 @@ country_event = {
 		has_global_flag = duo_story_on
 		has_country_flag = duo_paired
 		OR = {
-			NOT = { has_global_flag = duo_story_techs_200 }
+			NOT = { has_global_flag = duo_story_techs_step3 }
 			NOT = { has_global_flag = duo_story_repeatable }
 		}
 	}
@@ -428,37 +428,37 @@ country_event = {
 		event_target:duo_scholar = {
 			if = {
 				limit = {
-					NOT = { has_global_flag = duo_story_techs_200 }
+					NOT = { has_global_flag = duo_story_techs_step3 }
 					num_researched_techs >= @duo_story_techs_3
 				}
-				set_global_flag = duo_story_techs_50
-				set_global_flag = duo_story_techs_100
-				set_global_flag = duo_story_techs_200
+				set_global_flag = duo_story_techs_step1
+				set_global_flag = duo_story_techs_step2
+				set_global_flag = duo_story_techs_step3
 				export_trigger_value_to_variable = { trigger = num_researched_techs variable = duo_story_techs }
-				log = "duo story techs_200: the Scholar has [This.duo_story_techs] techs"
+				log = "duo story techs step 3: the Scholar has [This.duo_story_techs] techs"
 				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1130 } } }
 				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1131 } } }
 			}
 			else_if = {
 				limit = {
-					NOT = { has_global_flag = duo_story_techs_100 }
+					NOT = { has_global_flag = duo_story_techs_step2 }
 					num_researched_techs >= @duo_story_techs_2
 				}
-				set_global_flag = duo_story_techs_50
-				set_global_flag = duo_story_techs_100
+				set_global_flag = duo_story_techs_step1
+				set_global_flag = duo_story_techs_step2
 				export_trigger_value_to_variable = { trigger = num_researched_techs variable = duo_story_techs }
-				log = "duo story techs_100: the Scholar has [This.duo_story_techs] techs"
+				log = "duo story techs step 2: the Scholar has [This.duo_story_techs] techs"
 				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1120 } } }
 				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1121 } } }
 			}
 			else_if = {
 				limit = {
-					NOT = { has_global_flag = duo_story_techs_50 }
+					NOT = { has_global_flag = duo_story_techs_step1 }
 					num_researched_techs >= @duo_story_techs_1
 				}
-				set_global_flag = duo_story_techs_50
+				set_global_flag = duo_story_techs_step1
 				export_trigger_value_to_variable = { trigger = num_researched_techs variable = duo_story_techs }
-				log = "duo story techs_50: the Scholar has [This.duo_story_techs] techs"
+				log = "duo story techs step 1: the Scholar has [This.duo_story_techs] techs"
 				event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.1110 } } }
 				event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.1111 } } }
 			}
@@ -1564,7 +1564,7 @@ country_event = {
 
 # ----- 11  Knowledge -----
 
-# duo_story.1110  50 shared techs: the Scholar's popup.
+# duo_story.1110  75 shared techs (step 1): the Scholar's popup.
 country_event = {
 	id = duo_story.1110
 	title = duo_story.1110.name
@@ -1575,7 +1575,7 @@ country_event = {
 	option = { name = duo_story.1110.a }
 }
 
-# duo_story.1111  50 shared techs: the Industrialist's popup.
+# duo_story.1111  75 shared techs (step 1): the Industrialist's popup.
 country_event = {
 	id = duo_story.1111
 	title = duo_story.1111.name
@@ -1586,7 +1586,7 @@ country_event = {
 	option = { name = duo_story.1111.a }
 }
 
-# duo_story.1120  100 shared techs: the Scholar's popup.
+# duo_story.1120  150 shared techs (step 2): the Scholar's popup.
 country_event = {
 	id = duo_story.1120
 	title = duo_story.1120.name
@@ -1597,7 +1597,7 @@ country_event = {
 	option = { name = duo_story.1120.a }
 }
 
-# duo_story.1121  100 shared techs: the Industrialist's popup.
+# duo_story.1121  150 shared techs (step 2): the Industrialist's popup.
 country_event = {
 	id = duo_story.1121
 	title = duo_story.1121.name
@@ -1608,7 +1608,7 @@ country_event = {
 	option = { name = duo_story.1121.a }
 }
 
-# duo_story.1130  200 shared techs: the Scholar's popup.
+# duo_story.1130  300 shared techs (step 3): the Scholar's popup.
 country_event = {
 	id = duo_story.1130
 	title = duo_story.1130.name
@@ -1619,7 +1619,7 @@ country_event = {
 	option = { name = duo_story.1130.a }
 }
 
-# duo_story.1131  200 shared techs: the Industrialist's popup.
+# duo_story.1131  300 shared techs (step 3): the Industrialist's popup.
 country_event = {
 	id = duo_story.1131
 	title = duo_story.1131.name
