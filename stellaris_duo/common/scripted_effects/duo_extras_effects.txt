@@ -5,7 +5,8 @@
 # Research seat at game start and never removes a seat, so the seat itself becomes the Head of
 # Industry (user, 2026-12-04): the generated override of 00_councilors.txt lets only an official
 # hold it in the Industrialist and gives it the role-output bonus; here its scientist leaves the
-# council and the seat is renamed. The player (or the AI) then appoints an official.
+# council and the seat is renamed. The player (or the AI) then appoints an official. The title
+# is plain text: a localisation key is shown raw on the council screen (seen 2026-12-04).
 # ---------------------------------------------------------------------------------------------
 duo_swap_research_seat = {
 	random_owned_leader = {
@@ -19,12 +20,12 @@ duo_swap_research_seat = {
 		}
 		remove_from_empire_council = yes
 	}
-	set_council_position_title_male = { position_tag = councilor_research title = councilor_duo_industry }
-	set_council_position_title_female = { position_tag = councilor_research title = councilor_duo_industry }
-	set_council_position_title_male = { position_tag = councilor_research_nomadic title = councilor_duo_industry }
-	set_council_position_title_female = { position_tag = councilor_research_nomadic title = councilor_duo_industry }
-	set_council_position_title_male = { position_tag = councilor_gestalt_cognitive title = councilor_duo_industry_gestalt }
-	set_council_position_title_female = { position_tag = councilor_gestalt_cognitive title = councilor_duo_industry_gestalt }
+	set_council_position_title_male = { position_tag = councilor_research title = "Head of Industry" }
+	set_council_position_title_female = { position_tag = councilor_research title = "Head of Industry" }
+	set_council_position_title_male = { position_tag = councilor_research_nomadic title = "Head of Industry" }
+	set_council_position_title_female = { position_tag = councilor_research_nomadic title = "Head of Industry" }
+	set_council_position_title_male = { position_tag = councilor_gestalt_cognitive title = "Industrial Node" }
+	set_council_position_title_female = { position_tag = councilor_gestalt_cognitive title = "Industrial Node" }
 	if = {
 		limit = { has_global_flag = duo_debug }
 		log = "duo council: research seat emptied and renamed Head of Industry"

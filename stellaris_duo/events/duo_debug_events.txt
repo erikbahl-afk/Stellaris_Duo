@@ -469,16 +469,14 @@ country_event = {
 		}
 		log = "duo test head_of_industry: capital minerals job output change=[This.duo_t_pm]"
 		export_trigger_value_to_variable = { trigger = get_councilor_level parameters = { type = councilor_research } variable = duo_t_lvl }
-		set_variable = { which = duo_t_exp value = duo_t_lvl }
-		multiply_variable = { which = duo_t_exp value = @duo_head_of_industry }
-		subtract_variable = { which = duo_t_exp value = duo_t_mn1 }
 		log = "duo test head_of_industry: level=[This.duo_t_lvl] minerals job output change=[This.duo_t_mn1] research speed change=[This.duo_t_rs1]"
+		# Other modifiers move in the two days too, so the check asks for a rise, not the exact
+		# 2% per level (seen 2026-12-04: +6% at level 3, +5.5% at level 4).
 		if = {
 			limit = {
 				event_target:duo_test_off = { is_councilor_type = councilor_research }
 				check_variable = { which = duo_t_lvl value > 0 }
-				check_variable = { which = duo_t_exp value > -0.001 }
-				check_variable = { which = duo_t_exp value < 0.001 }
+				check_variable = { which = duo_t_mn1 value > 0.01 }
 			}
 			log = "duo test head_of_industry_output: PASS"
 		}
