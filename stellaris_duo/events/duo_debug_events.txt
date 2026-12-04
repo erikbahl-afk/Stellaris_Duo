@@ -917,9 +917,9 @@ country_event = {
 				export_trigger_value_to_variable = { trigger = count_owned_pop_amount variable = duo_t_ppop2 }
 				if = {
 					limit = { exists = owner }
-					log = "duo test handover: \\[This.GetName] owner \\[This.Owner.GetName], pops \\[This.duo_t_ppop2]"
+					log = "duo test handover: [This.GetName] owner [This.Owner.GetName], pops [This.duo_t_ppop2]"
 				}
-				else = { log = "duo test handover: \\[This.GetName] has no owner, pops \\[This.duo_t_ppop2]" }
+				else = { log = "duo test handover: [This.GetName] has no owner, pops [This.duo_t_ppop2]" }
 			}
 		}
 	}
@@ -1263,5 +1263,69 @@ country_event = {
 			event_target:duo_industrialist = { duo_debug_log_state = yes }
 		}
 		else = { log = "duo state: no pair" }
+	}
+}
+
+# duo_debug.70  Console, after a pairing (any duo_debug.6N, player = Scholar): sector probe
+# (user, 2026-12-04: the partner's systems should not split a player's sectors). Builds two
+# chains far from the Scholar's capital, each colony - gap - colony, two jumps end to end. The
+# gap system is the Industrialist's in chain A, nobody's in chain B and the Scholar's in chain C
+# (the control). Day 1 (duo_debug.71) the first colony of each chain becomes a sector capital;
+# days 6 and 36 (duo_debug.72) log which colonies share a sector (vanilla sector types reach 4
+# jumps). Also puts a Scholar outpost on the black
+# hole nearest the Scholar's capital, to check the handover decision there in the UI.
+event = {
+	id = duo_debug.70
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		event_target:duo_scholar = { owner_main_species = { save_global_event_target_as = duo_pr_species } }
+		duo_debug_sector_chain = { TAG = a GAP = industrialist }
+		duo_debug_sector_chain = { TAG = b GAP = none }
+		duo_debug_sector_chain = { TAG = c GAP = scholar }
+		event_target:duo_scholar = {
+			capital_scope = {
+				solar_system = {
+					closest_system = {
+						min_steps = 1
+						max_steps = 30
+						limit = { is_star_class = sc_black_hole has_owner = no NOT = { any_system_planet = { exists = owner } } }
+						create_starbase = { owner = event_target:duo_scholar size = starbase_outpost }
+						log = "duo probe: black hole outpost at [This.GetName]"
+					}
+				}
+			}
+		}
+		if = {
+			limit = { exists = event_target:duo_pr_p2_a exists = event_target:duo_pr_p2_b exists = event_target:duo_pr_p2_c }
+			event_target:duo_scholar = { country_event = { id = duo_debug.71 days = 1 } }
+		}
+		else = { log = "duo probe sector: SKIPPED (no two chains of free systems found)" }
+	}
+}
+
+# duo_debug.71  Scope: the Scholar. The first colony of each probe chain becomes a sector capital.
+country_event = {
+	id = duo_debug.71
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		event_target:duo_pr_p1_a = { create_sector = yes }
+		event_target:duo_pr_p1_b = { create_sector = yes }
+		event_target:duo_pr_p1_c = { create_sector = yes }
+		country_event = { id = duo_debug.72 days = 5 }
+		country_event = { id = duo_debug.72 days = 35 }
+	}
+}
+
+# duo_debug.72  Scope: the Scholar. Logs whether each chain's colonies share a sector.
+country_event = {
+	id = duo_debug.72
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		duo_debug_sector_report = { TAG = a }
+		duo_debug_sector_report = { TAG = b }
+		duo_debug_sector_report = { TAG = c }
 	}
 }

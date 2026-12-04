@@ -154,6 +154,9 @@ event duo_debug.6N    pair two empires by type and run the self-test, N = 3 x Sc
                       AI empires of that type (SKIPPED if the galaxy has none)
 event duo_debug.41    after a pairing: run the handover test now (it also runs on day 4 of
                       every self-test); results in game.log over the next 30 days
+event duo_debug.70    after a pairing (player = Scholar): sector probe, three chains colony -
+                      gap - colony with the gap the Industrialist's, nobody's and the
+                      Scholar's; results on days 7 and 37 (`duo probe sector`)
 event duo_debug.44    path-forbidden option test (empties the Scholar's council a few days
                       later: use a throwaway game)
 observe               let both empires play themselves (no popups)

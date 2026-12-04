@@ -449,6 +449,9 @@ Revised by the user (2026-12-04):
 - **Pops go home.** On each colony handed over, the giver's pops move to the giver's other colonies, filling free housing first. The colony keeps one pop (100 pop units) of the receiver's main species, copied from the receiver's capital.
 - **Nothing is settled for free.** Uncolonised bodies pass as control only and stay uncolonised. A system with a colonisation still under way cannot be handed over until the colony is founded; otherwise the half-made colony would pass to the receiver (vanilla blocks nomad embarking the same way).
 - **Mixed systems.** A system with one colony and uncolonised bodies follows both rules: the colony is resettled and seeded, the other bodies only change controller.
+- **Systems with no planets.** Handed over from the star (or black hole, pulsar, neutron star: each is a body). Confirmed by the user 2026-12-04 as wanted.
+
+Sectors (asked by the user 2026-12-04: a partner's systems should not split a player's sectors). Probe `duo_debug.70` (2026-12-04): two colonies two jumps apart share a sector only when the system between them is their own empire's. A partner's system splits them, and so does an unowned one; the same a month later. The engine computes membership by `max_jumps` through the owner's own systems. Script can create a sector (`create_sector`) and move its capital (`set_sector_capital`), but has no effect that adds a system or colony to a sector, and the binary shows no sector-type key besides `max_jumps`, `min_colonies` and `max_colonies` that could change the path rule. So it cannot be done as asked. Open: what to do instead (comes back to the user).
 
 ## Role audit: things that are dead for one role
 

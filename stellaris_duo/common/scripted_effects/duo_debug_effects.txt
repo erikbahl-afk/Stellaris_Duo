@@ -163,3 +163,121 @@ duo_debug_check_pool_value = {
 	}
 	else = { remove_global_flag = duo_test_ok }
 }
+
+# Sector probe (duo_debug.70). Builds one chain colony - gap - colony for the Scholar, far from
+# its capital (7 or more jumps, so outside its core sector) and from the other chains. GAP is
+# industrialist or scholar (the gap system's new owner) or none (left unowned).
+duo_debug_sector_chain = {
+	event_target:duo_scholar = {
+		capital_scope = {
+			solar_system = {
+				closest_system = {
+					min_steps = 7
+					max_steps = 40
+					limit = {
+						duo_debug_sector_free = yes
+						OR = {
+							NOT = { exists = event_target:duo_pr_s1_a }
+							distance = { source = event_target:duo_pr_s1_a min_distance >= 250 }
+						}
+						OR = {
+							NOT = { exists = event_target:duo_pr_s1_b }
+							distance = { source = event_target:duo_pr_s1_b min_distance >= 250 }
+						}
+						any_neighbor_system = {
+							has_owner = no
+							NOT = { any_system_planet = { exists = owner } }
+							any_neighbor_system = {
+								duo_debug_sector_free = yes
+								NOT = { is_same_value = prevprev }
+								NOT = { has_hyperlane_to = prevprev }
+							}
+						}
+					}
+					save_global_event_target_as = duo_pr_s1_$TAG$
+				}
+			}
+		}
+	}
+	if = {
+		limit = { exists = event_target:duo_pr_s1_$TAG$ }
+		event_target:duo_pr_s1_$TAG$ = {
+			random_neighbor_system = {
+				limit = {
+					has_owner = no
+					NOT = { any_system_planet = { exists = owner } }
+					any_neighbor_system = {
+						duo_debug_sector_free = yes
+						NOT = { is_same_value = event_target:duo_pr_s1_$TAG$ }
+						NOT = { has_hyperlane_to = event_target:duo_pr_s1_$TAG$ }
+					}
+				}
+				save_global_event_target_as = duo_pr_m_$TAG$
+				random_neighbor_system = {
+					limit = {
+						duo_debug_sector_free = yes
+						NOT = { is_same_value = event_target:duo_pr_s1_$TAG$ }
+						NOT = { has_hyperlane_to = event_target:duo_pr_s1_$TAG$ }
+					}
+					save_global_event_target_as = duo_pr_s2_$TAG$
+				}
+			}
+		}
+	}
+	if = {
+		limit = { exists = event_target:duo_pr_s2_$TAG$ }
+		event_target:duo_pr_s1_$TAG$ = { duo_debug_sector_colony = { P = duo_pr_p1_$TAG$ } }
+		event_target:duo_pr_s2_$TAG$ = { duo_debug_sector_colony = { P = duo_pr_p2_$TAG$ } }
+		if = {
+			limit = { exists = event_target:duo_$GAP$ }
+			event_target:duo_pr_m_$TAG$ = { create_starbase = { owner = event_target:duo_$GAP$ size = starbase_outpost } }
+		}
+		event_target:duo_pr_s1_$TAG$ = { log = "duo probe sector: chain from \\[This.GetName]" }
+		event_target:duo_pr_m_$TAG$ = { log = "duo probe sector: gap \\[This.GetName]" }
+		event_target:duo_pr_s2_$TAG$ = { log = "duo probe sector: chain to \\[This.GetName]" }
+	}
+}
+
+# System scope: a Scholar outpost and a colony of 800 pops of its main species, saved as P.
+duo_debug_sector_colony = {
+	create_starbase = { owner = event_target:duo_scholar size = starbase_outpost }
+	random_system_planet = {
+		limit = { is_colonizable = yes NOT = { has_modifier = holy_planet } }
+		save_global_event_target_as = $P$
+		create_colony = { owner = event_target:duo_scholar species = event_target:duo_pr_species }
+		create_pop_group = { species = event_target:duo_pr_species size = 800 }
+	}
+}
+
+# Any scope: logs whether chain TAG's two colonies share a sector.
+duo_debug_sector_report = {
+	event_target:duo_pr_p1_$TAG$ = {
+		if = {
+			limit = { exists = sector }
+			sector = { save_event_target_as = duo_pr_sec_$TAG$ }
+		}
+	}
+	if = {
+		limit = { NOT = { exists = event_target:duo_pr_sec_$TAG$ } }
+		log = "duo probe sector: the sector capital colony has no sector"
+	}
+	else_if = {
+		limit = { event_target:duo_pr_p2_$TAG$ = { exists = sector sector = { is_same_value = event_target:duo_pr_sec_$TAG$ } } }
+		event_target:duo_pr_m_$TAG$ = {
+			if = {
+				limit = { exists = owner }
+				log = "duo probe sector: gap owned by \\[This.Owner.GetName]: both colonies in ONE sector"
+			}
+			else = { log = "duo probe sector: unowned gap: both colonies in ONE sector" }
+		}
+	}
+	else = {
+		event_target:duo_pr_m_$TAG$ = {
+			if = {
+				limit = { exists = owner }
+				log = "duo probe sector: gap owned by \\[This.Owner.GetName]: colonies in DIFFERENT sectors"
+			}
+			else = { log = "duo probe sector: unowned gap: colonies in DIFFERENT sectors" }
+		}
+	}
+}

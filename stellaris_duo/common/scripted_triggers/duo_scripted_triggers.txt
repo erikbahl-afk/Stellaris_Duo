@@ -39,3 +39,11 @@ duo_handover_system_allowed = {
 duo_handover_no_colonisation = {
 	solar_system = { NOT = { any_system_planet = { is_under_colonization = yes } } }
 }
+
+# System scope, for the debug sector probe (duo_debug.70): unowned, with a planet the probe can
+# colonise (not a holy world).
+duo_debug_sector_free = {
+	has_owner = no
+	NOT = { any_system_planet = { exists = owner } }
+	any_system_planet = { is_colonizable = yes NOT = { has_modifier = holy_planet } }
+}
