@@ -548,6 +548,16 @@ What building and testing the extras settled (2026-12-03, solo runs through the 
 - **Self-test and the council.** The step-1 check `path_forbidden_option` makes the Scholar a Wilderness empire for a moment; a few days later the Scholar's council is empty (only the ruler left, the other seats locked). Bisected 2026-12-03: an unpaired game and a pairing without the self-test keep a full council; the self-test without this check keeps it; the check alone empties it. The check now runs only from the console (`duo_debug.44`, in a throwaway game); the default self-test logs it as SKIPPED.
 - **Testing note.** Monthly log lines with the same text do repeat in `game.log`; an earlier note here said repeated lines were dropped, which was wrong. Why one second pairing in a session logged fewer lines is not known; a fresh session logged everything.
 
+## Build notes (step 5)
+
+What building and measuring the spacing mod settled (2026-12-04, single player, medium galaxies). Numbers in `data/spacing_results.md`; the mod's own notes in `even_spacing/README.md`.
+
+- **Regular empires: one cluster per empire.** `tools/gen_even_spacing.py` writes the five galaxy size files with `cluster_count` at one per empire (max 100 instead of 6), `cluster_radius` at 10% of the galaxy radius and `cluster_distance_from_core` at 60%. The copies are vanilla files, git-ignored and generated on the game computer. In four test galaxies (cartwheel, elliptical, 2-arm spiral, ring) the spread of nearest-neighbour distances between homes was 0.21 (standard deviation over mean) against 0.59 in 30 vanilla cartwheel galaxies and 0.66 in two vanilla elliptical and spiral ones; the closest pair averaged 98 units against 53. Claimable space (systems nearest to each home by jumps) still varies: largest over smallest 2.5 to 9, against 22 on average in vanilla.
+- **One cluster the size of the galaxy** (the approach of the old Workshop mod) was worse than vanilla in a test galaxy: the homes went to the rim in bunches, with one near the core (spread 0.77, share spread 1.2). Not used.
+- **Fallen empires and marauders.** No setting controls their distance to other empires (`HOOKS.md`, spacing). With the new clusters their homes sat 4 to 18 jumps from the nearest regular home, about as in vanilla. Shipped as the spec's fallback: regular-empire spacing only.
+- **Loads clean:** a full start-up and exit with the mod on left `error.log` empty.
+- **Not tested:** galaxy sizes other than medium, multiplayer placement options, and Random placement (the generator can write `RANDOM_START_DISTANCE` with `--random-start-distance`). In one elliptical galaxy the player's home and a Shattered Ring empire sat 45 units apart; why is not known.
+
 ## Distribution and testing
 
 - The mod is distributed as an unlisted Steam Workshop item. Uploads go through the launcher's mod tools under the user's Steam account.
