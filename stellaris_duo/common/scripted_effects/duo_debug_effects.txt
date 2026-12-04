@@ -40,6 +40,66 @@ duo_debug_pick_standin = {
 	else = { log = "duo debug: no AI empire found to pair with" }
 }
 
+# Scope: the player. Pairs two empires by broad type, S the Scholar's and I the Industrialist's
+# (regular, hive or machine; mixed pairs allowed since 2026-12-04), and runs the self-test.
+# The player takes a role whose type it has (the Scholar's first); every other role goes to a
+# non-nomadic AI empire of that type. Logs SKIPPED if the galaxy has no such empire.
+duo_debug_pair_types = {
+	duo_read_switches = yes
+	save_event_target_as = duo_debug_player
+	if = {
+		limit = { duo_is_type_$S$ = yes is_nomadic = no }
+		save_global_event_target_as = duo_scholar
+	}
+	else = {
+		random_playable_country = {
+			limit = { is_ai = yes is_country_type = default is_nomadic = no duo_is_type_$S$ = yes }
+			save_global_event_target_as = duo_scholar
+		}
+	}
+	if = {
+		limit = {
+			duo_is_type_$I$ = yes
+			is_nomadic = no
+			exists = event_target:duo_scholar
+			NOT = { is_same_value = event_target:duo_scholar }
+		}
+		save_global_event_target_as = duo_industrialist
+	}
+	else = {
+		random_playable_country = {
+			limit = {
+				is_ai = yes is_country_type = default is_nomadic = no duo_is_type_$I$ = yes
+				NOT = { is_same_value = event_target:duo_scholar }
+			}
+			save_global_event_target_as = duo_industrialist
+		}
+	}
+	if = {
+		limit = { exists = event_target:duo_scholar exists = event_target:duo_industrialist }
+		# A $PARAM$ inside a quoted log string is mangled (seen 2026-12-03), so the types are
+		# logged by trigger.
+		event_target:duo_scholar = { duo_debug_log_type = yes }
+		event_target:duo_industrialist = { duo_debug_log_type = yes }
+		duo_bind_pair = yes
+		event_target:duo_scholar = { country_event = { id = duo_debug.20 } }
+	}
+	else = { log = "duo test pair_types: SKIPPED (no non-nomadic AI empire of a wanted type)" }
+}
+
+# Country scope. Logs the empire's broad type (the Scholar's line comes first).
+duo_debug_log_type = {
+	if = {
+		limit = { is_hive_empire = yes }
+		log = "duo test pair_types: \\[This.GetName] is hive"
+	}
+	else_if = {
+		limit = { is_machine_empire = yes }
+		log = "duo test pair_types: \\[This.GetName] is machine"
+	}
+	else = { log = "duo test pair_types: \\[This.GetName] is regular" }
+}
+
 # Any scope. Logs how many techs each empire lacks that the mirror should have given it.
 # Expected: 0 and 0. Anything else means the instant mirror missed a tech.
 duo_debug_audit_mirror = {

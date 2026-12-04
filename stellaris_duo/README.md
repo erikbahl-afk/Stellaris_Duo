@@ -97,9 +97,17 @@ python -I tools/gen_vanilla_overrides.py <vanilla_root> <install> <repo>
   Industrialist's to build and upgrade; Science Nexus, Mega Art Installation and Synaptic Lathe
   the Scholar's. Ruin repairs are open to both; so is everything else. See
   `data/megastructure_lock.md`.
-- **Handover.** The decision "Duo: Hand Over System" on a colony outside the capital system
-  gives the partner the whole system: its starbase and the giver's colonies and megastructures
-  there. The giver must own the starbase.
+- **Handover.** The decision "Duo: Hand Over System" on any body of a system outside the capital
+  system (a colony, an uncolonised planet or the star) gives the partner the whole system: its
+  starbase, the giver's colonies and megastructures, and control of the uncolonised bodies. The
+  giver must own the starbase. A day later the giver's pops on those colonies move to its other
+  colonies (most free housing first), and each colony keeps one pop (100 pop units) of the
+  receiver's main species. Uncolonised bodies stay uncolonised. While a planet in the system is
+  being colonised the decision is blocked.
+- **Empire types.** Any type except nomads, mixed pairs included (a regular Scholar with a hive
+  Industrialist, and so on). Only different ship types (bio-ships against the rest) get a
+  warning at pairing. A gestalt Scholar has no consumer goods zone, so a regular Industrialist
+  paired with one gets its consumer goods from trade or its own out-of-role jobs.
 - **Relic gifting.** The edict "Duo: Gift a Relic" opens a list of the empire's relics; the
   chosen one passes to the partner with any activation cooldown.
 - **Research-option forwarding.** Each month a research option the Industrialist picked up
@@ -139,9 +147,13 @@ event duo_debug.3     pair with an AI stand-in and show the role popup
 event duo_debug.20    self-test after a pairing (results in game.log: "duo test ...: PASS/FAIL";
                       the treasury checks finish on 2200.04.06 if started on day 1)
 event duo_debug.10    print the pair's state to game.log
-event duo_debug.41    hand over one colony outside the capital system (a Scholar colony if
-                      there is one); works while playing an empire, so after `observe` type
-                      `play 0` first; the result is logged 30 days later
+event duo_debug.6N    pair two empires by type and run the self-test, N = 3 x Scholar type +
+                      Industrialist type (0 regular, 1 hive, 2 machine): .61 is a regular
+                      Scholar with a hive Industrialist, .66 a machine Scholar with a regular
+                      Industrialist. The player takes a role its own type fits; the rest go to
+                      AI empires of that type (SKIPPED if the galaxy has none)
+event duo_debug.41    after a pairing: run the handover test now (it also runs on day 4 of
+                      every self-test); results in game.log over the next 30 days
 event duo_debug.44    path-forbidden option test (empties the Scholar's council a few days
                       later: use a throwaway game)
 observe               let both empires play themselves (no popups)

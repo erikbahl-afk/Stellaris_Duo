@@ -1,27 +1,37 @@
 # Stellaris Duo decisions (build step 4).
 
-# Handover (unit 4.2): give this colony's whole system to the partner (DESIGN.md "Handover").
+# Handover (unit 4.2, revised 2026-12-04): give any system we own, colonised or not, to the
+# partner (DESIGN.md "Handover"). Shown on every planet of the system, including uncolonised ones
+# (vanilla does the same for Galactic Hyperthermia's life seeding: space_owner = from).
 decision_duo_handover = {
-	owned_planets_only = yes
+	owned_planets_only = no
 	icon = decision_deal
 
 	potential = {
 		has_global_flag = duo_active
-		exists = owner
-		owner = { has_country_flag = duo_paired }
-		is_capital = no
+		exists = from
+		from = { has_country_flag = duo_paired }
+		exists = space_owner
+		space_owner = { is_same_value = from }
+		solar_system = { NOT = { any_system_planet = { is_capital = yes } } }
 	}
 
 	allow = {
 		custom_tooltip = {
 			fail_text = decision_duo_handover_fail
-			duo_can_hand_over_system = yes
+			duo_handover_system_allowed = yes
+		}
+		custom_tooltip = {
+			fail_text = decision_duo_handover_fail_colonising
+			duo_handover_no_colonisation = yes
 		}
 	}
 
 	effect = {
 		custom_tooltip = decision_duo_handover_effect
-		hidden_effect = { duo_handover_system = yes }
+		# Through an event: the decision's effect is also evaluated for its tooltip, where the event
+		# targets the handover saves are undefined (script errors seen 2026-12-04).
+		hidden_effect = { planet_event = { id = duo.61 } }
 	}
 
 	ai_weight = { weight = 0 }

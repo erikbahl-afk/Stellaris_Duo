@@ -45,7 +45,7 @@ Everything either one makes goes to both. Rare resources extracted from a deposi
 | 1 | Overdraft | Allowed. If both spend the same pool before a sync, the shared debt is repaid from joint income before the pool refills. No added penalty. |
 | 1b | Income display | The monthly figure beside each resource should show the pair's true joint net. Preferred: income and spending are genuinely shared. Minimum: the displayed plus or minus is correct. |
 | 2 | Tech cost basis | The Scholar's own empire size only, as in vanilla. The Industrialist's size never raises tech cost. Needs no code. |
-| 3 | Empire types | Anything except nomads. Both players pick the same broad type: regular with regular, hive with hive, machine with machine. |
+| 3 | Empire types | Anything except nomads. Revised 2026-12-04: the types may differ, so a regular Scholar can pair with a hive or machine Industrialist and so on. Only different ship types (bio-ships against the rest) still get a warning at pairing. |
 | 4 | Role selection | A day-1 popup. Origins and civics stay free. |
 | 5 | In-role bonus | None. Penalties only. |
 | 6 | Out-of-role penalty | −90%, a near-lock. |
@@ -156,7 +156,7 @@ On 2026-12-03 the user decided the even-split question: the uneven shape is inte
 - Both homeworlds are re-tooled on day 1 to fit their role.
 - Deposit-only resources (zro, dark matter, living metal, nanites) belong to neither role and are pooled.
 - English localisation only.
-- Gestalt pairs get no compensation for having no consumer goods. A gestalt Scholar is research, unity and trade.
+- Gestalt pairs get no compensation for having no consumer goods. A gestalt Scholar is research, unity and trade. Checked 2026-12-04 for mixed pairs: a gestalt Scholar gets no consumer goods zone even when paired with a regular Industrialist (vanilla opens it only while the empire itself has consumer goods upkeep), so a regular Industrialist's consumer goods must come from trade or its own out-of-role jobs.
 - Exotic origins and civics get no special handling in v1.
 - The mod only activates with exactly two human players at game start. A console-only debug pairing with an AI empire exists for solo testing.
 - Role popup: the first player to pick gets that role and the other gets the remaining one.
@@ -197,7 +197,7 @@ The first group was listed after round 5. The second group was listed after roun
 - **No mid-campaign uploads.** Nothing is uploaded during a campaign unless both players agree. This is how Workshop distribution coexists with pinning.
 - **Solo testing.** Testing through desktop control on one computer is solo, using the debug pairing with an AI. Partly superseded by the two-client assumption below.
 - **Tech draws.** If the Industrialist qualifies for a tech that depends on what an empire owns or has met, and the Scholar does not, the Scholar is offered it. The list comes from the game files.
-- **Handover scope.** A system with no colony cannot be handed over in v1, because there is nowhere to click.
+- **Handover scope.** Superseded 2026-12-04: any system the giver owns can be handed over, colonised or not (see Handover).
 - **Handover and megastructures.** A handed-over system brings its stations and megastructures with it. The megastructure lock does not block receiving one.
 - **Displaced scientist.** When the Industrialist's Head of Research seat becomes the Head of Industry, its starting research head leaves the council and stays a leader of the empire.
 - **Leader traits.** Leader traits are not changed.
@@ -261,7 +261,7 @@ Each definition in `common/technology/` can carry three kinds of condition. The 
 | `prerequisites` | Earlier techs the empire must hold before this one is offered. | Chain |
 | `weight` and its modifiers | How likely the tech is to be offered. A factor of zero means never. | Soft gate |
 
-The first round 8 proposal said a tech passes to the partner "only if the partner meets that tech's own conditions". That meant: the partner passes the tech's `potential`, so the game would let that empire have the tech if it were playing alone. The two empires already match on broad type and ship type, so the answer can differ only where they differ: ascension path, origin, civics, ethics and species.
+The first round 8 proposal said a tech passes to the partner "only if the partner meets that tech's own conditions". That meant: the partner passes the tech's `potential`, so the game would let that empire have the tech if it were playing alone. When round 8 was decided the two empires matched on broad type and ship type, so the answer could differ only in ascension path, origin, civics, ethics and species. Since 2026-12-04 the broad type may differ too; the rule below already covers that, since type-only techs are bound like path techs (tested for every mixed pair the galaxy offered).
 
 That test is too narrow on its own. Older versions gate some techs only by a zero draw weight or by an earlier tech. A path tech written that way in 4.6 would pass the test and be mirrored. The rule below replaces the test.
 
@@ -443,6 +443,13 @@ Decided in round 6: if a planet-only transfer does not stick, handover moves the
 
 Hook check (probe, 2026-12-03): a planet-only transfer does not stick. A colony given to another empire inside a system whose starbase it does not own was taken back by the starbase owner within months ("Colony Gained! ... because we control the Starbase"). The whole-system handover above is therefore the rule, not a fallback.
 
+Revised by the user (2026-12-04):
+
+- **Any system.** Either partner may give the other any system it owns, colonised or not. The decision is on every body of the system, the star included, so a system with no planets is handed over from its star. Every vanilla system has at least one body. The capital system stays excluded.
+- **Pops go home.** On each colony handed over, the giver's pops move to the giver's other colonies, filling free housing first. The colony keeps one pop (100 pop units) of the receiver's main species, copied from the receiver's capital.
+- **Nothing is settled for free.** Uncolonised bodies pass as control only and stay uncolonised. A system with a colonisation still under way cannot be handed over until the colony is founded; otherwise the half-made colony would pass to the receiver (vanilla blocks nomad embarking the same way).
+- **Mixed systems.** A system with one colony and uncolonised bodies follows both rules: the colony is resettled and seeded, the other bodies only change controller.
+
 ## Role audit: things that are dead for one role
 
 Most dead content is a choice: civics, traits, traditions, ascension perks, edicts, agendas and federation types. The players simply do not pick those, and the mod does not change them. A cheat sheet of dead picks per role is generated from the game files (decided in round 6).
@@ -550,7 +557,7 @@ What building and testing the day-1 setup settled (2026-12-03, solo runs through
 What building and testing the extras settled (2026-12-03, solo runs through the debug pairings `duo_debug.4` and `duo_debug.5`). Self-test `duo_debug.40` runs the day after the pairing.
 
 - **Megastructure lock.** `tools/gen_vanilla_overrides.py` writes whole-file overrides of 7 megastructure files (git-ignored). Each locked key gets a condition in its top-level `potential` (country scope for new sites and upgrades), read while the global flag `duo_megastructure_lock` is set (switch `@duo_switch_megastructure_lock`). Ruin repairs stay open. The full classification, the families outside the table above and three decisions are in `data/megastructure_lock.md` (Aetherophasic Engine, Wonder Sphere, Galactic Crucible stage 5: all open to both, decided 2026-12-04). Known gap: script spawns skip `potential`, among them a free Arc Furnace from an event effect. Self-test `megastructure_lock_flag`.
-- **Handover.** Decision `decision_duo_handover` on a non-capital colony whose system starbase the giver owns: the starbase, the giver's colonies and megastructures in the system pass to the partner (`duo_handover_system`). The trigger compares roles, not scopes. Console test `duo_debug.41` (fire it while playing an empire: after `observe`, `play 0` first, since the console gives observer mode no scope), checked 30 days later by `duo_debug.42`. Tested: an AI Industrialist's colony system passed to the Scholar, PASS.
+- **Handover.** Decision `decision_duo_handover` on any body (`owned_planets_only = no`, shown where `space_owner` is the deciding empire, as vanilla's life seeding does) of a non-capital system whose starbase one partner owns. It fires `duo.61`, which runs `duo_handover_system`: the starbase, the giver's colonies and megastructures pass by `set_owner`, and bodies the giver controls (uncolonised ones have a controller and no owner) by `set_controller`. A day later `duo.60` runs `duo_handover_resettle` on the receiver. Engine facts found on the way (2026-12-04): a colony that reaches zero pops loses its owner even if a pop is added in the same effect, and so does one emptied in the same instant as `set_owner`; so ownership moves first, and a day later the seed pop is added before the giver's pops leave. A decision's effect is also evaluated for its tooltip, where event targets saved inside it are undefined (script errors), hence the event. Pops move with `create_pop_group = { pop_group = <source> size = 0 effect = { transfer_pop_amount = ... } }`, the vanilla assimilation pattern. Tests (`duo_debug.48`, run by every pairing self-test, checked by `.49`, `.50` and `.42`): system, pops, uncolonised bodies untouched, colony still there 30 days on; all PASS for regular+regular, regular+hive, regular+machine, machine+regular, machine+hive and hive+regular. The decision was also taken from the UI, on an uncolonised planet and seen on a star. A test colony placed on a fallen empire's holy world was lost within 30 days, so the test avoids holy worlds. Not tested in game: the block during a colonisation.
 - **Relic gifting.** Edict `duo_gift_relic` (unity 1, 30 days, the AI never takes it) opens `duo_relic.1`, a generated list of the 68 relics (`tools/gen_relics.py`). The chosen relic moves with `remove_relic`/`add_relic`; the giver's `relic_activation_cooldown` goes with it for its remaining days (`export_modifier_duration_to_variable`, then `time_multiplier`), unless the partner already has one. Self-test `relic_gift_with_cooldown` (100 days carried).
 - **Research-option forwarding.** Generated in `tools/gen_mirror.py`. At pairing the Industrialist's current options are marked (`duo_preopt_<tech>`); each month an option the Industrialist holds that is not marked, that the Scholar lacks and may research, becomes a permanent option for the Scholar. Self-test `research_option_forwarded`.
 - **Diplomatic weight.** `diplo_weight_economy_mult = @duo_diplo_weight_economy` (−0.5) on both role modifiers.

@@ -3,3 +3,9 @@
 duo_debug_test_income = {
 	country_base_sr_living_metal_produces_add = 100
 }
+
+# Debug only: adding and removing this marks the country's modifiers for recalculation, so a
+# council modifier whose trigger reads a flag (the Head of Industry test) updates at once.
+duo_debug_refresh = {
+	planet_stability_add = 0
+}

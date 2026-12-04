@@ -35,7 +35,9 @@ duo_swap_research_seat = {
 # ---------------------------------------------------------------------------------------------
 # Handover (unit 4.2; DESIGN.md "Handover"). A planet-only transfer snaps back to the starbase
 # owner (probe 2026-12-03), so the whole system moves: the starbase, every colony and every
-# megastructure the giver owns there. The capital system is excluded (Confirmed defaults).
+# megastructure the giver owns there. Any system the giver owns may go, colonised or not
+# (user, 2026-12-04); the capital system is excluded (Confirmed defaults). The effects are below
+# the relic section (duo_handover_system, duo_handover_move_pop_group).
 # ---------------------------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------------------------
@@ -70,21 +72,36 @@ duo_gift_relic = {
 	}
 }
 
-# Planet scope: a colony of one partner. Gives its system to the other partner.
+# Planet scope: any planet in a system whose starbase one partner owns. Gives the system to the
+# other partner (user, 2026-12-04). Two steps: now the system changes hands as a whole (starbase,
+# the giver's colonies, megastructures, control of the uncolonised bodies); a day later (duo.60,
+# on the receiver) the giver's pops on those colonies resettle on the giver's other colonies and
+# each colony gets one pop (POP_BULK_UNIT_SIZE, 100) of the receiver's main species. Emptying and
+# re-seeding a colony in the same instant as set_owner left it with no owner (seen 2026-12-04).
 duo_handover_system = {
-	owner = { save_event_target_as = duo_handover_from }
+	solar_system = {
+		save_event_target_as = duo_handover_system
+		starbase = { owner = { save_event_target_as = duo_handover_from } }
+	}
 	if = {
-		limit = { owner = { has_country_flag = duo_role_industrialist } }
+		limit = { event_target:duo_handover_from = { has_country_flag = duo_role_industrialist } }
 		event_target:duo_scholar = { save_event_target_as = duo_handover_to }
 	}
 	else = {
 		event_target:duo_industrialist = { save_event_target_as = duo_handover_to }
 	}
-	solar_system = {
-		save_event_target_as = duo_handover_system
+	event_target:duo_handover_system = {
+		every_system_planet = {
+			limit = { is_colony = yes exists = owner owner = { is_same_value = event_target:duo_handover_from } }
+			set_planet_flag = duo_handover_pending
+		}
 		every_system_planet = {
 			limit = { exists = owner owner = { is_same_value = event_target:duo_handover_from } }
 			set_owner = event_target:duo_handover_to
+		}
+		# Uncolonised bodies (the star included) have a controller and no owner (seen in a save).
+		every_system_planet = {
+			limit = { exists = controller controller = { is_same_value = event_target:duo_handover_from } }
 			set_controller = event_target:duo_handover_to
 		}
 		every_system_megastructure = {
@@ -93,8 +110,100 @@ duo_handover_system = {
 		}
 		starbase = { set_owner = event_target:duo_handover_to }
 	}
+	event_target:duo_handover_to = { country_event = { id = duo.60 days = 1 } }
 	if = {
 		limit = { has_global_flag = duo_debug }
 		event_target:duo_handover_system = { log = "duo handover: system \\[This.GetName] handed over" }
+	}
+}
+
+# Country scope: the receiver of a handover, a day later (duo.60). Every colony it received
+# (flag duo_handover_pending) sends its pops to the giver's other colonies and keeps one pop of
+# the receiver's main species, copied from the largest such pop group on the receiver's capital
+# (species and ethics), or made from the main species if there is none.
+duo_handover_resettle = {
+	save_event_target_as = duo_handover_to
+	if = {
+		limit = { has_country_flag = duo_role_scholar }
+		event_target:duo_industrialist = { save_event_target_as = duo_handover_from }
+	}
+	else = {
+		event_target:duo_scholar = { save_event_target_as = duo_handover_from }
+	}
+	owner_main_species = { save_event_target_as = duo_handover_species }
+	capital_scope = {
+		ordered_owned_pop_group = {
+			limit = { is_same_species = event_target:duo_handover_species }
+			order_by = trigger:pop_group_size
+			position = 0
+			save_event_target_as = duo_handover_seed
+		}
+	}
+	every_owned_planet = {
+		limit = { has_planet_flag = duo_handover_pending }
+		# Seed first: a colony that reaches zero pops loses its owner, even if a pop is added in
+		# the same instant (seen 2026-12-04). Pops of the receiver's main species already there
+		# stay and stand in for the seed.
+		if = {
+			limit = { NOT = { any_owned_pop_group = { is_same_species = event_target:duo_handover_species } } }
+			if = {
+				limit = { exists = event_target:duo_handover_seed }
+				create_pop_group = { pop_group = event_target:duo_handover_seed size = 100 }
+			}
+			else = {
+				create_pop_group = { species = event_target:duo_handover_species size = 100 }
+			}
+		}
+		while = {
+			count = 50
+			limit = { any_owned_pop_group = { pop_group_size > 0 NOT = { is_same_species = event_target:duo_handover_species } } }
+			random_owned_pop_group = {
+				limit = { pop_group_size > 0 NOT = { is_same_species = event_target:duo_handover_species } }
+				duo_handover_move_pop_group = yes
+			}
+		}
+		remove_planet_flag = duo_handover_pending
+		check_planet_employment = yes
+		if = {
+			limit = { has_global_flag = duo_debug }
+			log = "duo handover: \\[This.GetName] resettled"
+		}
+	}
+}
+
+# Pop group scope: a pop group of the giver on a colony being handed over. Moves it to the giver's
+# other colonies, a share at a time: each share goes to the colony with the most free housing and
+# fills that housing; when no colony has room for 100 more, the rest goes to the best one anyway.
+duo_handover_move_pop_group = {
+	save_event_target_as = duo_mv_src
+	while = {
+		count = 30
+		limit = { exists = event_target:duo_mv_src event_target:duo_mv_src = { pop_group_size > 0 } }
+		event_target:duo_handover_from = {
+			ordered_owned_planet = {
+				limit = { is_colony = yes NOT = { has_planet_flag = duo_handover_pending } }
+				order_by = trigger:free_housing
+				position = 0
+				export_trigger_value_to_variable = { trigger = free_housing variable = local_duo_room }
+				if = {
+					limit = {
+						check_variable = { which = local_duo_room value >= 100 }
+						event_target:duo_mv_src = { pop_group_size > local_duo_room }
+					}
+					create_pop_group = {
+						pop_group = event_target:duo_mv_src
+						size = 0
+						effect = { transfer_pop_amount = { source = event_target:duo_mv_src target = this amount = local_duo_room } }
+					}
+				}
+				else = {
+					create_pop_group = {
+						pop_group = event_target:duo_mv_src
+						size = 0
+						effect = { transfer_pop_amount = { source = event_target:duo_mv_src target = this percentage = 1 } }
+					}
+				}
+			}
+		}
 	}
 }

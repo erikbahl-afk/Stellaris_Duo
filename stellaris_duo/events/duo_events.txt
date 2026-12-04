@@ -335,6 +335,35 @@ country_event = {
 	}
 }
 
+# duo.60  Handover, second step, the day after a system was handed over (duo_handover_system).
+# Scope: the receiver. The giver's pops on the received colonies go home; each colony keeps one
+# pop of the receiver's main species.
+country_event = {
+	id = duo.60
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { has_global_flag = duo_active }
+
+	immediate = {
+		duo_handover_resettle = yes
+	}
+}
+
+# duo.61  Handover, first step, fired by the decision decision_duo_handover. Scope: the planet the
+# decision was taken on. Rechecks the decision's condition, since the event runs a moment later.
+planet_event = {
+	id = duo.61
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { duo_can_hand_over_system = yes }
+
+	immediate = {
+		duo_handover_system = yes
+	}
+}
+
 # duo.30  Yearly, debug only: one state line per empire in game.log (the solo-run log check).
 event = {
 	id = duo.30

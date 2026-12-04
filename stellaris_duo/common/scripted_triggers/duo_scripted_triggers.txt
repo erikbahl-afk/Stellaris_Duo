@@ -1,37 +1,41 @@
 # Stellaris Duo scripted triggers.
 
-# Any scope. The two empires differ in broad type or in ship type.
+# Any scope. The two empires use different ship types. Different empire types are allowed
+# (user, 2026-12-04: any type except nomads, mixed pairs included).
 duo_pair_mismatch = {
 	OR = {
-		AND = { event_target:duo_scholar = { is_hive_empire = yes } event_target:duo_industrialist = { is_hive_empire = no } }
-		AND = { event_target:duo_scholar = { is_hive_empire = no } event_target:duo_industrialist = { is_hive_empire = yes } }
-		AND = { event_target:duo_scholar = { is_machine_empire = yes } event_target:duo_industrialist = { is_machine_empire = no } }
-		AND = { event_target:duo_scholar = { is_machine_empire = no } event_target:duo_industrialist = { is_machine_empire = yes } }
 		AND = { event_target:duo_scholar = { country_uses_bio_ships = yes } event_target:duo_industrialist = { country_uses_bio_ships = no } }
 		AND = { event_target:duo_scholar = { country_uses_bio_ships = no } event_target:duo_industrialist = { country_uses_bio_ships = yes } }
 	}
 }
 
-# Planet scope (the handover decision, unit 4.2): this colony's system may be handed to the
-# partner. The giver must own the starbase (compared by role, so the trigger needs no outer
-# scope), and the capital system is excluded (Confirmed defaults: "A capital cannot be handed over").
+# Broad empire types, for the debug pairing (duo_debug_pair_types).
+duo_is_type_regular = { is_gestalt = no }
+duo_is_type_hive = { is_hive_empire = yes }
+duo_is_type_machine = { is_machine_empire = yes }
+
+# Planet scope, any planet (colonised or not): its system may be handed to the partner (unit 4.2,
+# revised 2026-12-04: any system the giver owns). The starbase owner is the giver and must be
+# one of the pair; the system holding a capital is excluded (Confirmed defaults: "A capital
+# cannot be handed over"). Uncolonised bodies pass as control only and are never colonised for
+# the receiver (user, 2026-12-04), so a colonisation still under way blocks the handover, as
+# vanilla's nomad embarking does: set_owner would give the receiver the half-made colony.
 duo_can_hand_over_system = {
+	duo_handover_system_allowed = yes
+	duo_handover_no_colonisation = yes
+}
+
+# Planet scope: the pair's starbase holds the system and no capital is in it.
+duo_handover_system_allowed = {
 	has_global_flag = duo_active
-	exists = owner
-	owner = { has_country_flag = duo_paired }
-	is_capital = no
 	solar_system = {
 		exists = starbase
+		starbase = { exists = owner owner = { has_country_flag = duo_paired } }
 		NOT = { any_system_planet = { is_capital = yes } }
 	}
-	OR = {
-		AND = {
-			owner = { has_country_flag = duo_role_scholar }
-			solar_system = { starbase = { exists = owner owner = { has_country_flag = duo_role_scholar } } }
-		}
-		AND = {
-			owner = { has_country_flag = duo_role_industrialist }
-			solar_system = { starbase = { exists = owner owner = { has_country_flag = duo_role_industrialist } } }
-		}
-	}
+}
+
+# Planet scope: no planet in this system is being colonised.
+duo_handover_no_colonisation = {
+	solar_system = { NOT = { any_system_planet = { is_under_colonization = yes } } }
 }

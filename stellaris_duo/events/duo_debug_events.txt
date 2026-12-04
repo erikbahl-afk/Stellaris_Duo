@@ -7,10 +7,13 @@ namespace = duo_debug
 #   event duo_debug.3   pair with an AI stand-in and show the role popup to the player
 #   event duo_debug.4   pair (the player becomes the Scholar) and run the self-test
 #   event duo_debug.5   pair (the player becomes the Industrialist) and run the self-test
+#   event duo_debug.6N  pair by broad type and run the self-test: N = 3 x Scholar + Industrialist,
+#                       with 0 regular, 1 hive, 2 machine (duo_debug.61: regular Scholar, hive
+#                       Industrialist; duo_debug.65: hive Scholar, machine Industrialist)
 #   event duo_debug.10  print the pair's state to game.log
-#   event duo_debug.41  hand over one colony outside the capital system (after observe: play 0 first)
+#   event duo_debug.41  hand over one system with a colony outside the capital system
 #   event duo_debug.44  path-forbidden option test (empties the Scholar's council; throwaway game)
-# The stand-in is an AI empire of the same broad type, the nearest one if possible.
+# The stand-in for .1 to .5 is an AI empire of the same broad type, the nearest one if possible.
 
 country_event = {
 	id = duo_debug.1
@@ -86,6 +89,71 @@ country_event = {
 			country_event = { id = duo_debug.20 }
 		}
 	}
+}
+
+# duo_debug.60 to .68  Pair by broad type (duo_debug_pair_types) and run the self-test.
+country_event = {
+	id = duo_debug.60
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = duo_roles_set } }
+	immediate = { duo_debug_pair_types = { S = regular I = regular } }
+}
+country_event = {
+	id = duo_debug.61
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = duo_roles_set } }
+	immediate = { duo_debug_pair_types = { S = regular I = hive } }
+}
+country_event = {
+	id = duo_debug.62
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = duo_roles_set } }
+	immediate = { duo_debug_pair_types = { S = regular I = machine } }
+}
+country_event = {
+	id = duo_debug.63
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = duo_roles_set } }
+	immediate = { duo_debug_pair_types = { S = hive I = regular } }
+}
+country_event = {
+	id = duo_debug.64
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = duo_roles_set } }
+	immediate = { duo_debug_pair_types = { S = hive I = hive } }
+}
+country_event = {
+	id = duo_debug.65
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = duo_roles_set } }
+	immediate = { duo_debug_pair_types = { S = hive I = machine } }
+}
+country_event = {
+	id = duo_debug.66
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = duo_roles_set } }
+	immediate = { duo_debug_pair_types = { S = machine I = regular } }
+}
+country_event = {
+	id = duo_debug.67
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = duo_roles_set } }
+	immediate = { duo_debug_pair_types = { S = machine I = hive } }
+}
+country_event = {
+	id = duo_debug.68
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = duo_roles_set } }
+	immediate = { duo_debug_pair_types = { S = machine I = machine } }
 }
 
 # duo_debug.20  Self-test of step 1. Run after a debug pairing; results are logged a day later
@@ -315,13 +383,59 @@ country_event = {
 	}
 }
 
-# duo_debug.40  Self-test of step 4, the day after the pairing. Scope: the Scholar. Handover needs
-# a colony outside the capital system and has its own console command (duo_debug.41).
+# duo_debug.40  Self-test of step 4, the day after the pairing. Scope: the Scholar. The handover
+# test (duo_debug.48) builds its own colony two days later.
 country_event = {
 	id = duo_debug.40
 	hide_window = yes
 	is_triggered_only = yes
 	immediate = {
+		country_event = { id = duo_debug.48 days = 2 }
+		# Mixed types (2026-12-04): a tech only the Industrialist's type may research becomes its
+		# permanent research option (the bound-options rule covers types as well as paths).
+		event_target:duo_industrialist = {
+			if = {
+				limit = { is_gestalt = no event_target:duo_scholar = { is_gestalt = yes } }
+				duo_industrialist_bound_options = yes
+				if = {
+					limit = { OR = { has_tech_option = tech_holo_entertainment has_technology = tech_holo_entertainment } }
+					log = "duo test type_only_tech_option (tech_holo_entertainment): PASS"
+				}
+				else = { log = "duo test type_only_tech_option (tech_holo_entertainment): FAIL" }
+			}
+			else_if = {
+				limit = { is_gestalt = yes event_target:duo_scholar = { is_gestalt = no } }
+				duo_industrialist_bound_options = yes
+				if = {
+					limit = { OR = { has_tech_option = tech_unity_of_purpose has_technology = tech_unity_of_purpose } }
+					log = "duo test type_only_tech_option (tech_unity_of_purpose): PASS"
+				}
+				else = { log = "duo test type_only_tech_option (tech_unity_of_purpose): FAIL" }
+			}
+			else_if = {
+				limit = { is_machine_empire = yes event_target:duo_scholar = { is_hive_empire = yes } }
+				duo_industrialist_bound_options = yes
+				if = {
+					limit = { OR = { has_tech_option = tech_adaptive_combat_algorithms has_technology = tech_adaptive_combat_algorithms } }
+					log = "duo test type_only_tech_option (tech_adaptive_combat_algorithms): PASS"
+				}
+				else = { log = "duo test type_only_tech_option (tech_adaptive_combat_algorithms): FAIL" }
+			}
+			else_if = {
+				limit = { is_hive_empire = yes event_target:duo_scholar = { is_machine_empire = yes } }
+				if = {
+					limit = { NOT = { has_technology = tech_unity_of_purpose } }
+					give_technology = { tech = tech_unity_of_purpose message = no }
+				}
+				duo_industrialist_bound_options = yes
+				if = {
+					limit = { OR = { has_tech_option = tech_collective_production_methods has_technology = tech_collective_production_methods } }
+					log = "duo test type_only_tech_option (tech_collective_production_methods): PASS"
+				}
+				else = { log = "duo test type_only_tech_option (tech_collective_production_methods): FAIL" }
+			}
+			else = { log = "duo test type_only_tech_option: SKIPPED (same broad type)" }
+		}
 		# Research options held the day after the pairing. In a debug pairing both empires had
 		# their options back at game start (neither was a duo candidate).
 		log = "duo options held, the day after the pairing:"
@@ -490,7 +604,8 @@ country_event = {
 			}
 			else = { log = "duo test head_of_industry_refuses_scientist: FAIL" }
 			set_country_flag = duo_test_hoi_off
-			country_event = { id = duo_debug.47 days = 2 }
+			add_modifier = { modifier = duo_debug_refresh days = 1 }
+			country_event = { id = duo_debug.47 days = 35 }
 		}
 		# The Scholar's research seat still holds a scientist.
 		if = {
@@ -511,7 +626,9 @@ country_event = {
 }
 
 # duo_debug.47  Scope: the Industrialist. The Head of Industry bonus is off (test flag): read job
-# output and research speed, switch the bonus back on, and compare two days later (duo_debug.46).
+# output and research speed, switch the bonus back on, and compare 35 days later (duo_debug.46).
+# Both waits cross a monthly tick: within two days the councilor modifiers were sometimes not
+# recalculated, so both readings matched (research speed change 0, seen 2026-12-04).
 country_event = {
 	id = duo_debug.47
 	hide_window = yes
@@ -520,7 +637,8 @@ country_event = {
 		export_modifier_to_variable = { modifier = planet_jobs_minerals_produces_mult variable = duo_t_mn0 }
 		export_modifier_to_variable = { modifier = all_technology_research_speed variable = duo_t_rs0 }
 		remove_country_flag = duo_test_hoi_off
-		country_event = { id = duo_debug.46 days = 2 }
+		add_modifier = { modifier = duo_debug_refresh days = 1 }
+		country_event = { id = duo_debug.46 days = 35 }
 	}
 }
 
@@ -568,52 +686,215 @@ country_event = {
 	}
 }
 
-# duo_debug.41  Console: hand over one colony outside the capital system to the partner (a Scholar
-# colony if there is one, else an Industrialist colony), then check the system 30 days later
-# (duo_debug.42). Fire it while playing an empire (`play <id>` after observing): the console gives
-# observer mode no scope.
+# duo_debug.41  Console, after a debug pairing: run the handover test (duo_debug.48) now.
 event = {
 	id = duo_debug.41
 	hide_window = yes
 	is_triggered_only = yes
+	immediate = { event_target:duo_scholar = { country_event = { id = duo_debug.48 } } }
+}
+
+# duo_debug.48  Handover test (revised 2026-12-04). Scope: the Scholar (the giver). Three unowned
+# systems get a Scholar outpost; one gets a Scholar colony of 800 extra pops. The colony system and
+# an empty one are handed to the Industrialist; the third stays with the Scholar so the decision
+# can be looked at on an uncolonised planet. Checks: the starbases and the colony changed hands,
+# the colony now holds one pop (100) of the Industrialist's main species and nothing else, and the
+# Scholar lost no pops (they moved to its other colonies). duo_debug.42 looks again 30 days on.
+country_event = {
+	id = duo_debug.48
+	hide_window = yes
+	is_triggered_only = yes
 	immediate = {
-		event_target:duo_scholar = {
-			set_variable = { which = duo_test_colonies value = 0 }
-			every_owned_planet = { limit = { is_capital = no } owner = { change_variable = { which = duo_test_colonies value = 1 } } }
-			log = "duo test handover: scholar colonies outside the capital [This.duo_test_colonies]"
-		}
-		event_target:duo_industrialist = {
-			set_variable = { which = duo_test_colonies value = 0 }
-			every_owned_planet = { limit = { is_capital = no } owner = { change_variable = { which = duo_test_colonies value = 1 } } }
-			log = "duo test handover: industrialist colonies outside the capital [This.duo_test_colonies]"
-		}
-		if = {
-			limit = { event_target:duo_scholar = { any_owned_planet = { duo_can_hand_over_system = yes } } }
-			event_target:duo_scholar = { save_global_event_target_as = duo_test_giver }
-			event_target:duo_industrialist = { save_global_event_target_as = duo_test_receiver }
-		}
-		else_if = {
-			limit = { event_target:duo_industrialist = { any_owned_planet = { duo_can_hand_over_system = yes } } }
-			event_target:duo_industrialist = { save_global_event_target_as = duo_test_giver }
-			event_target:duo_scholar = { save_global_event_target_as = duo_test_receiver }
-		}
-		if = {
-			limit = { exists = event_target:duo_test_giver }
-			event_target:duo_test_giver = {
-				random_owned_planet = {
-					limit = { duo_can_hand_over_system = yes }
-					save_global_event_target_as = duo_test_handover_planet
-					solar_system = { save_global_event_target_as = duo_test_handover_system }
-					duo_handover_system = yes
-				}
-				log = "duo test handover_system: [This.GetName] handed a system over, result in 30 days"
+		owner_main_species = { save_global_event_target_as = duo_test_s_species }
+		event_target:duo_industrialist = { owner_main_species = { save_global_event_target_as = duo_test_i_species } }
+		random_system = {
+			# Not a fallen empire's holy world: vanilla acts on colonies there (a colony on one was lost
+			# within 30 days, seen 2026-12-04).
+			limit = {
+				has_owner = no NOT = { any_system_planet = { exists = owner } }
+				any_system_planet = { is_colonizable = yes NOT = { has_modifier = holy_planet } }
 			}
-			event_target:duo_scholar = { country_event = { id = duo_debug.42 days = 30 } }
+			save_global_event_target_as = duo_test_ho_sys
 		}
-		else = { log = "duo test handover_system: SKIPPED (no colony outside the capital system that may be handed over)" }
+		random_system = {
+			limit = { has_owner = no NOT = { any_system_planet = { exists = owner } } NOT = { is_same_value = event_target:duo_test_ho_sys } }
+			save_global_event_target_as = duo_test_ho_sys2
+		}
+		# The third system is near the capital, so it is easy to find on the map.
+		capital_scope = {
+			solar_system = {
+				closest_system = {
+					min_steps = 1
+					max_steps = 8
+					limit = {
+						has_owner = no NOT = { any_system_planet = { exists = owner } }
+						NOT = { is_same_value = event_target:duo_test_ho_sys }
+						NOT = { is_same_value = event_target:duo_test_ho_sys2 }
+					}
+					save_global_event_target_as = duo_test_ho_sys3
+				}
+			}
+		}
+		if = {
+			limit = { exists = event_target:duo_test_ho_sys exists = event_target:duo_test_ho_sys2 exists = event_target:duo_test_ho_sys3 }
+			event_target:duo_test_ho_sys = { create_starbase = { owner = event_target:duo_scholar size = starbase_outpost } }
+			event_target:duo_test_ho_sys2 = { create_starbase = { owner = event_target:duo_scholar size = starbase_outpost } }
+			event_target:duo_test_ho_sys3 = { create_starbase = { owner = event_target:duo_scholar size = starbase_outpost } }
+			event_target:duo_test_ho_sys = {
+				random_system_planet = {
+					limit = { is_colonizable = yes NOT = { has_modifier = holy_planet } }
+					save_global_event_target_as = duo_test_ho_planet
+					create_colony = { owner = event_target:duo_scholar species = event_target:duo_test_s_species }
+					create_pop_group = { species = event_target:duo_test_s_species size = 800 }
+				}
+			}
+			# The handover runs a day later (duo_debug.49), once the new colony is registered.
+			country_event = { id = duo_debug.49 days = 1 }
+		}
+		else = { log = "duo test handover_system: SKIPPED (fewer than three unowned systems found)" }
 	}
 }
 
+# duo_debug.49  Scope: the Scholar. Second part of the handover test from duo_debug.48: the
+# handover itself and the ownership checks. The pops move a day later (duo.60), so they are
+# checked two days later (duo_debug.50).
+country_event = {
+	id = duo_debug.49
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { exists = event_target:duo_test_ho_planet }
+			event_target:duo_test_ho_planet = {
+				if = {
+					limit = { exists = owner owner = { is_same_value = event_target:duo_scholar } }
+					log = "duo test handover: the test colony is the scholar's before the handover"
+				}
+				else = { log = "duo test handover: the test colony has no owner before the handover" }
+				export_trigger_value_to_variable = { trigger = count_owned_pop_amount variable = duo_t_ppop0 }
+			}
+			export_trigger_value_to_variable = { trigger = count_owned_pop_amount variable = duo_t_pop0 }
+			event_target:duo_test_ho_planet = { duo_handover_system = yes }
+			event_target:duo_test_ho_sys2 = { random_system_planet = { duo_handover_system = yes } }
+			event_target:duo_test_ho_sys3 = { log = "duo test handover: decision check, the scholar keeps [This.GetName]" }
+			if = {
+				limit = { event_target:duo_test_ho_sys = { starbase = { owner = { is_same_value = event_target:duo_industrialist } } } }
+				log = "duo test handover: colony system starbase moved"
+			}
+			if = {
+				limit = { event_target:duo_test_ho_sys2 = { starbase = { owner = { is_same_value = event_target:duo_industrialist } } } }
+				log = "duo test handover: empty system starbase moved"
+			}
+			if = {
+				limit = { event_target:duo_test_ho_planet = { exists = owner owner = { is_same_value = event_target:duo_industrialist } } }
+				log = "duo test handover: colony owner moved"
+			}
+			if = {
+				limit = { event_target:duo_test_ho_sys2 = { NOT = { any_system_planet = { exists = controller controller = { is_same_value = event_target:duo_scholar } } } } }
+				log = "duo test handover: empty system bodies no longer controlled by the scholar"
+			}
+			if = {
+				limit = {
+					event_target:duo_test_ho_sys = { starbase = { owner = { is_same_value = event_target:duo_industrialist } } }
+					event_target:duo_test_ho_sys2 = { starbase = { owner = { is_same_value = event_target:duo_industrialist } } }
+					event_target:duo_test_ho_planet = { exists = owner owner = { is_same_value = event_target:duo_industrialist } }
+				}
+				log = "duo test handover_system: PASS"
+			}
+			else = { log = "duo test handover_system: FAIL" }
+			country_event = { id = duo_debug.50 days = 2 }
+			country_event = { id = duo_debug.42 days = 30 }
+		}
+	}
+}
+
+# duo_debug.50  Scope: the Scholar. The colony holds one pop (100) of the Industrialist's main
+# species and nothing else, and the Scholar kept its pops (they moved to its other colonies; two
+# days of growth are allowed for).
+country_event = {
+	id = duo_debug.50
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		export_trigger_value_to_variable = { trigger = count_owned_pop_amount variable = duo_t_pop1 }
+		set_variable = { which = duo_t_popd value = duo_t_pop1 }
+		subtract_variable = { which = duo_t_popd value = duo_t_pop0 }
+		event_target:duo_test_ho_planet = {
+			export_trigger_value_to_variable = { trigger = count_owned_pop_amount variable = duo_t_ppop1 }
+			log = "duo test handover: colony pops before=[This.duo_t_ppop0] after=[This.duo_t_ppop1]"
+		}
+		log = "duo test handover: scholar pops before=[This.duo_t_pop0] after=[This.duo_t_pop1] change=[This.duo_t_popd]"
+		if = {
+			limit = {
+				event_target:duo_test_ho_planet = {
+					exists = owner
+					owner = { is_same_value = event_target:duo_industrialist }
+					check_variable = { which = duo_t_ppop1 value >= 95 }
+					check_variable = { which = duo_t_ppop1 value <= 105 }
+					NOT = { any_owned_pop_group = { pop_group_size > 0 NOT = { is_same_species = event_target:duo_test_i_species } } }
+				}
+				check_variable = { which = duo_t_popd value > -50 }
+				check_variable = { which = duo_t_popd value < 50 }
+			}
+			log = "duo test handover_pops_moved: PASS"
+		}
+		else = { log = "duo test handover_pops_moved: FAIL" }
+		# Uncolonised bodies pass as control only (user, 2026-12-04): in the colony's system (a
+		# colony beside uncolonised bodies, the star at least) and in the empty system, nothing but
+		# the test colony is a colony or being colonised, and nobody but the Industrialist controls a
+		# body. A test outpost (create_starbase) leaves most bodies with no controller at all, and the
+		# handover leaves them so (seen 2026-12-04).
+		set_variable = { which = duo_t_bodies value = 0 }
+		event_target:duo_test_ho_sys = { every_system_planet = { root = { change_variable = { which = duo_t_bodies value = 1 } } } }
+		log = "duo test handover: colony system has [This.duo_t_bodies] bodies"
+		if = {
+			limit = {
+				event_target:duo_test_ho_sys = {
+					any_system_planet = { NOT = { is_same_value = event_target:duo_test_ho_planet } }
+					NOT = {
+						any_system_planet = {
+							NOT = { is_same_value = event_target:duo_test_ho_planet }
+							OR = {
+								is_colony = yes
+								is_under_colonization = yes
+								AND = { exists = controller controller = { NOT = { is_same_value = event_target:duo_industrialist } } }
+							}
+						}
+					}
+				}
+				event_target:duo_test_ho_sys2 = {
+					NOT = { any_system_planet = { OR = { is_colony = yes is_under_colonization = yes } } }
+				}
+			}
+			log = "duo test handover_uncolonised_not_settled: PASS"
+		}
+		else = {
+			log = "duo test handover_uncolonised_not_settled: FAIL"
+			set_variable = { which = duo_t_nc value = 0 }
+			set_variable = { which = duo_t_oc value = 0 }
+			set_variable = { which = duo_t_col value = 0 }
+			set_variable = { which = duo_t_uc value = 0 }
+			event_target:duo_test_ho_sys = {
+				every_system_planet = {
+					limit = { NOT = { is_same_value = event_target:duo_test_ho_planet } }
+					if = { limit = { NOT = { exists = controller } } root = { change_variable = { which = duo_t_nc value = 1 } } }
+					else_if = { limit = { controller = { NOT = { is_same_value = event_target:duo_industrialist } } } root = { change_variable = { which = duo_t_oc value = 1 } } }
+					if = { limit = { is_colony = yes } root = { change_variable = { which = duo_t_col value = 1 } } }
+					if = { limit = { is_under_colonization = yes } root = { change_variable = { which = duo_t_uc value = 1 } } }
+				}
+			}
+			log = "duo test handover: other bodies without controller [This.duo_t_nc], other controller [This.duo_t_oc], colonies [This.duo_t_col], being colonised [This.duo_t_uc]"
+			event_target:duo_test_ho_sys2 = {
+				if = {
+					limit = { any_system_planet = { OR = { is_colony = yes is_under_colonization = yes } } }
+					log = "duo test handover: the empty system has a colony"
+				}
+			}
+		}
+	}
+}
+
+# duo_debug.42  Scope: the Scholar. The handed-over colony still stands 30 days on.
 country_event = {
 	id = duo_debug.42
 	hide_window = yes
@@ -621,12 +902,26 @@ country_event = {
 	immediate = {
 		if = {
 			limit = {
-				event_target:duo_test_handover_planet = { owner = { is_same_value = event_target:duo_test_receiver } }
-				event_target:duo_test_handover_system = { starbase = { owner = { is_same_value = event_target:duo_test_receiver } } }
+				event_target:duo_test_ho_planet = {
+					is_colony = yes
+					exists = owner
+					owner = { is_same_value = event_target:duo_industrialist }
+				}
+				event_target:duo_test_ho_sys = { starbase = { owner = { is_same_value = event_target:duo_industrialist } } }
 			}
-			log = "duo test handover_system (30 days on): PASS"
+			log = "duo test handover_colony_kept (30 days on): PASS"
 		}
-		else = { log = "duo test handover_system (30 days on): FAIL" }
+		else = {
+			log = "duo test handover_colony_kept (30 days on): FAIL"
+			event_target:duo_test_ho_planet = {
+				export_trigger_value_to_variable = { trigger = count_owned_pop_amount variable = duo_t_ppop2 }
+				if = {
+					limit = { exists = owner }
+					log = "duo test handover: \\[This.GetName] owner \\[This.Owner.GetName], pops \\[This.duo_t_ppop2]"
+				}
+				else = { log = "duo test handover: \\[This.GetName] has no owner, pops \\[This.duo_t_ppop2]" }
+			}
+		}
 	}
 }
 
@@ -670,6 +965,16 @@ country_event = {
 		}
 		else = { log = "duo test scholar_options_given_back (35 days on): FAIL" }
 		duo_log_tech_options = yes
+		# Can a gestalt Scholar build factory zones for a regular Industrialist? Vanilla shows the
+		# zone only while the empire has consumer goods expenses (country_uses_consumer_goods).
+		if = {
+			limit = { is_gestalt = yes event_target:duo_industrialist = { is_gestalt = no } }
+			if = {
+				limit = { country_uses_consumer_goods = yes }
+				log = "duo test gestalt_scholar_factory_zone (35 days on): INFO yes, the zone is open"
+			}
+			else = { log = "duo test gestalt_scholar_factory_zone (35 days on): INFO no, the zone is closed" }
+		}
 		# Ledger auditor: 35 days of daily checks (the pool test included) with no mismatch.
 		if = {
 			limit = {
