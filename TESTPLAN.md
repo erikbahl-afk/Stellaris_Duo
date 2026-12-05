@@ -127,3 +127,5 @@ Game settings for the next sessions (the user's item 5, to decide): fewer AI emp
 | Pair end | Fixed: the research block stayed on a surviving Industrialist. New console test `duo_debug.90`: three checks PASS, popup shown to the human survivor, no Duo script after the end. Open for the user: the survivor keeps its role and its research-option lock. | single player |
 | Trade clean-up | Pass on the pre-redesign 2250 save: cleared once on the first research pulse, audit clean through 2289. | single player |
 | Long soak | Pass: 2251 to 2289 in observer mode, 1,728,750 audit checks with 0 mismatches, no mod line in `error.log`. | single player |
+| M-f direction (single player) | Pass: the Industrialist handed a colonised system to the Scholar through the decision menu (`duo_debug.91`/`.92`); owner, pops (1,100 to 100 of the Scholar's species) and control all PASS. The two-human version stays open. | single player |
+| M-i logic (single player) | Pass: with the Dyson Swarm tech, the Industrialist's construction ship lists the Swarm; the Scholar's megastructure button stays grey. Building one and the two-human version stay open. | single player |
