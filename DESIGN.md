@@ -817,3 +817,11 @@ None. Rounds 1 to 8 settled everything that can be decided without the game file
 - The weekly usage figure from the plan's usage page, noted before and after the hook check, to calibrate the estimate
 - Decided 2026-12-03: no folder on that computer can be reached from a cloud session, so the build runs in a session on the computer itself and starts from this spec and `OVERNIGHT.md`
 - Optional, for two-client tests: a second computer with its own Steam account that owns the base game, the same game version, the Claude desktop app signed in to the same account with computer use turned on, and Stellaris set to windowed or borderless
+
+## Build notes: story popups
+
+- Text lives in `localisation/english/duo_story_l_english.yml`, keys `duo_story.<popup id>.name / .desc / .a`. Each nation has its own event, title, text and option at every milestone.
+- The three knowledge steps (75, 150, 300 shared techs) cut the game into four stretches. A popup with a text per stretch keeps its id as a hidden router that reads the global flags `duo_story_techs_step1/2/3` and fires the popup whose id is the router's id with the stretch appended. A milestone with fewer texts shows the nearest one.
+- The Pact popups route on the wormhole switch, so a game without the wormhole gets wording without it. Later texts still use the two nations' names for the wormhole; a game with the wormhole off needs those reworded or hidden.
+- The crisis popups choose their text by the `duo_story_crisis_<name>` flag with one desc block per crisis.
+- Not yet built: hive and machine wording, and text for milestones 14, 15, 16, 18, 24, 26, 27 and 28.
