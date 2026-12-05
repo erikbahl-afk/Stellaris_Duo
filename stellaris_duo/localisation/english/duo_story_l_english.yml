@@ -218,7 +218,7 @@
  duo_story.26112.a:0 "Fill the orders."
  # 26 Federation, Industrialist, 150 to 300
  duo_story.26113.name:0 "On Shares"
- duo_story.26113.desc:0 "The [duo_story_union.GetName] has taken us in, along with the [duo_scholar.GetName].\n\nThe [duo_scholar.GetName] sent on the schedule of what members owe. We'd read it before they had. It asks for ships, alloys and a levy, and one sector's output covers the lot.\n\nWhat we get back is the other members' markets, and a look at how they run their own mines. Two of them have let our overseers in. They leave a lot in the ground. We've offered to work their poorer systems for them on shares, and one has said yes."
+ duo_story.26113.desc:0 "The [duo_story_union.GetName] has taken us in, along with the [duo_scholar.GetName].\n\nThe [duo_scholar.GetName] sent on the schedule of what members owe. We'd had our own copy for weeks. It asks for ships, alloys and a levy, and one sector's output covers the lot.\n\nWhat we get back is the other members' markets, and a look at how they run their own mines. Two of them have let our overseers in. They leave a lot in the ground. We've offered to work their poorer systems for them on shares, and one has said yes."
  duo_story.26113.a:0 "Make the same offer to the rest."
  # 26 Federation, Industrialist, over 300
  duo_story.26114.name:0 "Guests"
@@ -226,7 +226,7 @@
  duo_story.26114.a:0 "Send the planners round again."
  # 16 Megastructure, Scholar (the Scholar's), 75 to 150
  duo_story.16102.name:0 "The [duo_story_great_work.GetName]"
- duo_story.16102.desc:0 "The [duo_story_great_work.GetName] has come into service. Nothing we have built before approaches it in size, and it is the first work of its kind completed by either party to the pact.\n\nIt should be said that the building was not ours alone. The design is ours. The material came through the Well over a period of years, in quantities that our engineers checked twice before sending the request, expecting to be told that it was impossible. They were not told so.\n\nThe [duo_industrialist.GetName] has asked for a copy of the drawings."
+ duo_story.16102.desc:0 "The [duo_story_great_work.GetName] has come into service. Nothing we have built before approaches it in size, and it is the first work of its kind completed by either party to the pact.\n\nIt should be said that the building was not ours alone. The design is ours. The material came through the Well over a period of years, in quantities that our engineers checked twice before sending the request, expecting to be told that it was impossible. No such reply came.\n\nThe [duo_industrialist.GetName] has asked for a copy of the drawings."
  duo_story.16102.a:0 "Send them a copy."
  # 16 Megastructure, Scholar (the Scholar's), 150 to 300
  duo_story.16103.name:0 "Drawn Once"
@@ -234,7 +234,7 @@
  duo_story.16103.a:0 "Let them draw another."
  # 16 Megastructure, Scholar (the Scholar's), over 300
  duo_story.16104.name:0 "An Exercise in Arithmetic"
- duo_story.16104.desc:0 "The [duo_story_great_work.GetName] has come into service. We are informed that it is among the largest objects ever constructed.\n\nIts designers had not thought of it as large. They specified what the work required, and the dimensions followed. The quantity of alloy involved was calculated only afterward, by a student, as an exercise. The result was thought to contain an error until the [duo_industrialist.GetName] confirmed it from its own records, adding that it would appreciate some warning next time."
+ duo_story.16104.desc:0 "The [duo_story_great_work.GetName] has come into service. We are informed that it is among the largest objects ever constructed.\n\nOur designers had not thought of it as large. They specified what the work required, and the dimensions followed. The quantity of alloy involved was calculated only afterward, by a student, as an exercise. The result was thought to contain an error until the [duo_industrialist.GetName] confirmed it from its own records, adding that it would appreciate some warning next time."
  duo_story.16104.a:0 "Commend the student."
  # 16 Megastructure, Industrialist (the Scholar's), 75 to 150
  duo_story.16112.name:0 "Our Alloy"
@@ -270,8 +270,8 @@
  duo_story.16133.a:0 "Start on both."
  # 16 Megastructure, Industrialist (the Industrialist's), over 300
  duo_story.16134.name:0 "No Ceremony"
- duo_story.16134.desc:0 "The [duo_story_great_work.GetName] has come into service.\n\nThere was no ceremony. The crews moved on to the next site the same month, and the planners had its output written into the forecasts before the last section was fitted. They've worked out since that a system with one of these in it yields many times what a system without one does.\n\nWe hold a lot of systems without. The planners are going through them now, nearest first."
- duo_story.16134.a:0 "Nearest first, then."
+ duo_story.16134.desc:0 "The [duo_story_great_work.GetName] has come into service. It's ours, built in our yards from the first plate to the last.\n\nThere was no ceremony. The crews moved on to the next site the same month. The planners have since worked out what the job took in alloy and in crew-years, and that we could carry four like it at once without the foundries falling behind.\n\nSo four more have been ordered. We hold a lot of systems with nothing of the kind in them, and those are being gone through now, nearest first."
+ duo_story.16134.a:0 "Four at a time."
  # 18 Ecumenopolis, Scholar (the Scholar's), 75 to 150
  duo_story.18102.name:0 "Room at Last"
  duo_story.18102.desc:0 "The rebuilding of [duo_story_city.GetName] is complete. The whole surface is now a single city, the first such world in either of our empires.\n\nIt was done to make room. Our institutes had been competing for space for a generation, and some laboratories were housed in converted warehouses. Every one of them now has a building of its own, and several have two.\n\nThe last open ground on [duo_story_city.GetName], a park of no great size, has been kept at the request of the botanists."
@@ -282,7 +282,7 @@
  duo_story.18103.a:0 "A model for the others."
  # 18 Ecumenopolis, Scholar (the Scholar's), over 300
  duo_story.18104.name:0 "Arrivals"
- duo_story.18104.desc:0 "The last district of [duo_story_city.GetName] has been built over, and the planet is now one continuous city.\n\nVisitors from the [duo_industrialist.GetName] ask where its food and materials come from. The question is put so often that the city's guides have been given a prepared answer, which is that these are supplied. Asked by whom, the guides refer the visitor to the port authority. The port authority, for its part, records what arrives and when, and has never been asked to record from where."
+ duo_story.18104.desc:0 "The last district of [duo_story_city.GetName] has been built over, and the planet is now one continuous city, the first we have built.\n\nVisitors from the [duo_industrialist.GetName] ask where its food and materials come from. The question is put so often that the city's guides have been given a prepared answer, which is that these are supplied. Asked by whom, the guides refer the visitor to the port authority. The port authority, for its part, records what arrives and when, and has never been asked to record from where."
  duo_story.18104.a:0 "The guides are quite correct."
  # 18 Ecumenopolis, Industrialist (the Scholar's), 75 to 150
  duo_story.18112.name:0 "A City to Supply"
@@ -291,7 +291,7 @@
  # 18 Ecumenopolis, Industrialist (the Scholar's), 150 to 300
  duo_story.18113.name:0 "Rock Under the City"
  duo_story.18113.desc:0 "[duo_story_city.GetName] is a city world now. The [duo_scholar.GetName] finished it this year.\n\nWe sent a party to look. They say you can travel for days there and not see the ground. They also say there's good rock under all of it and nobody is touching it, which bothered them more than they'd expected.\n\nIt's the [duo_scholar.GetName]'s world and their business. What comes out of [duo_story_city.GetName] is technology, and we get every piece of it. We've told the party to leave it there."
- duo_story.18113.a:0 "Leave it there."
+ duo_story.18113.a:0 "It's their rock."
  # 18 Ecumenopolis, Industrialist (the Scholar's), over 300
  duo_story.18114.name:0 "Down from the Surface"
  duo_story.18114.desc:0 "The [duo_scholar.GetName] has built over the last of [duo_story_city.GetName]. It's one city, pole to pole.\n\nOur planners took an interest in how it was done. A planet's surface used to be something we worked around. On [duo_story_city.GetName] it's been used, all of it, down to the last field. They think that's the right way to treat a planet and have one complaint, which is that it stops at the surface.\n\nThey've drawn up what [Root.Capital.GetName] would look like done the same way, with the levels carried on downward."
@@ -305,9 +305,9 @@
  duo_story.18123.desc:0 "[duo_story_city.GetName], a world of the [duo_industrialist.GetName], has been built over completely and declared a city.\n\nWe are assured that it is a remarkable place. The [duo_industrialist.GetName] sent a description, consisting largely of production figures, and a standing invitation. No one here has yet found the time to take it up. Our planetologists did ask whether any part of the original surface had been preserved for study. The answer was that a sample could be cut and sent if we gave the dimensions.\n\nDimensions have been given."
  duo_story.18123.a:0 "Thank them for the sample."
  # 18 Ecumenopolis, Scholar (the Industrialist's), over 300
- duo_story.18124.name:0 "A Revision to the Textbooks"
- duo_story.18124.desc:0 "The [duo_industrialist.GetName] informs us that a world of theirs named [duo_story_city.GetName] is now entirely city.\n\nWe were glad to learn that the [duo_industrialist.GetName] has cities. It had been the general impression here that the [duo_industrialist.GetName] was a kind of installation at the far end of the Well, and the news that it has planets, with inhabitants, has prompted a small revision to our textbooks.\n\nA message of congratulation has been sent, addressed to the inhabitants."
- duo_story.18124.a:0 "How interesting."
+ duo_story.18124.name:0 "The Alloy Figures"
+ duo_story.18124.desc:0 "The [duo_industrialist.GetName] informs us that a world of theirs named [duo_story_city.GetName] is now entirely city.\n\nThe announcement came with figures for the alloy the city produces in a year. Our administrators passed them to the mathematicians, who confirmed that they are large. Nobody here was able to say what such a quantity would be used for, and it was suggested that the [duo_industrialist.GetName] must hold a considerable reserve by now.\n\nA message of congratulation has been sent. We have also asked whether [duo_story_city.GetName] has an observatory, and offered to design one."
+ duo_story.18124.a:0 "How industrious."
  # 18 Ecumenopolis, Industrialist (the Industrialist's), 75 to 150
  duo_story.18132.name:0 "One City"
  duo_story.18132.desc:0 "[duo_story_city.GetName] is finished. Every district is built over, and the planet is one city from pole to pole. It's the first either of us has.\n\nIt's a city for making things. Foundries, mostly, with housing packed in between. One world now turns out what four used to, and it does it next door to the yards that use the alloy.\n\nIt can't feed itself, and it doesn't dig its own ore any more. Other worlds do that for it. We've had to rework the freight routes to keep it supplied."
@@ -315,11 +315,11 @@
  # 18 Ecumenopolis, Industrialist (the Industrialist's), 150 to 300
  duo_story.18133.name:0 "Six Worlds Feed It"
  duo_story.18133.desc:0 "The last open district on [duo_story_city.GetName] was built over this year. It's a city world now.\n\nThe foundries there run without a break. We used to plan around how much a planet could make. With [duo_story_city.GetName] the limit is how fast ore can be landed, and the ports are being doubled to raise it. Six mining worlds send everything they dig to this one.\n\nSome of the crews who grew up on [duo_story_city.GetName] say they can't find their way around it any more."
- duo_story.18133.a:0 "Double the ports."
+ duo_story.18133.a:0 "Keep the ore coming."
  # 18 Ecumenopolis, Industrialist (the Industrialist's), over 300
  duo_story.18134.name:0 "Finished"
  duo_story.18134.desc:0 "[duo_story_city.GetName] has been built over to the last district. It's one city, and all of it is at work.\n\nThe planners call it the first world we've properly finished. Everywhere else we hold there's ground doing nothing. On [duo_story_city.GetName] every part of the surface makes something, or houses someone who does.\n\nThey've put the question of why we'd stop at one, and nobody had a reason. The next three worlds have been picked, and the people living on them have been told."
- duo_story.18134.a:0 "Finish the next three."
+ duo_story.18134.a:0 "Why stop at three?"
  # 27 Custodian, Scholar (the Scholar is Custodian), 75 to 150
  duo_story.27102.name:0 "An Office We Did Not Seek"
  duo_story.27102.desc:0 "The Galactic Community has named us its Custodian.\n\nThe office carries emergency powers and the command of a common fleet, neither of which we sought. We were chosen, as far as we can tell, because we have fewer quarrels than any other large power, having been too busy to start any. Our delegates have accepted.\n\nThe fleet will have to be built. We have written to the [duo_industrialist.GetName] on the subject."
@@ -394,7 +394,7 @@
  duo_story.15203.a:0 "Supply the instruments."
  # 15 Head of Industry level 8, Industrialist, 75 to 150
  duo_story.15212.name:0 "Circles on the Map"
- duo_story.15212.desc:0 "[duo_story_hoi_leader.GetName] has been raised to the eighth grade as Head of Industry.\n\nThe works [duo_story_hoi_leader.GetName] started at the fourth grade are all running and all paying. That settled the argument about whether to go further. The eighth grade allows three more furnaces and three more swarms than the old limit, built faster and cheaper to keep up.\n\n[duo_story_hoi_leader.GetName] has a map in the office with every star we hold marked on it, and some of them circled. The overseers have noticed that new circles turn up between one meeting and the next."
+ duo_story.15212.desc:0 "[duo_story_hoi_leader.GetName] has been raised to the eighth grade as Head of Industry.\n\nThe works [duo_story_hoi_leader.GetName] started at the fourth grade are all running and all paying. That settled the argument about whether to go further. The eighth grade allows three more furnaces and three more swarms than the old limit. They go up faster now and cost less to keep running.\n\n[duo_story_hoi_leader.GetName] has a map in the office with every star we hold marked on it, and some of them circled. The overseers have noticed that new circles turn up between one meeting and the next."
  duo_story.15212.a:0 "Build the next three."
  # 15 Head of Industry level 8, Industrialist, 150 to 300
  duo_story.15213.name:0 "Planning by the System"
@@ -411,11 +411,11 @@
  # 15 Head of Industry level 10, Industrialist, 150 to 300
  duo_story.15313.name:0 "No Limit"
  duo_story.15313.desc:0 "[duo_story_hoi_leader.GetName] has reached the tenth grade, the highest the office of Head of Industry has.\n\nThere's no limit now on how many furnaces and collector swarms we may build. [duo_story_hoi_leader.GetName] argued for years that a limit made no sense, since every star without collectors is output thrown away, and the council has come round. The works go up half again as fast and cost a quarter less to keep.\n\n[duo_story_hoi_leader.GetName]'s first order at the new grade was a count of every star inside our borders. The second was for the same count on the [duo_scholar.GetName]'s side."
- duo_story.15313.a:0 "Count them."
+ duo_story.15313.a:0 "Both sides of the border."
  # 15 Head of Industry level 10, Industrialist, over 300
  duo_story.15314.name:0 "One Works"
  duo_story.15314.desc:0 "Our Head of Industry, [duo_story_hoi_leader.GetName], now holds the tenth grade. There isn't an eleventh.\n\nThe limits on furnaces and collector swarms are gone, and [duo_story_hoi_leader.GetName] has stopped planning by the system. The current plan treats everything we hold as one works. Each star feeds the furnaces, each furnace feeds the yards, and the yards build more collectors. [duo_story_hoi_leader.GetName] put it to the council in an afternoon and it passed without a vote against.\n\nClearing has begun at the first sites. The [duo_scholar.GetName] has been asked for its star catalogs."
- duo_story.15314.a:0 "Clear the sites."
+ duo_story.15314.a:0 "Passed."
  # 28 The ancients, Scholar, under 75
  duo_story.28101.name:0 "A Brief Reply"
  duo_story.28101.desc:0 "We have made contact with the [duo_story_ancients.GetName]. It is an empire of great age, far older than ours or the [duo_industrialist.GetName]'s, and by every sign it has done nothing at all for thousands of years.\n\nTheir reply to our greeting was brief and did not invite another. What our instruments recorded of their ships in that short exchange has nevertheless occupied three institutes since. Nothing in it contradicts our physics. It is simply some centuries ahead.\n\nWe have advised the [duo_industrialist.GetName] not to provoke them, and to tell us at once if it finds anything of theirs adrift."
@@ -457,7 +457,7 @@
  duo_story.24102.name:0 "An Inquiry"
  duo_story.24102.desc.taken:0 "We have lost [duo_story_lost_world.GetName] to the [duo_story_taker.GetName]. Its records were held in duplicate on [Root.Capital.GetName], as all our records are, so the work done there survives. The people are another matter.\n\nAn inquiry has been opened into the failure of the defenses. Its first finding is that they were designed here some years ago and never built in the numbers the design called for, because the order was not sent through the Well. Each of two departments had understood the other to have sent it.\n\nThe order has now gone to the [duo_industrialist.GetName], marked urgent."
  duo_story.24102.desc.destroyed:0 "We have lost [duo_story_lost_world.GetName]. The world was destroyed, and nothing remains of the colony. Its records were held in duplicate on [Root.Capital.GetName], as all our records are, so the work done there survives. The people are another matter.\n\nAn inquiry has been opened into the failure of the defenses. Its first finding is that they were designed here some years ago and never built in the numbers the design called for, because the order was not sent through the Well. Each of two departments had understood the other to have sent it.\n\nThe order has now gone to the [duo_industrialist.GetName], marked urgent."
- duo_story.24102.a:0 "Find out who was responsible."
+ duo_story.24102.a:0 "Build what was designed."
  # 24 A loss, Scholar (the Scholar's world), 150 to 300
  duo_story.24103.name:0 "Eleven Years of Twenty"
  duo_story.24103.desc.taken:0 "The world of [duo_story_lost_world.GetName] has been taken from us by the [duo_story_taker.GetName]. Three laboratories were on its surface, one of them with an experiment eleven years into a run of twenty.\n\nThe directors of all three have applied for new sites, and the applications were approved within the month. The experiment is the greater difficulty, since it cannot be resumed and must be started again from the beginning. Its director has asked that the new site be in a system where the [duo_industrialist.GetName]'s fleet is already stationed, and has enclosed a list of those thought suitable."
@@ -480,14 +480,14 @@
  duo_story.24112.a:0 "Build their stations."
  # 24 A loss, Industrialist (the Scholar's world), 150 to 300
  duo_story.24113.name:0 "Patrol Routes"
- duo_story.24113.desc.taken:0 "The [duo_story_taker.GetName] has taken [duo_story_lost_world.GetName] from the [duo_scholar.GetName]. The [duo_scholar.GetName] took it calmly. Their message spent a line on the loss and a page on an experiment that will have to be started over.\n\nWe've taken it harder than they have. Ships and stations can be replaced and a planet can't. Every colony they hold is on our fleet's patrol routes from now on, whether they've asked or not. They hadn't. They've asked only that their next laboratory go somewhere we already keep ships.\n\nThe yards have orders for the extra hulls."
- duo_story.24113.desc.destroyed:0 "[duo_story_lost_world.GetName], one of the [duo_scholar.GetName]'s worlds, has been destroyed. The [duo_scholar.GetName] took it calmly. Their message spent a line on the loss and a page on an experiment that will have to be started over.\n\nWe've taken it harder than they have. Ships and stations can be replaced and a planet can't. Every colony they hold is on our fleet's patrol routes from now on, whether they've asked or not. They hadn't. They've asked only that their next laboratory go somewhere we already keep ships.\n\nThe yards have orders for the extra hulls."
+ duo_story.24113.desc.taken:0 "The [duo_story_taker.GetName] has taken [duo_story_lost_world.GetName] from the [duo_scholar.GetName]. The [duo_scholar.GetName] took it calmly. Their message spent a line on the loss and a page on an experiment that will have to be started over.\n\nWe've taken it harder than they have. Ships and stations can be replaced and a planet can't. Every colony they hold is on our fleet's patrol routes from now on, whether they want it or not. All they've asked is that their next laboratory go somewhere we already keep ships.\n\nThe yards have orders for the extra hulls."
+ duo_story.24113.desc.destroyed:0 "[duo_story_lost_world.GetName], one of the [duo_scholar.GetName]'s worlds, has been destroyed. The [duo_scholar.GetName] took it calmly. Their message spent a line on the loss and a page on an experiment that will have to be started over.\n\nWe've taken it harder than they have. Ships and stations can be replaced and a planet can't. Every colony they hold is on our fleet's patrol routes from now on, whether they want it or not. All they've asked is that their next laboratory go somewhere we already keep ships.\n\nThe yards have orders for the extra hulls."
  duo_story.24113.a:0 "Patrol all of them."
  # 24 A loss, Industrialist (the Scholar's world), over 300
  duo_story.24114.name:0 "A Planet on Order"
- duo_story.24114.desc.taken:0 "The [duo_scholar.GetName] has lost a world. [duo_story_lost_world.GetName] is in the hands of the [duo_story_taker.GetName].\n\nThey've asked us to send a replacement. They mean a planet.\n\nWe sent back that we don't ship planets. Then the planners had a look at it anyway. There's no way to move one. There are ways to make a dead world fit to live on, though, and we hold plenty of dead worlds. One near their border has been picked out and the machinery is on its way.\n\nIt'll be decades. They've asked us to look into it again, so we've told them it's on order."
- duo_story.24114.desc.destroyed:0 "The [duo_scholar.GetName] has lost a world. [duo_story_lost_world.GetName] has been destroyed.\n\nThey've asked us to send a replacement. They mean a planet.\n\nWe sent back that we don't ship planets. Then the planners had a look at it anyway. There's no way to move one. There are ways to make a dead world fit to live on, though, and we hold plenty of dead worlds. One near their border has been picked out and the machinery is on its way.\n\nIt'll be decades. They've asked us to look into it again, so we've told them it's on order."
- duo_story.24114.a:0 "Tell them to be patient."
+ duo_story.24114.desc.taken:0 "The [duo_scholar.GetName] has lost a world. [duo_story_lost_world.GetName] is in the hands of the [duo_story_taker.GetName].\n\nThey've asked us to send a replacement. They mean a planet.\n\nWe sent back that we don't ship planets. Then the planners had a look at it anyway. There's no way to move one. There are ways to make a dead world fit to live on, though, and we hold plenty of dead worlds. One near their border has been picked out and the machinery is on its way.\n\nIt'll take decades. The [duo_scholar.GetName] wrote back asking us to try again at shipping one, so we've told them theirs is on order."
+ duo_story.24114.desc.destroyed:0 "The [duo_scholar.GetName] has lost a world. [duo_story_lost_world.GetName] has been destroyed.\n\nThey've asked us to send a replacement. They mean a planet.\n\nWe sent back that we don't ship planets. Then the planners had a look at it anyway. There's no way to move one. There are ways to make a dead world fit to live on, though, and we hold plenty of dead worlds. One near their border has been picked out and the machinery is on its way.\n\nIt'll take decades. The [duo_scholar.GetName] wrote back asking us to try again at shipping one, so we've told them theirs is on order."
+ duo_story.24114.a:0 "It'll get there."
  # 24 A loss, Scholar (the Industrialist's world), under 75
  duo_story.24121.name:0 "Room on [Root.Capital.GetName]"
  duo_story.24121.desc.taken:0 "The [duo_industrialist.GetName] has lost the world of [duo_story_lost_world.GetName] to the [duo_story_taker.GetName]. It is the first such loss either of us has suffered.\n\nWe have offered what we can. Our hospitals have room, and quarters have been found on [Root.Capital.GetName] for the families of the mining crews. The [duo_industrialist.GetName] accepted both offers and declined a third, which was a memorial. They said the crews would sooner be given work.\n\nShipments through the Well are somewhat reduced. We have been asked to bear with this for a year or two, and have rearranged our projects to suit."
@@ -527,7 +527,7 @@
  duo_story.24134.name:0 "Down to the Core"
  duo_story.24134.desc.taken:0 "The [duo_story_taker.GetName] has taken [duo_story_lost_world.GetName] from us. We'd had about a fifth of it out.\n\nThat's how the planners count the loss. The mines that were there are the small part. They count the ones that would've been, down through the crust to the core, and it comes to more than everything we've dug since the pact.\n\nThe fleet has its orders and so do the yards. Nothing we hold is to be left that thinly guarded again, and that goes for the rocks with nobody on them. The [duo_scholar.GetName]'s worlds are getting garrisons too. They agreed without much interest."
  duo_story.24134.desc.destroyed:0 "[duo_story_lost_world.GetName] has been destroyed, and we've nothing left there. We'd had about a fifth of it out.\n\nThat's how the planners count the loss. The mines that were there are the small part. They count the ones that would've been, down through the crust to the core, and it comes to more than everything we've dug since the pact.\n\nThe fleet has its orders and so do the yards. Nothing we hold is to be left that thinly guarded again, and that goes for the rocks with nobody on them. The [duo_scholar.GetName]'s worlds are getting garrisons too. They agreed without much interest."
- duo_story.24134.a:0 "Garrison everything."
+ duo_story.24134.a:0 "It won't happen twice."
  # 32 The crisis arrives, Scholar
  duo_story.3210.name:0 "All Other Work Suspended"
  duo_story.3210.desc.prethoryn:0 "The swarm our observatories have tracked beyond the galactic rim has arrived. The Prethoryn, as the intercepted signals name them, strip every living world they reach, and the first of ours could be within their range inside a few years.\n\nAll research not bearing on the defense has been suspended. Our biologists, who have waited a long time for a specimen of anything from outside the galaxy, have been asked to wait a little longer.\n\nOur strategists have calculated the fleet that will be required and passed the figure through the Well. It is a large figure. We have no reason to think it will not be met; nothing we have asked for has ever failed to arrive."
