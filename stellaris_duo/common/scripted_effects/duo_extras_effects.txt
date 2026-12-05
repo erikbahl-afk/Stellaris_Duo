@@ -59,20 +59,41 @@ duo_fill_hoi_seat = {
 			}
 		}
 		else = {
-			create_leader = { class = official species = owner_main_species name = random skill = 1 }
-			last_created_leader = { save_event_target_as = duo_hoi_pick }
+			# The new leader is saved from inside create_leader, not through last_created_leader:
+			# at 2285.5.1 (2026-12-04 soak) the seat call met a leader whose owner had no Head of
+			# Research seat ("Can't assign to Council position that doesn't exist in government"),
+			# so the picked leader was not this country's.
+			create_leader = {
+				class = official species = owner_main_species name = random skill = 1
+				effect = { save_event_target_as = duo_hoi_pick }
+			}
 		}
+		# Seat only a leader this country owns; a fill that cannot happen waits for the next try.
+		save_event_target_as = duo_hoi_country
 		if = {
-			limit = { is_gestalt = yes }
-			event_target:duo_hoi_pick = { set_council_position = councilor_gestalt_cognitive }
+			limit = {
+				exists = event_target:duo_hoi_pick
+				event_target:duo_hoi_pick = { exists = owner owner = { is_same_value = event_target:duo_hoi_country } }
+			}
+			if = {
+				limit = { is_gestalt = yes }
+				event_target:duo_hoi_pick = { set_council_position = councilor_gestalt_cognitive }
+			}
+			else_if = {
+				limit = { is_nomadic = yes }
+				event_target:duo_hoi_pick = { set_council_position = councilor_research_nomadic }
+			}
+			else = { event_target:duo_hoi_pick = { set_council_position = councilor_research } }
 		}
 		else_if = {
-			limit = { is_nomadic = yes }
-			event_target:duo_hoi_pick = { set_council_position = councilor_research_nomadic }
+			limit = { has_global_flag = duo_debug }
+			log = "duo council: Head of Industry fill skipped, no leader of this country to seat"
 		}
-		else = { event_target:duo_hoi_pick = { set_council_position = councilor_research } }
 		if = {
-			limit = { event_target:duo_hoi_pick = { is_councilor = yes } }
+			limit = {
+				exists = event_target:duo_hoi_pick
+				event_target:duo_hoi_pick = { is_councilor = yes }
+			}
 			set_country_flag = duo_hoi_seated_at_pairing
 			if = {
 				limit = { has_global_flag = duo_debug }

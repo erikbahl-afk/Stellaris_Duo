@@ -595,6 +595,35 @@ country_event = {
 				log = "duo test head_of_industry_seated_at_pairing: PASS"
 			}
 			else = { log = "duo test head_of_industry_seated_at_pairing: FAIL" }
+			# The refill seats only this country's own leader (2285 seat-fill error): empty the seat,
+			# fill it again, and check an official of this country holds it.
+			random_owned_leader = {
+				limit = {
+					is_councilor = yes
+					OR = {
+						is_councilor_type = councilor_research
+						is_councilor_type = councilor_research_nomadic
+						is_councilor_type = councilor_gestalt_cognitive
+					}
+				}
+				remove_from_empire_council = yes
+			}
+			duo_fill_hoi_seat = yes
+			if = {
+				limit = {
+					any_owned_leader = {
+						leader_class = official
+						is_councilor = yes
+						OR = {
+							is_councilor_type = councilor_research
+							is_councilor_type = councilor_research_nomadic
+							is_councilor_type = councilor_gestalt_cognitive
+						}
+					}
+				}
+				log = "duo test head_of_industry_refill: PASS"
+			}
+			else = { log = "duo test head_of_industry_refill: FAIL" }
 			create_leader = { class = scientist species = owner_main_species name = random skill = 3 }
 			last_created_leader = { save_global_event_target_as = duo_test_sci }
 			create_leader = { class = official species = owner_main_species name = random skill = 3 }
