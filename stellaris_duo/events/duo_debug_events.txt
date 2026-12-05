@@ -13,6 +13,7 @@ namespace = duo_debug
 #   event duo_debug.10  print the pair's state to game.log
 #   event duo_debug.41  hand over one system with a colony outside the capital system
 #   event duo_debug.44  path-forbidden option test (empties the Scholar's council; throwaway game)
+#   event duo_debug.90  pair-end test (ends the pair; throwaway game)
 # The stand-in for .1 to .5 is an AI empire of the same broad type, the nearest one if possible.
 
 country_event = {
@@ -1854,5 +1855,59 @@ country_event = {
 			log = "duo test nucleotide_leviathan_flags: PASS"
 		}
 		else = { log = "duo test nucleotide_leviathan_flags: FAIL" }
+	}
+}
+
+# duo_debug.90  Pair-end test (console only; it ends the pair, so a throwaway game): the
+# Industrialist gets all three research blocks, the pair is ended, and the checks look at what
+# the survivors keep. A human survivor also gets the duo.13 popup.
+country_event = {
+	id = duo_debug.90
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = duo_active }
+	immediate = {
+		set_global_flag = duo_debug
+		event_target:duo_industrialist = {
+			add_modifier = { modifier = duo_research_block_physics days = -1 }
+			add_modifier = { modifier = duo_research_block_society days = -1 }
+			add_modifier = { modifier = duo_research_block_engineering days = -1 }
+		}
+		duo_pair_end = yes
+		if = {
+			limit = { NOT = { has_global_flag = duo_active } has_global_flag = duo_pair_ended }
+			log = "duo test pair_end_stops_scripts: PASS"
+		}
+		else = { log = "duo test pair_end_stops_scripts: FAIL" }
+		if = {
+			limit = {
+				any_country = {
+					has_country_flag = duo_paired
+					OR = {
+						has_modifier = duo_research_block_physics
+						has_modifier = duo_research_block_society
+						has_modifier = duo_research_block_engineering
+					}
+				}
+			}
+			log = "duo test pair_end_block_cleared: FAIL"
+		}
+		else = { log = "duo test pair_end_block_cleared: PASS" }
+		if = {
+			limit = {
+				any_country = {
+					has_country_flag = duo_paired
+					OR = {
+						has_modifier = duo_trade_line
+						has_modifier = duo_research_line_physics
+						has_modifier = duo_budget_line_energy
+						has_modifier = duo_pool_debt
+						NOT = { has_country_flag = duo_partner_lost }
+					}
+				}
+			}
+			log = "duo test pair_end_lines_cleared: FAIL"
+		}
+		else = { log = "duo test pair_end_lines_cleared: PASS" }
 	}
 }

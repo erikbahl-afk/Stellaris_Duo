@@ -490,6 +490,11 @@ duo_pair_end = {
 		remove_modifier = duo_research_line_physics
 		remove_modifier = duo_research_line_society
 		remove_modifier = duo_research_line_engineering
+		# The daily block stops with duo_active, so a block left on would hold a field at
+		# "Not Our Research" for good.
+		remove_modifier = duo_research_block_physics
+		remove_modifier = duo_research_block_society
+		remove_modifier = duo_research_block_engineering
 		remove_modifier = duo_pool_debt
 		set_country_flag = duo_partner_lost
 		log = "duo pair ended: \\[This.GetName] carries on alone"
