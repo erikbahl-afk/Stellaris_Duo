@@ -14,6 +14,8 @@ namespace = duo_debug
 #   event duo_debug.41  hand over one system with a colony outside the capital system
 #   event duo_debug.44  path-forbidden option test (empties the Scholar's council; throwaway game)
 #   event duo_debug.90  pair-end test (ends the pair; throwaway game)
+#   event duo_debug.91  reverse handover setup (the Industrialist gives; take the decision by hand)
+#   event duo_debug.92  reverse handover checks, two days after the decision
 # The stand-in for .1 to .5 is an AI empire of the same broad type, the nearest one if possible.
 
 country_event = {
@@ -1911,5 +1913,88 @@ country_event = {
 			log = "duo test pair_end_lines_cleared: FAIL"
 		}
 		else = { log = "duo test pair_end_lines_cleared: PASS" }
+	}
+}
+
+# duo_debug.91  Console, after a debug pairing: reverse handover setup (the Industrialist gives).
+# A free system near the Industrialist's capital gets an Industrialist outpost and a colony of 800
+# Industrialist pops plus 300 of the Scholar's species. The player then takes the handover
+# decision on that system by hand (the menu path the self-test skips), waits two days and runs
+# duo_debug.92.
+event = {
+	id = duo_debug.91
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = duo_active }
+	immediate = {
+		set_global_flag = duo_debug
+		event_target:duo_scholar = { owner_main_species = { save_global_event_target_as = duo_test_s_species } }
+		event_target:duo_industrialist = {
+			owner_main_species = { save_global_event_target_as = duo_test_i_species }
+			capital_scope = {
+				solar_system = {
+					closest_system = {
+						min_steps = 1
+						max_steps = 8
+						limit = { duo_debug_sector_free = yes }
+						save_global_event_target_as = duo_test_rh_sys
+					}
+				}
+			}
+		}
+		if = {
+			limit = { exists = event_target:duo_test_rh_sys }
+			event_target:duo_test_rh_sys = {
+				create_starbase = { owner = event_target:duo_industrialist size = starbase_outpost }
+				random_system_planet = {
+					limit = { is_colonizable = yes NOT = { has_modifier = holy_planet } }
+					save_global_event_target_as = duo_test_rh_planet
+					create_colony = { owner = event_target:duo_industrialist species = event_target:duo_test_i_species }
+					create_pop_group = { species = event_target:duo_test_i_species size = 800 }
+					create_pop_group = { species = event_target:duo_test_s_species size = 300 }
+				}
+				log = "duo test reverse_handover: setup in system [This.GetName]; take the handover decision there, wait two days, then event duo_debug.92"
+			}
+		}
+		else = { log = "duo test reverse_handover: SKIPPED (no free system near the Industrialist's capital)" }
+	}
+}
+
+# duo_debug.92  Console, two or more days after the handover decision of duo_debug.91: the system
+# and the colony are the Scholar's, the colony holds one pop (100) of the Scholar's main species
+# and nothing else, and the Industrialist no longer controls any body there.
+event = {
+	id = duo_debug.92
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { exists = event_target:duo_test_rh_planet }
+	immediate = {
+		event_target:duo_test_rh_planet = {
+			export_trigger_value_to_variable = { trigger = count_owned_pop_amount variable = duo_t_rpop }
+			log = "duo test reverse_handover: colony pops now [This.duo_t_rpop]"
+			if = {
+				limit = {
+					exists = owner
+					owner = { is_same_value = event_target:duo_scholar }
+					solar_system = { starbase = { owner = { is_same_value = event_target:duo_scholar } } }
+				}
+				log = "duo test reverse_handover_owner: PASS"
+			}
+			else = { log = "duo test reverse_handover_owner: FAIL" }
+			if = {
+				limit = {
+					check_variable = { which = duo_t_rpop value >= 95 }
+					check_variable = { which = duo_t_rpop value <= 105 }
+					NOT = { any_owned_pop_group = { pop_group_size > 0 NOT = { is_same_species = event_target:duo_test_s_species } } }
+				}
+				log = "duo test reverse_handover_pops: PASS"
+			}
+			else = { log = "duo test reverse_handover_pops: FAIL" }
+			if = {
+				limit = { solar_system = { NOT = { any_system_planet = { exists = controller controller = { is_same_value = event_target:duo_industrialist } } } } }
+				log = "duo test reverse_handover_control: PASS"
+			}
+			else = { log = "duo test reverse_handover_control: FAIL" }
+		}
 	}
 }
