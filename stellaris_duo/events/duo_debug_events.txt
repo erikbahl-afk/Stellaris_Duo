@@ -1524,7 +1524,9 @@ country_event = {
 		event_target:duo_industrialist = { log = "duo test research stock: industrialist after [This.duo_test_soc_i]" }
 		if = {
 			limit = {
-				event_target:duo_industrialist = { check_variable = { which = duo_test_soc_i value < 1 } }
+				# The check runs a day after the forward: an Industrialist with a society option it has
+				# not picked banks that day's output (11.5 for a human machine empire, 2026-12-05).
+				event_target:duo_industrialist = { check_variable = { which = duo_test_soc_i value < 100 } }
 				event_target:duo_scholar = { check_variable = { which = duo_test_soc1 value > 450 } }
 			}
 			log = "duo test research_stock_forwarded: PASS"
