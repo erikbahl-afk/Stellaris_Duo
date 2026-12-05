@@ -1,0 +1,222 @@
+﻿l_english:
+ # Stellaris Duo, story popups. Keys: duo_story.<popup id>.name / .desc / .a
+ # 1 The Pact, Scholar
+ duo_story.112.name:0 "The First Shipments"
+ duo_story.112.desc:0 "Yesterday's pact with the [duo_industrialist.GetName] is already bearing fruit. Several freighters loaded with minerals have come through the wormhole, which now appears on our charts as the Well, and more are reported to be on the way. The [duo_industrialist.GetName] seems to have more than it knows what to do with, and all it asks in return is a full share in whatever we discover.\n\nThe shipments come as a great relief to our scientists. [Root.Capital.GetName] has few deposits worth mining, and over the years many promising projects had to be shelved because the materials to complete them simply could not be found. A committee has been formed to decide which of these should be resumed first."
+ duo_story.112.a:0 "We have work to do."
+ # 1 The Pact, Industrialist
+ duo_story.113.name:0 "The Chute"
+ duo_story.113.desc:0 "Our mines have always produced more than we could use. For as long as our records go back the excess has been left in heaps beside the mines, because nobody could think of anything better to do with it.\n\nThe pact signed yesterday with the [duo_scholar.GetName] gives us somewhere to send it. The first freighters left this morning and went through the wormhole without trouble. The loading crews have named it the Chute.\n\nResearch was never our strength. The [duo_scholar.GetName] has almost nothing in the ground but a great many scientists, so from now on they will do the research for both of us."
+ duo_story.113.a:0 "Send the next load."
+ # 1 The Pact, Scholar, wormhole switched off
+ duo_story.114.name:0 "The First Shipments"
+ duo_story.114.desc:0 "Yesterday's pact with the [duo_industrialist.GetName] is already bearing fruit. Several freighters loaded with minerals have arrived in orbit over [Root.Capital.GetName], and more are reported to be on the way. The [duo_industrialist.GetName] seems to have more than it knows what to do with, and all it asks in return is a full share in whatever we discover.\n\nThe shipments come as a great relief to our scientists. [Root.Capital.GetName] has few deposits worth mining, and over the years many promising projects had to be shelved because the materials to complete them simply could not be found. A committee has been formed to decide which of these should be resumed first."
+ duo_story.114.a:0 "We have work to do."
+ # 1 The Pact, Industrialist, wormhole switched off
+ duo_story.115.name:0 "The Heaps"
+ duo_story.115.desc:0 "Our mines have always produced more than we could use. For as long as our records go back the excess has been left in heaps beside the mines, because nobody could think of anything better to do with it.\n\nThe pact signed yesterday with the [duo_scholar.GetName] gives us somewhere to send it. The first freighters left this morning, loaded to the limit, and the crews are already filling the next ones.\n\nResearch was never our strength. The [duo_scholar.GetName] has almost nothing in the ground but a great many scientists, so from now on they will do the research for both of us."
+ duo_story.115.a:0 "Send the next load."
+ # 21 First contact, Scholar
+ duo_story.2110.name:0 "A Third Party"
+ duo_story.2110.desc:0 "Communications have been established with the [duo_story_alien.GetName]. It is the first empire we have encountered apart from the [duo_industrialist.GetName], and until now it was possible to suppose that the two of us had this part of the galaxy to ourselves.\n\nThe recordings of the first exchange run to several hours, and our linguists have asked for all of them. There is also the question of what these newcomers know that we do not, which our scientists consider the more urgent of the two.\n\nCopies of everything have been sent to the [duo_industrialist.GetName], as the pact requires."
+ duo_story.2110.a:0 "Record everything."
+ # 21 First contact, Industrialist
+ duo_story.2111.name:0 "New Neighbors"
+ duo_story.2111.desc:0 "There's somebody else out here. Communications are open with the [duo_story_alien.GetName], and we're told the first talks went without trouble.\n\nWe know very little about them yet. We don't know how much space they hold or how hard they work it, and we don't know whether they buy or sell. Until we do, the freighters keep to their usual routes.\n\nThe [duo_scholar.GetName] has asked for every recording of their language. They can have them. What we've asked for in return is a map of the newcomers' borders, as soon as there is one."
+ duo_story.2111.a:0 "Find out what they need."
+ # 11 Knowledge 75, Scholar
+ duo_story.1110.name:0 "The Shelved Projects"
+ duo_story.1110.desc:0 "The technologies we hold in common with the [duo_industrialist.GetName] now number seventy-five. Every project that was shelved before the pact for want of materials has been reopened, and most have been completed.\n\nIt is some years since a proposal was last refused on grounds of supply. The review board, which once spent most of its time explaining to researchers why their work could not go ahead, has asked what it is now for. For the present it has been set to deciding the order in which new projects begin.\n\nThere are more of these than we have scientists to staff."
+ duo_story.1110.a:0 "Open the next file."
+ # 11 Knowledge 75, Industrialist
+ duo_story.1111.name:0 "Deeper Shafts"
+ duo_story.1111.desc:0 "We now hold seventy-five technologies in common with the [duo_scholar.GetName]. They send every one, as agreed, whether we've a use for it or not.\n\nA good many we have. The drills go deeper than they did and the smelters waste less, and a freighter carries a good deal more than it did when the pact was signed. Some of the rest we've put aside. There's one about the behavior of light in a vacuum that nobody here has got to the end of.\n\nWe've asked whether they could send more of the first kind. They say it doesn't work like that."
+ duo_story.1111.a:0 "Keep it coming."
+ # 11 Knowledge 150, Scholar
+ duo_story.1120.name:0 "The Supply Office"
+ duo_story.1120.desc:0 "One hundred and fifty technologies are now held in common with the [duo_industrialist.GetName], twice the number of the last count.\n\nIn the course of the year the supply office was closed. It had existed to ration materials between projects, and it had not refused a request in so long that its staff were found to be approving them unread. Researchers now state what a project needs and it arrives. Several of our younger scientists have never known another arrangement, and were surprised to learn there had been one.\n\nThe office's rooms have been given to the astronomers."
+ duo_story.1120.a:0 "One fewer form."
+ # 11 Knowledge 150, Industrialist
+ duo_story.1121.name:0 "The Second Survey"
+ duo_story.1121.desc:0 "A hundred and fifty technologies now, shared with the [duo_scholar.GetName]. We read each one the same way: what does it do for the mines, the smelters or the yards. If the answer is nothing it goes in the archive.\n\nThe last few years have gone well by that measure. We can work asteroids that weren't worth the fuel before, and gas giants we used to fly past. The survey teams have gone back over every system we hold and marked what was missed the first time.\n\nIt was a great deal. We've had to build more freighters to carry it."
+ duo_story.1121.a:0 "Mark them all."
+ # 11 Knowledge 300, Scholar
+ duo_story.1130.name:0 "A Paper on the Well"
+ duo_story.1130.desc:0 "The technologies held in common with the [duo_industrialist.GetName] have passed three hundred. Our archivists report that no one of us could now read the whole of it in a lifetime, and they have stopped trying to keep a single index.\n\nAmong this year's papers is a study of the Well itself. Its authors measured the flow of materials over several decades and found it steady, rising slightly, and unaffected by anything we do at this end. They class it with the tides as a regular feature of the system. The paper was well received."
+ duo_story.1130.a:0 "An interesting result."
+ # 11 Knowledge 300, Industrialist
+ duo_story.1131.name:0 "The Inventory"
+ duo_story.1131.desc:0 "Three hundred technologies are shared with the [duo_scholar.GetName] now. We couldn't tell you what most of them say. We can tell you what they've done: there is nothing left inside our borders that we can't take apart and use, if we choose to.\n\nSo we've made a list. Every asteroid, moon, planet and star we hold is on it, with the tonnage we'd expect from each. It runs to a great many pages. [Root.Capital.GetName] is on it, about a third of the way down, and so is its sun.\n\nWork has started on the first few entries, which are small and a long way from anywhere."
+ duo_story.1131.a:0 "Start at the top."
+ # 11 First repeatable, Scholar, 150 to 300
+ duo_story.11403.name:0 "No Last Page"
+ duo_story.11403.desc:0 "Our scientists have completed a line of research and found, on finishing it, that it could be begun again from the result, and that the second pass would yield as much as the first. They see no reason why the third should not, nor any after it.\n\nThis is the first field we have met that has no end to it. There was some unease at first, since a project is ordinarily judged by its completion. The view now is that the materials will be needed indefinitely, and the [duo_industrialist.GetName] has been informed."
+ duo_story.11403.a:0 "Begin it again."
+ # 11 First repeatable, Scholar, over 300
+ duo_story.11404.name:0 "The Same Question"
+ duo_story.11404.desc:0 "Our scientists have reached a line of research that does not finish. Each result permits the same question to be put again at a finer scale, and each answer is a little better than the one before.\n\nIt has been proposed that all of our work will come to this in time, and that the true size of a field is whatever one is willing to spend on it. Materials have not been a limit within living memory, so the proposal's authors conclude that our fields are of no particular size. Staff have been assigned on that basis."
+ duo_story.11404.a:0 "Ask it again."
+ # 11 First repeatable, Industrialist, 150 to 300
+ duo_story.11413.name:0 "One That Repeats"
+ duo_story.11413.desc:0 "The [duo_scholar.GetName] has sent word of a new kind of technology. It's researched once and gives a small gain, and then it can be researched again for the same gain, and again after that. There's no end to it that anyone has found.\n\nThis one we understood straight away. It's how a mine works. You go down a level, you take what's there, you go down another.\n\nWe've asked them to keep at it. They warn that each round costs more than the last, and we've told them what we tell our own overseers, that it's worth doing for as long as the gain covers the cost."
+ duo_story.11413.a:0 "Run it again."
+ # 11 First repeatable, Industrialist, over 300
+ duo_story.11414.name:0 "Round After Round"
+ duo_story.11414.desc:0 "The [duo_scholar.GetName] has reached research that can be done over and over, each time for a little more: a little more from every mine, a little more from every forge. They treat it as a curiosity.\n\nWe don't. Every round raises output, and the extra output can go straight back into the next round, which raises it again. Our planners have drawn the curve out as far as the page allows and it does not flatten.\n\nWe've sent the [duo_scholar.GetName] the drawing and asked how many of these it can run at once."
+ duo_story.11414.a:0 "Run all of them."
+ # 6 A system given, Scholar gave, under 75
+ duo_story.6101.name:0 "A System Signed Over"
+ duo_story.6101.desc:0 "We have transferred the [duo_story_handover_system.GetName] system to the [duo_industrialist.GetName]. Our surveyors found workable deposits there some time ago, but we have never had the means to do much with them, and the [duo_industrialist.GetName] plainly does.\n\nThe transfer was agreed without difficulty. Whatever comes out of the system goes into the common treasury in any case, so we lose nothing by it except the upkeep of the outpost, which we are glad to be rid of. Our survey records for the system were sent along with it."
+ duo_story.6101.a:0 "It is in better hands."
+ # 6 A system given, Scholar gave, 75 to 150
+ duo_story.6102.name:0 "One Less to Administer"
+ duo_story.6102.desc:0 "The [duo_story_handover_system.GetName] system now belongs to the [duo_industrialist.GetName]. The request came from their side, and when it was considered here nobody could recall what we had been doing with the place.\n\nThere is an outpost, and the survey lists a number of deposits. The astronomers asked to keep the use of an observing post there, which was written into the terms. Beyond that no department raised an objection, and several were unaware the system was ours."
+ duo_story.6102.a:0 "They will find a use for it."
+ # 6 A system given, Scholar gave, 150 to 300
+ duo_story.6103.name:0 "A Matter of Borders"
+ duo_story.6103.desc:0 "The [duo_story_handover_system.GetName] system has passed to the [duo_industrialist.GetName]. We are told that this is useful to them, and we have no reason to doubt it.\n\nThe matter took longer than it should have, because the request reached our cartographers first and they could not at once establish that the system was ours to give. It is not one we visit. The charts in everyday use here mark laboratories and observatories, and [duo_story_handover_system.GetName] has neither, so it had dropped off them some years ago.\n\nIt has now been removed from the full charts as well."
+ duo_story.6103.a:0 "Noted."
+ # 6 A system given, Scholar gave, over 300
+ duo_story.6104.name:0 "A Signature Requested"
+ duo_story.6104.desc:0 "The [duo_industrialist.GetName] asked us to sign over a system called [duo_story_handover_system.GetName], and we have done so.\n\nIt took our archivists a little time to find it. The system has no laboratory, and nothing has been published from there. The [duo_industrialist.GetName] appears to want it for what is in the ground, a consideration that had not occurred to anyone here and that we found rather touching. They are welcome to as many such systems as they like, and we have told them they need not ask each time."
+ duo_story.6104.a:0 "Sign it."
+ # 6 A system given, Industrialist received, under 75
+ duo_story.6111.name:0 "New Ground"
+ duo_story.6111.desc:0 "The [duo_scholar.GetName] has handed us the [duo_story_handover_system.GetName] system. They'd surveyed it and found ore, and then left it alone, because they haven't the crews or the equipment to work it.\n\nWe have both. A construction ship is on its way and the first mining station should be up within the year. Their survey was thorough, which saved us doing our own. It says the best of the ore is on the outer bodies."
+ duo_story.6111.a:0 "Get the stations built."
+ # 6 A system given, Industrialist received, 75 to 150
+ duo_story.6112.name:0 "Signed Over"
+ duo_story.6112.desc:0 "[duo_story_handover_system.GetName] is ours as of the handover. We asked the [duo_scholar.GetName] for it. They'd held the system for years and built one outpost.\n\nOur teams have been through it since. There's more there than the [duo_scholar.GetName]'s survey showed, mostly in places they hadn't thought worth a look. We've stations planned for all of it, and the outpost will be kept as it is until there's time to build something larger.\n\nWe've sent the [duo_scholar.GetName] a note of thanks and a list of four other systems."
+ duo_story.6112.a:0 "Ask for the next one."
+ # 6 A system given, Industrialist received, 150 to 300
+ duo_story.6113.name:0 "Unused Stock"
+ duo_story.6113.desc:0 "The [duo_scholar.GetName] has signed the [duo_story_handover_system.GetName] system over to us. They weren't using it. They don't use most of what they hold: they put a laboratory on the one world that interests them and leave the rest of the system as they found it.\n\nWe've stopped being surprised by this. [duo_story_handover_system.GetName] goes onto the schedule with everything else. Stations first, then we'll see what the planets are good for once the easy tonnage is out.\n\nThere are a good many more systems like it on their side of the border."
+ duo_story.6113.a:0 "Put it on the schedule."
+ # 6 A system given, Industrialist received, over 300
+ duo_story.6114.name:0 "Added to the Inventory"
+ duo_story.6114.desc:0 "The [duo_story_handover_system.GetName] system has come over from the [duo_scholar.GetName] and been added to the inventory. Its planets, its moons, its belts and its star each have a line now.\n\nThe estimate for the whole system is done already. The belts go first, then the moons. The planets will take longer. Nobody's put a date against the star, but there's a figure next to it like everything else.\n\nThe [duo_scholar.GetName] told us we needn't ask in future. We've taken them at their word and sent the papers for the next six."
+ duo_story.6114.a:0 "Send the papers."
+ # 6 A system given, Scholar received, under 75
+ duo_story.6121.name:0 "An Unexpected Transfer"
+ duo_story.6121.desc:0 "The [duo_industrialist.GetName] has transferred the [duo_story_handover_system.GetName] system to us. Its message says only that the system holds little worth mining and that we might find something there to study.\n\nWe believe we shall. A survey ship has been sent, and the first readings suggest that at least one of the planets merits a permanent station. It is the first territory we have gained since the pact that we did not have to claim ourselves, and our scientists have taken it as a sign that the [duo_industrialist.GetName] understands what we are for."
+ duo_story.6121.a:0 "We will put it to use."
+ # 6 A system given, Scholar received, 75 to 150
+ duo_story.6122.name:0 "Room for a Laboratory"
+ duo_story.6122.desc:0 "We have received the [duo_story_handover_system.GetName] system from the [duo_industrialist.GetName]. Their crews had finished with it, by which they mean that the deposits worth the trouble are gone, and they asked whether we had any use for what is left.\n\nWe have. What is left includes the planets themselves, and at least two phenomena that the [duo_industrialist.GetName]'s own reports describe as obstructions to navigation. Three institutes have applied for the site. We expect to have a laboratory in orbit before the applications are settled."
+ duo_story.6122.a:0 "Begin with the obstructions."
+ # 6 A system given, Scholar received, 150 to 300
+ duo_story.6123.name:0 "Another Site"
+ duo_story.6123.desc:0 "The [duo_story_handover_system.GetName] system has come to us from the [duo_industrialist.GetName], the latest of several. The reason for the transfer was given in the covering message, but it concerned tonnage and nobody here read to the end of it.\n\nOur interest is in the system's star, which is of a kind we have wanted a closer look at for some time. An observatory has been approved. The materials for it were requested in the usual way and are expected to arrive, as they do, before the staff have been chosen."
+ duo_story.6123.a:0 "Approve the observatory."
+ # 6 A system given, Scholar received, over 300
+ duo_story.6124.name:0 "A New Field Station"
+ duo_story.6124.desc:0 "A system named [duo_story_handover_system.GetName] has been added to our charts. We understand that it was the [duo_industrialist.GetName]'s and is now ours.\n\nNobody recalls asking for it, though it is possible that somebody did. Systems do arrive from time to time, much as materials do, and we have found it best to put them to use without inquiring too closely. [duo_story_handover_system.GetName] has been assigned to the department with the longest waiting list. It reports that a station was already in orbit when its staff arrived, fully supplied."
+ duo_story.6124.a:0 "Assign it."
+ # 6 A system given, Industrialist gave, under 75
+ duo_story.6131.name:0 "No Use to Us"
+ duo_story.6131.desc:0 "We've handed the [duo_story_handover_system.GetName] system to the [duo_scholar.GetName]. There's little in it worth the fuel to haul out, and we've got richer ground closer to home.\n\nThe [duo_scholar.GetName] wanted it anyway. Their survey ships had been asking leave to cross it for months, on account of something one of the planets does that we never got to the bottom of. Better it's theirs. They'll study it, and whatever they learn comes to us under the pact."
+ duo_story.6131.a:0 "Let them have a look."
+ # 6 A system given, Industrialist gave, 75 to 150
+ duo_story.6132.name:0 "Worked Out"
+ duo_story.6132.desc:0 "[duo_story_handover_system.GetName] has gone to the [duo_scholar.GetName]. We'd had the best of the ore out of it and what's left wouldn't pay for the stations.\n\nThey were pleased to get it, which we've given up trying to understand. They've already sent a science ship. The way it works with them is that a system we've finished with turns into two or three technologies a few years on, and those go into the mines somewhere else. So nothing's wasted."
+ duo_story.6132.a:0 "Send them the charts."
+ # 6 A system given, Industrialist gave, 150 to 300
+ duo_story.6133.name:0 "A Trade of Sorts"
+ duo_story.6133.desc:0 "We've signed the [duo_story_handover_system.GetName] system over to the [duo_scholar.GetName]. It was costing more in upkeep than it gave in ore.\n\nBy our count that made it a loss. In the [duo_scholar.GetName]'s hands it'll be a laboratory, and laboratories are where the better drills come from. We don't follow how. We've counted, though, and a system given to the [duo_scholar.GetName] pays back more over twenty years than the same system left empty.\n\nSo we've been through the list for others of the kind."
+ duo_story.6133.a:0 "Find them another."
+ # 6 A system given, Industrialist gave, over 300
+ duo_story.6134.name:0 "Lent Out"
+ duo_story.6134.desc:0 "The [duo_story_handover_system.GetName] system has been passed to the [duo_scholar.GetName] for research. We'd taken what could be reached easily. The rest wants methods we don't have yet.\n\nThat's the reason for the transfer. The [duo_scholar.GetName] will sit on the system for a few decades and study it, and at the end of that there'll be a way of getting at what's left. Then we'll ask for it back.\n\nThey've never said no. It's marked on the inventory as stock held elsewhere."
+ duo_story.6134.a:0 "Mark it as lent."
+ # 8 Shared debt, Scholar, under 75
+ duo_story.8101.name:0 "A Deficit"
+ duo_story.8101.desc:0 "The treasury we share with the [duo_industrialist.GetName] is in deficit for the first time. The accounts show that, taken together, the two of us spent more in the past months than we brought in.\n\nWe do not yet know which side is chiefly responsible, and it may well be ours, since several of the reopened projects have proved costlier than their estimates. We have written to the [duo_industrialist.GetName] proposing that each side review its spending, and we have begun our own review without waiting for a reply."
+ duo_story.8101.a:0 "We will find the savings."
+ # 8 Shared debt, Scholar, 75 to 150
+ duo_story.8102.name:0 "Below Zero"
+ duo_story.8102.desc:0 "We are informed that the common treasury has fallen into deficit. This has not happened before, and it took some inquiry to establish what follows from it.\n\nWhat follows, it appears, is a penalty on both of us until the balance is restored. Our project directors were asked to name work that could be postponed. Each named a project belonging to another director. The [duo_industrialist.GetName] has been asked whether the shortfall could be made up from its side instead, since production is its part of the arrangement."
+ duo_story.8102.a:0 "Ask them to produce more."
+ # 8 Shared debt, Scholar, 150 to 300
+ duo_story.8103.name:0 "A Negative Balance"
+ duo_story.8103.desc:0 "The common treasury shows a negative balance. Our mathematicians find nothing remarkable in this, a quantity below zero being as well defined as one above it, but the [duo_industrialist.GetName] has written twice in some agitation and we gather that the matter is practical.\n\nWe have looked into what we might do. Our expenditures are research, and research cannot be reduced without reducing its results, to which the [duo_industrialist.GetName] is entitled in full under the pact. We have explained this in our reply and wished them success."
+ duo_story.8103.a:0 "Reply politely."
+ # 8 Shared debt, Scholar, over 300
+ duo_story.8104.name:0 "A Notice from the Treasury"
+ duo_story.8104.desc:0 "A notice has arrived stating that the treasury is in deficit. It was passed between several departments before reaching one that knew we had a treasury, or rather a share in one.\n\nAs far as we can determine, a deficit is a condition in which requests exceed what is available. This has never been observed here and we are not certain that it can occur. The notice has been referred to the theoreticians. In the meantime requests are being submitted as usual."
+ duo_story.8104.a:0 "Refer it onward."
+ # 8 Shared debt, Industrialist, under 75
+ duo_story.8111.name:0 "In the Red"
+ duo_story.8111.desc:0 "The treasury we share with the [duo_scholar.GetName] has gone into the red. First time since the pact.\n\nWe've been through the figures. Some of it is ours. We laid down more stations this year than the mines could pay for yet. Some of it is theirs, since research costs, and they've a lot of it going. Nobody's cheated anybody.\n\nThe fix on our side is to hold new building until the stations we have are earning. We've told the [duo_scholar.GetName] as much and asked what they can hold back."
+ duo_story.8111.a:0 "Hold the new building."
+ # 8 Shared debt, Industrialist, 75 to 150
+ duo_story.8112.name:0 "Short"
+ duo_story.8112.desc:0 "The shared treasury is short, and both of us pay for that until it's made good.\n\nThe [duo_scholar.GetName] has written to ask if we could produce more. As it happens that was our plan. Cutting back doesn't dig anything, and a debt is paid quickest by having more to sell. We've put more crews into the mines and taken them off the building sites to do it.\n\nWe've also asked the [duo_scholar.GetName] what it is they spend so much on. The reply ran to forty pages."
+ duo_story.8112.a:0 "Dig our way out."
+ # 8 Shared debt, Industrialist, 150 to 300
+ duo_story.8113.name:0 "A Dip"
+ duo_story.8113.desc:0 "The treasury's below zero. We've had the notice and so has the [duo_scholar.GetName], who answered that research can't be cut and wished us luck.\n\nWe weren't going to ask them to cut it. Research is where the yields come from. The shortfall is a matter of timing. We've built ahead of what the mines bring in, and the mines will catch up as they always have. The answer is more mines, sooner.\n\nThe building goes on. If anything it should go faster."
+ duo_story.8113.a:0 "Build through it."
+ # 8 Shared debt, Industrialist, over 300
+ duo_story.8114.name:0 "The Shortfall"
+ duo_story.8114.desc:0 "The treasury shows a shortfall. Our planners don't count it as one. Everything in the red is already in the ground somewhere on the inventory, waiting for a station to be put on it, and all the notice tells us is that we've been slow.\n\nSo the order's gone out to bring forward the next forty entries on the list. That costs a good deal to start, which will put the treasury deeper in the red for a while. The planners have allowed for it.\n\nThe [duo_scholar.GetName] hasn't noticed anything, as far as we can tell."
+ duo_story.8114.a:0 "Bring the list forward."
+ # 22 First war together, Scholar, under 75
+ duo_story.22101.name:0 "At War"
+ duo_story.22101.desc:0 "We are at war with the [duo_story_enemy.GetName], and the [duo_industrialist.GetName] is at war alongside us. Whatever was intended when the pact was signed, it has become a military alliance in fact.\n\nOur own fleet is small, and it would be foolish to pretend otherwise. What we can contribute is the design of the ships, and our engineers have been reassigned accordingly. The [duo_industrialist.GetName] has undertaken to build whatever we draw. The first set of plans went through the Well soon after the declaration."
+ duo_story.22101.a:0 "Draw them something better."
+ # 22 First war together, Scholar, 75 to 150
+ duo_story.22102.name:0 "A Proper Trial"
+ duo_story.22102.desc:0 "War has begun with the [duo_story_enemy.GetName]. The [duo_industrialist.GetName] is fighting it with us, as we should have expected and are nonetheless glad to see.\n\nOur weapons laboratories have waited some time for a proper trial of their work, and there is a certain eagerness here that we have had to discourage. Observers have been attached to the fleet to record how each system performs. The [duo_industrialist.GetName] asked that the observers stay out of the way of the gun crews, which we thought reasonable."
+ duo_story.22102.a:0 "Send the observers."
+ # 22 First war together, Scholar, 150 to 300
+ duo_story.22103.name:0 "Hostilities"
+ duo_story.22103.desc:0 "We find ourselves at war with the [duo_story_enemy.GetName]. The [duo_industrialist.GetName] is engaged as well, and seems to have the conduct of it in hand.\n\nOur part has been to supply designs. The latest of these calls for a class of ship rather larger than anything now in service, in numbers our strategists arrived at by calculation. We did not inquire whether such numbers can be built. The [duo_industrialist.GetName] did not raise the point either. It replied with a delivery date."
+ duo_story.22103.a:0 "Send the next design."
+ # 22 First war together, Scholar, over 300
+ duo_story.22104.name:0 "A Distant War"
+ duo_story.22104.desc:0 "It is reported that we are at war with the [duo_story_enemy.GetName]. The fighting is some way off, and we know of it chiefly from the [duo_industrialist.GetName]'s dispatches, which are frequent and full of figures.\n\nOur scientists have taken an interest in the enemy's drive signatures, and a proposal has gone forward to have several of their ships captured intact for study. We put this to the [duo_industrialist.GetName] as we would a request for materials. They answered that it would be attended to, and asked how many."
+ duo_story.22104.a:0 "As many as convenient."
+ # 22 First war together, Industrialist, under 75
+ duo_story.22111.name:0 "War Footing"
+ duo_story.22111.desc:0 "We're at war with the [duo_story_enemy.GetName]. The [duo_scholar.GetName] is in it with us.\n\nThey can't fight much. Their fleet is a few science ships and whatever escorts they've managed. What they can do is design, and their first plans have come through the Chute already. The ships are better than ours, we'll say that plainly.\n\nSo they draw and we build. The yards have gone to double shifts, and the alloys we'd set aside for stations are going into hulls instead."
+ duo_story.22111.a:0 "Build what they draw."
+ # 22 First war together, Industrialist, 75 to 150
+ duo_story.22112.name:0 "Alloys for the Fleet"
+ duo_story.22112.desc:0 "The war with the [duo_story_enemy.GetName] has started, and the [duo_scholar.GetName] stands with us in it.\n\nWar eats alloys. Every hull lost is metal we mined and smelted, gone in an afternoon. We've raised the foundry quotas to cover it and opened new workings to feed the foundries.\n\nThe [duo_scholar.GetName] has put observers aboard our ships to see how their weapons do. They take notes through the fighting. The gun crews have got used to them."
+ duo_story.22112.a:0 "Raise the quotas."
+ # 22 First war together, Industrialist, 150 to 300
+ duo_story.22113.name:0 "Replacement Rate"
+ duo_story.22113.desc:0 "We are at war with the [duo_story_enemy.GetName], alongside the [duo_scholar.GetName].\n\nOur planners have worked out what it comes to. The enemy can destroy so many ships a month. We can build more than that, and the gap widens every month the war goes on, because the new foundries opened for it stay open. On those terms it can't be lost. It can only take a while.\n\nThe [duo_scholar.GetName] has sent a design for something enormous. We've given them a date."
+ duo_story.22113.a:0 "Out-build them."
+ # 22 First war together, Industrialist, over 300
+ duo_story.22114.name:0 "Enemy Ground"
+ duo_story.22114.desc:0 "War with the [duo_story_enemy.GetName]. The [duo_scholar.GetName] is in it too, though you wouldn't know it from their messages, which are mostly requests.\n\nThe fleet will see to the fighting. What the planners have been given is the enemy's space. Every system the [duo_story_enemy.GetName] holds has been surveyed from long range and entered on the inventory in a separate column, with their stations counted as scrap.\n\nThe [duo_scholar.GetName] wants some of their ships taken whole. We've added those to the column as well."
+ duo_story.22114.a:0 "Add them to the column."
+ # 32 The crisis arrives, Scholar
+ duo_story.3210.name:0 "All Other Work Suspended"
+ duo_story.3210.desc.prethoryn:0 "The swarm our observatories have tracked beyond the galactic rim has arrived. The Prethoryn, as the intercepted signals name them, strip every living world they reach, and the first of ours could be within their range inside a few years.\n\nAll research not bearing on the defense has been suspended. Our biologists, who have waited a long time for a specimen of anything from outside the galaxy, have been asked to wait a little longer.\n\nOur strategists have calculated the fleet that will be required and passed the figure through the Well. It is a large figure. We have no reason to think it will not be met; nothing we have asked for has ever failed to arrive."
+ duo_story.3210.desc.unbidden:0 "A tear has opened in space and something is coming through it. The intruders are not made of matter as we understand it, they do not answer hails, and every system near the breach has gone silent.\n\nAll research not bearing on the defense has been suspended. An exception has been made for the physicists, who point out that the breach is the only one of its kind and may not stay open.\n\nOur strategists have calculated the fleet that will be required and passed the figure through the Well. It is a large figure. We have no reason to think it will not be met; nothing we have asked for has ever failed to arrive."
+ duo_story.3210.desc.contingency:0 "Machines older than any living empire have woken on several worlds at once and begun the methodical destruction of everything that thinks. Their broadcasts call this a sterilization. We are evidently among the things to be sterilized.\n\nAll research not bearing on the defense has been suspended. Our engineers have been set to studying the signal the machines broadcast, since it appears to be the means by which they are directed.\n\nOur strategists have calculated the fleet that will be required and passed the figure through the Well. It is a large figure. We have no reason to think it will not be met; nothing we have asked for has ever failed to arrive."
+ duo_story.3210.desc.cetana:0 "A machine intelligence that calls itself Cetana has entered the galaxy at the head of a fleet. It has told every empire, ours included, that it means to bring suffering to an end, and its ships have started on the nearest systems.\n\nAll research not bearing on the defense has been suspended. Our philosophers asked to be allowed to continue, on the grounds that Cetana's argument ought to be answered as well as resisted. They were refused.\n\nOur strategists have calculated the fleet that will be required and passed the figure through the Well. It is a large figure. We have no reason to think it will not be met; nothing we have asked for has ever failed to arrive."
+ duo_story.3210.a:0 "The work will keep."
+ # 32 The crisis arrives, Industrialist
+ duo_story.3211.name:0 "Every Yard"
+ duo_story.3211.desc.prethoryn:0 "A swarm has come in from outside the galaxy. The Prethoryn eat worlds down to the rock, and they're heading inward.\n\nEvery yard we have is on warships as of now. The [duo_scholar.GetName] has sent a figure for the fleet it thinks is needed. We'd already passed it, so we've doubled it.\n\nOne thing has been noted for later. The worlds the swarm has finished with are bare rock with nothing living on them, and nobody will object to what's done with those."
+ duo_story.3211.desc.unbidden:0 "Something has torn a hole in space and is coming through it. The intruders aren't made of anything we can weigh, and they've burned out every system near the breach.\n\nEvery yard we have is on warships as of now. The [duo_scholar.GetName] has sent a figure for the fleet it thinks is needed. We'd already passed it, so we've doubled it.\n\nOur salvage crews have been out to the first wrecks. They say the hulls are mostly energy and fall apart into nothing, so this is one enemy that won't be worth picking over."
+ duo_story.3211.desc.contingency:0 "Old machines have switched on across the galaxy and started killing everything that thinks. They call it sterilization.\n\nEvery yard we have is on warships as of now. The [duo_scholar.GetName] has sent a figure for the fleet it thinks is needed. We'd already passed it, so we've doubled it.\n\nThe machines build fast. Our overseers have watched their factory worlds from a distance and say the output is better than ours, ton for ton. When this is over we want one of those worlds intact."
+ duo_story.3211.desc.cetana:0 "A machine calling itself Cetana has brought a fleet into the galaxy. It says it's here to end suffering. Its ships have started on the nearest systems.\n\nEvery yard we have is on warships as of now. The [duo_scholar.GetName] has sent a figure for the fleet it thinks is needed. We'd already passed it, so we've doubled it.\n\nWe've had a look at those ships. They're well made and there are a great many of them, and all of that metal was dug out of somewhere. We'd like to know where."
+ duo_story.3211.a:0 "Build."
+ # 33 The crisis defeated, Scholar
+ duo_story.3310.name:0 "Work Resumes"
+ duo_story.3310.desc.prethoryn:0 "The last of the Prethoryn swarm has been destroyed. Reports from every front agree that nothing of it remains alive in the galaxy.\n\nThe suspended projects have been reopened, in the order in which they were closed. Some of our scientists have had difficulty picking up where they left off, and a few have asked to study the remains instead, which has been allowed.\n\nWe are told that the war cost a great deal. The [duo_industrialist.GetName] has sent us a full account of the ships and materials lost, with totals, and it has been filed. The shipments through the Well were not interrupted at any point, so we have taken it that the losses were made good."
+ duo_story.3310.desc.unbidden:0 "The breach has been closed and the last of the intruders destroyed. Our instruments find no trace of the tear they came through.\n\nThe suspended projects have been reopened, in the order in which they were closed. Some of our scientists have had difficulty picking up where they left off, and a few have asked to study the site of the breach instead, which has been allowed.\n\nWe are told that the war cost a great deal. The [duo_industrialist.GetName] has sent us a full account of the ships and materials lost, with totals, and it has been filed. The shipments through the Well were not interrupted at any point, so we have taken it that the losses were made good."
+ duo_story.3310.desc.contingency:0 "The last of the ancient machines has been silenced, and the signal that directed them has stopped.\n\nThe suspended projects have been reopened, in the order in which they were closed. Some of our scientists have had difficulty picking up where they left off, and a few have asked to study the wreckage instead, which has been allowed.\n\nWe are told that the war cost a great deal. The [duo_industrialist.GetName] has sent us a full account of the ships and materials lost, with totals, and it has been filed. The shipments through the Well were not interrupted at any point, so we have taken it that the losses were made good."
+ duo_story.3310.desc.cetana:0 "Cetana has been destroyed, and what is left of its fleet is adrift without direction.\n\nThe suspended projects have been reopened, in the order in which they were closed. Some of our scientists have had difficulty picking up where they left off, and a few have asked to study the wreckage instead, which has been allowed.\n\nWe are told that the war cost a great deal. The [duo_industrialist.GetName] has sent us a full account of the ships and materials lost, with totals, and it has been filed. The shipments through the Well were not interrupted at any point, so we have taken it that the losses were made good."
+ duo_story.3310.a:0 "Where were we?"
+ # 33 The crisis defeated, Industrialist
+ duo_story.3311.name:0 "After the War"
+ duo_story.3311.desc.prethoryn:0 "The Prethoryn are finished. The last of the swarm was burned out and nothing's moving where it was.\n\nWe built more warships for this than in all the years before it, and we lost most of them. The yards that built them are still there. So are the new mines that fed the yards, and the crews that worked them.\n\nThere was talk of closing some of it down now there's no enemy to build for. That's been dropped. A yard can build other things, and we've started on a list of them. The wrecks are being brought in for the metal."
+ duo_story.3311.desc.unbidden:0 "The breach is shut. Nothing else is coming through, and what came through is gone.\n\nWe built more warships for this than in all the years before it, and we lost most of them. The yards that built them are still there. So are the new mines that fed the yards, and the crews that worked them.\n\nThere was talk of closing some of it down now there's no enemy to build for. That's been dropped. A yard can build other things, and we've started on a list of them. The wrecks are being brought in for the metal."
+ duo_story.3311.desc.contingency:0 "The old machines have stopped. Their signal's dead and their worlds have gone quiet.\n\nWe built more warships for this than in all the years before it, and we lost most of them. The yards that built them are still there. So are the new mines that fed the yards, and the crews that worked them.\n\nThere was talk of closing some of it down now there's no enemy to build for. That's been dropped. A yard can build other things, and we've started on a list of them. The wrecks are being brought in for the metal."
+ duo_story.3311.desc.cetana:0 "Cetana is gone. Its fleet is drifting with nothing to tell it what to do.\n\nWe built more warships for this than in all the years before it, and we lost most of them. The yards that built them are still there. So are the new mines that fed the yards, and the crews that worked them.\n\nThere was talk of closing some of it down now there's no enemy to build for. That's been dropped. A yard can build other things, and we've started on a list of them. The wrecks are being brought in for the metal."
+ duo_story.3311.a:0 "Keep the yards open."
