@@ -605,4 +605,5 @@ duo_q_clear = {
 	remove_country_flag = duo_q_tech_zro_launcher
 	set_variable = { which = duo_q_count value = 0 }
 	set_variable = { which = duo_q_rep value = 0 }
+	remove_country_flag = duo_q_report_open
 }

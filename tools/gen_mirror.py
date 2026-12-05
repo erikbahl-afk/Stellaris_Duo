@@ -319,8 +319,11 @@ def report_files(rows, techs):
            'duo_q_clear = {']
     for k in keys:
         eff.append('	remove_country_flag = duo_q_%s' % k)
+    # duo_q_report_open: set when the popup fires, so no second report stacks on an unanswered one
+    # (M1, 2026-12-05: a player away for a year found five reports, each listing the same techs).
     eff += ['	set_variable = { which = duo_q_count value = 0 }',
-            '	set_variable = { which = duo_q_rep value = 0 }', '}', '']
+            '	set_variable = { which = duo_q_rep value = 0 }',
+            '	remove_country_flag = duo_q_report_open', '}', '']
     loc = ['l_english:']
     for k in keys:
         # The game puts each success_text on its own line; "•" is not in the font (shown as "?").

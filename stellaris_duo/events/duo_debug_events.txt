@@ -1445,6 +1445,15 @@ country_event = {
 				}
 				else = { log = "duo test report_ai_cleared: FAIL" }
 			}
+			# A human's report stays marked open until answered, so the next one does not stack.
+			if = {
+				limit = { is_ai = no }
+				if = {
+					limit = { has_country_flag = duo_q_report_open }
+					log = "duo test report_open_marked: PASS"
+				}
+				else = { log = "duo test report_open_marked: FAIL" }
+			}
 		}
 		event_target:duo_industrialist = {
 			export_trigger_value_to_variable = { trigger = num_repeatable_techs variable = duo_test_rep1 }
