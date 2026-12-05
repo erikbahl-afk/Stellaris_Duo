@@ -35,5 +35,5 @@
  duo_budget_line_biomass_desc:0 "Net Biomass income of our partner, paid into the shared treasury through us."
  mod_country_base_minor_artifacts_produces_add:0 "Minor Artifacts per Month"
  mod_country_base_biomass_produces_add:0 "Biomass per Month"
- duo_trade_line:0 "Duo: Trade Handled by the Scholar"
- duo_trade_line_desc:0 "The Industrialist's trade goes to the Scholar each month and is converted once, at the Scholar's trade policy."
+ duo_trade_line:0 "Duo: Old Trade Line"
+ duo_trade_line_desc:0 "Left over from an earlier version of Stellaris Duo, in which the Scholar handled all trade. It is removed at the next monthly update."

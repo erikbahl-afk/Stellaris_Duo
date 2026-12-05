@@ -48,6 +48,18 @@ duo_bind_pair = {
 		set_variable = { which = duo_line_society value = 0 }
 		set_variable = { which = duo_line_engineering value = 0 }
 	}
+	# TESTPLAN A6: borders open and intel between the pair.
+	duo_partner_access = yes
+	# TESTPLAN A4: the quarterly report counters exist from the start (an unset variable prints
+	# as blank and logs "Unknown property" in the report text).
+	event_target:duo_scholar = {
+		set_variable = { which = duo_q_count value = 0 }
+		set_variable = { which = duo_q_rep value = 0 }
+	}
+	event_target:duo_industrialist = {
+		set_variable = { which = duo_q_count value = 0 }
+		set_variable = { which = duo_q_rep value = 0 }
+	}
 	event_target:duo_scholar = {
 		duo_read_switches = yes
 		set_country_flag = duo_paired
@@ -69,22 +81,13 @@ duo_bind_pair = {
 			limit = { check_variable = { which = duo_sw_pool value = 1 } }
 			duo_pool_init_all = yes
 			event_target:duo_industrialist = { duo_pool_init_all = yes }
-			if = {
-				limit = { check_variable = { which = duo_sw_trade_forwarding value = 1 } }
-				event_target:duo_industrialist = {
-					if = {
-						limit = { has_global_flag = duo_debug }
-						export_resource_income_to_variable = { resource = trade variable = duo_dbg_ti }
-						export_resource_produce_to_variable = { resource = trade variable = duo_dbg_tp }
-						export_resource_income_to_variable = { resource = energy variable = duo_dbg_ei }
-						log = "duo trade at pairing, before the conversion change: industrialist income \\[This.duo_dbg_ti] produced \\[This.duo_dbg_tp] energy income \\[This.duo_dbg_ei]"
-					}
-					set_trade_conversions = { trade = 1 }
-				}
-			}
 			country_event = { id = duo.40 }
 		}
 	}
+	# Trade is free in both roles: each empire keeps its own trade policy (decided by the user
+	# 2026-12-04). The flag marks a pair that never had the old trade forwarding.
+	event_target:duo_scholar = { set_country_flag = duo_trade_free }
+	event_target:duo_industrialist = { set_country_flag = duo_trade_free }
 	# Step 3: the day-1 setup (re-tool, wormhole, free pact), from an event for the nesting limit.
 	event_target:duo_scholar = { country_event = { id = duo.50 } }
 	event_target:duo_industrialist = { country_event = { id = duo.3 } }
@@ -200,7 +203,6 @@ duo_read_switches = {
 	set_variable = { which = duo_sw_debug value = @duo_switch_debug }
 	set_variable = { which = duo_sw_pool value = @duo_switch_pool }
 	set_variable = { which = duo_sw_budget_line value = @duo_switch_budget_line }
-	set_variable = { which = duo_sw_trade_forwarding value = @duo_switch_trade_forwarding }
 	set_variable = { which = duo_sw_audit value = @duo_switch_audit }
 	set_variable = { which = duo_sw_retool value = @duo_switch_retool }
 	set_variable = { which = duo_sw_wormhole value = @duo_switch_wormhole }

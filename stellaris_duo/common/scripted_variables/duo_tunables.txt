@@ -31,11 +31,11 @@
 
 # Shared treasury (step 2). The pool keeps both stockpiles equal with a daily sync; the
 # budget line pays each empire its partner's net income, so both top bars show the joint
-# net. Trade forwarding moves the Industrialist's trade to the Scholar, whose policy converts
-# it once. The budget line and trade forwarding need the pool.
+# net. Trade has no budget line: each empire converts its own trade at its own policy, and a
+# line would convert the partner's trade a second time; the ledger alone shares the stockpile.
+# The budget line needs the pool.
 @duo_switch_pool = 1
 @duo_switch_budget_line = 1
-@duo_switch_trade_forwarding = 1
 # Ledger auditor (exit criteria): a second calculation of the pool, checked daily; a mismatch
 # goes to game.log as a "duo audit" line. Needs the pool.
 @duo_switch_audit = 1
@@ -64,9 +64,32 @@
 # Industrialist's role jobs per level of the councilor, the same rate as Head of Research's
 # research speed (0.02 per level, common/governments/councilors/00_councilors.txt).
 @duo_head_of_industry = 0.02
+# Head of Industry tiers (the user, 2026-12-04): at councilor level 4, 8 and 10 the Industrialist
+# may build more Dyson Swarms and Arc Furnaces and builds megastructures faster and cheaper.
+# Limits are totals (level 8 gives +3, not +4); 999 means unlimited. 0 turns the tiers off.
+@duo_switch_hoi_tiers = 1
+@duo_hoi_t4_limit = 1
+@duo_hoi_t4_speed = 0.10
+@duo_hoi_t8_limit = 3
+@duo_hoi_t8_speed = 0.25
+@duo_hoi_t8_upkeep = -0.10
+@duo_hoi_t10_limit = 999
+@duo_hoi_t10_speed = 0.50
+@duo_hoi_t10_upkeep = -0.25
 # Modifier copy: each month, an event modifier on a role resource that one empire holds is copied
 # to the other, and the copy is removed when the original ends. The list is data/modifier_copy_list.txt.
 @duo_switch_modifier_copy = 1
+# Quarterly report: every this many months each human partner gets a popup listing the techs
+# passed to it since the last one (the user, 2026-12-04: "quarterly updates as pop-ups").
+@duo_switch_report = 1
+@duo_report_months = 3
+# Nucleotide Isolation (Mutation tradition) unlocks Drake-Scaled, Voidling and Polymelic without
+# killing or studying the leviathans (the user, 2026-12-04). Any empire, paired or not.
+@duo_switch_nucleotide_leviathans = 1
+# Partner access: the pair's borders stay open to each other (a closed-border policy no longer shuts
+# out the partner) and intel on the partner is kept at least this high (TESTPLAN A6).
+@duo_switch_partner_access = 1
+@duo_partner_intel = 70
 
 # Influence is pooled like every other stockpiled resource, with no factor (decided 2026-12-03).
 

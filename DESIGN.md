@@ -16,7 +16,8 @@ Two human players run two separate empires that are permanently linked. They sha
 | Role | Makes |
 | --- | --- |
 | **Industrialist** | Basic resources (energy, minerals, food), refined rare resources (motes, gas, crystals), alloys |
-| **Scholar** | Research, unity, consumer goods, trade |
+| **Scholar** | Research, unity, consumer goods |
+| Neither | Trade. No penalty in either empire; each runs its own trade policy, so trade is the lever that evens out the two workloads (decided by the user 2026-12-04). |
 
 Everything either one makes goes to both. Rare resources extracted from a deposit pay full in either empire (round 7). A technology bound to a path only one empire has chosen stays with that empire (round 8). The Industrialist was called the Producer in rounds 1 to 4.
 
@@ -80,7 +81,7 @@ Everything either one makes goes to both. Rare resources extracted from a deposi
 
 | # | Topic | Decision |
 | --- | --- | --- |
-| 1 | Trade policy | One policy for the pair, set by the Scholar. All vanilla policy options are allowed. The Industrialist's own conversion is switched off. |
+| 1 | Trade policy | One policy for the pair, set by the Scholar. All vanilla policy options are allowed. The Industrialist's own conversion is switched off. (Superseded 2026-12-04: each empire runs its own policy; see "Trade policy".) |
 | 2 | Player drops | No handling. The players pause. |
 | 3 | Ruined megastructures | A ruined megastructure of the other role can be repaired. Only new construction is locked. |
 | 4 | Megastructure mapping | Accepted as proposed (see the table below). |
@@ -156,7 +157,7 @@ On 2026-12-03 the user decided the even-split question: the uneven shape is inte
 - Both homeworlds are re-tooled on day 1 to fit their role.
 - Deposit-only resources (zro, dark matter, living metal, nanites) belong to neither role and are pooled.
 - English localisation only.
-- Gestalt pairs get no compensation for having no consumer goods. A gestalt Scholar is research, unity and trade. Checked 2026-12-04 for mixed pairs: a gestalt Scholar gets no consumer goods zone even when paired with a regular Industrialist (vanilla opens it only while the empire itself has consumer goods upkeep), so a regular Industrialist's consumer goods must come from trade or its own out-of-role jobs.
+- Gestalt pairs get no compensation for having no consumer goods. A gestalt Scholar is research and unity (trade is free in both roles). Checked 2026-12-04 for mixed pairs: a gestalt Scholar gets no consumer goods zone even when paired with a regular Industrialist (vanilla opens it only while the empire itself has consumer goods upkeep), so a regular Industrialist's consumer goods must come from trade or its own out-of-role jobs.
 - Exotic origins and civics get no special handling in v1.
 - The mod only activates with exactly two human players at game start. A console-only debug pairing with an AI empire exists for solo testing.
 - Role popup: the first player to pick gets that role and the other gets the remaining one.
@@ -181,7 +182,7 @@ On 2026-12-03 the user decided the even-split question: the uneven shape is inte
 - The spacing mod only works with Empire Placement set to Clusters.
 - Every stockpiled resource is pooled, except research (forwarded one way) and crisis currencies such as menace. The final list is generated from the game files and shown for veto.
 - The in-role and out-of-role job lists for each empire type are generated from the game files and shown for veto before the build.
-- The Industrialist's trade policy is locked to a "handled by partner" setting.
+- Trade is free in both roles: no penalty, and each empire runs its own trade policy (decided by the user 2026-12-04, replacing the "handled by partner" lock).
 - A capital cannot be handed over.
 - Vanilla icons are reused. No custom art.
 - Console-only debug commands exist to pair with an AI, resync the pool, and print the ledger.
@@ -207,7 +208,7 @@ Second group:
 - **Test depth.** The standard tier in the test plan is the target.
 - **Two-client testing.** If the second computer exists when the build reaches step 6, sync tests run there. If not, they wait for a session with the partner.
 - **Test harness in the mod.** The mod carries the ledger auditor, log output and debug actions. In a campaign build the auditor stays on and writes to the log only when it finds a mismatch. Verbose logging and debug actions are switched off in the tunables file.
-- **Debug actions in multiplayer.** The console does not open in a multiplayer game started normally (seen 2026-12-04: the console key did nothing on the host, while other keys worked), so the self-test (`duo_debug.20`) cannot run there. Each debug command therefore also needs an edict that appears only when the debug switch is on. Not built yet.
+- **Debug actions in multiplayer.** The console does not open in a multiplayer game started normally (seen 2026-12-04: the console key did nothing on the host, while other keys worked), so the self-test (`duo_debug.20`) cannot run there. Each debug command therefore also needs an edict that appears only when the debug switch is on. Built 2026-12-04 for the self-test and the state print (see Build notes after the first two-client session).
 - **Same operating system.** Both players and both test computers are assumed to run the same operating system. Mixed pairs are a reported desync risk and would need a matching test machine.
 - **Usage ceiling.** If a plan limit is reached, work pauses until it resets. Paid overflow is not assumed.
 - **Model routing.** The most capable model handles design, ledger logic and root-causing. Cheaper models handle file sweeps, log triage and test driving.
@@ -425,6 +426,10 @@ Hook check: the sheet is in `data/balance_sheet.md` (low to medium confidence; t
 
 ## Trade policy
 
+**Decision, 2026-12-04 (the user; supersedes the rest of this section where they differ).** Trade belongs to neither role. Neither empire takes a penalty on trade, and each empire sets its own trade policy. The resources a policy produces (energy, consumer goods, unity, and so on) go into the shared pool, so it matters little which empire converts. Trade becomes the lever that evens out the workload over a game: early on, whichever empire has room (expected: the Scholar) builds trade zones; later, as research costs grow and take the Scholar's planets while the Industrialist's megastructures produce without pops, trade can move to the Industrialist. No scripted nudge for now; one can be added (for example a small trade bonus tied to the shared tech count) if trade stays stuck with one empire.
+
+Known leak, accepted: through its trade policy the Industrialist can make consumer goods and unity, and with Knowledge Exchange (vanilla, behind `open_sourcing_policy_unlock`) a little research. Trade converts at a worse rate than the role jobs, so it is a fallback rather than a way round the roles. The "handled by partner" policy option and the hidden trade zones were built on 2026-12-04 and dropped the same day, never committed; the trade forwarding described below (built 2026-12-03) was removed with them.
+
 What the sources say about 4.x, at medium confidence: a trade policy converts half of an empire's net trade into other resources and leaves the other half as trade. Wealth Creation gives energy, Consumer Benefits gives consumer goods, Marketplace of Ideas gives unity, Trade League gives a mix, and Mutual Aid includes minerals and food.
 
 Conversion is worked out per empire from its own net trade, so with joint books both empires would convert the same trade. The pair therefore has one policy, set by the Scholar, and the Industrialist's conversion is switched off.
@@ -467,7 +472,7 @@ The cases below are not choices, so they need a rule.
 | Tech options drawn from the Scholar's situation only | The pair | Offer the Scholar techs the Industrialist qualifies for. |
 | Empire size raising tech cost | Industrialist | Accepted: the Industrialist sprawls for free. |
 | Research screen | Industrialist | Shows only the technologies bound to the Industrialist's own path (round 8). Otherwise it is empty. |
-| Trade policy | Industrialist | Locked to "handled by partner". |
+| Trade policy | Both | Each empire runs its own (2026-12-04). |
 
 Council facts, from 2023 developer material and unverified for 4.6: the Head of Research gives 2% research speed per level, an empty seat costs 25% research speed, and with Galactic Paragons the default seats can be swapped out.
 
@@ -533,9 +538,9 @@ What building and testing the shared treasury settled (2026-12-03, solo runs thr
 
 - **The ledger runs as specified**, once a day from a self-rescheduling event. A self-test checks that a gain in one empire and spending in the other reach both stockpiles, and that a fixed income of 100 a month in one empire grows the pool by exactly 100 a month through three paydays with the budget line on (`duo_debug.4`).
 - **Payday is the 2nd.** The engine makes the monthly payment between the daily event's run on the 1st and its run on the 2nd (`HOOKS.md`). The sync on the 2nd removes the income paid twice (`D`, the two budget lines in force at the payment) and then refreshes the budget lines, in that order. The spec's "refreshed daily except on day 1" is not needed, since income only changes at the monthly tick.
-- **Clamping.** When a stockpile sits at its cap, or at zero with a negative income, on payday, the ledger counts the income read on payday instead of the clamped change. This keeps the pool's income when one empire's storage is full.
+- **Clamping.** When a stockpile sits at its cap, or at zero with a negative income, on payday, the ledger counts the income read on payday instead of the clamped change, but only when the income is the larger (for a negative income, the smaller) of the two. This keeps the pool's income when one empire's storage is full, and keeps a lump gain that filled the store, or a lump spend that emptied it, on the day before the payday sync (fixed 2026-12-04, run S2: 24K energy added on the 1st was dropped; the mirror case would have handed a spend back to the pool).
 - **Pooled list.** Generated from the resource file by `tools/gen_pool.py` (`data/pooled_resources.md`, for veto): 18 resources. Not pooled: the three research types, menace, advanced logic, crystallized entropy, valor (`integrity`), feral insight and willpower.
-- **Trade.** The Industrialist gets `set_trade_conversions = { trade = 1 }` at pairing, monthly and after any policy change (an empty conversion throws trade away). Its trade income is moved one way to the Scholar each month with a pair of lines that cancel, so the Scholar's policy converts it once and the ledger needs no correction for trade. The policy screen still offers the Industrialist other options; picking one is undone at once.
+- **Trade** (decided by the user 2026-12-04). No penalty in either empire, and each empire converts its own trade at its own policy; the resources that come out are pooled with their budget lines like any other income. Trade itself is pooled through the ledger alone, with no budget line, because a line paid in trade would be converted a second time by the receiving policy, so each top bar shows only its own trade income. The old forwarding (the Industrialist kept `trade = 1` by script, its trade moved to the Scholar by `duo_trade_line`, the policy re-set by `duo.41`) is gone. A save paired before the change is cleaned up once by `duo_trade_legacy_clear` from `duo.11`: the trade line comes off both empires (the two lines cancel in the pool, so the ledger needs no correction), and the Industrialist returns to the vanilla default policy with its conversion (Mutual Aid for a worker cooperative; gestalts keep vanilla's logistics policy). New pairs get the flag `duo_trade_free` at pairing and skip it. The modifier `duo_trade_line` stays defined so older saves load.
 - **Debt** shows as the static modifier "Duo: Shared Debt" on both empires while any pooled resource is below zero (self-test `pool_debt_shown`, `pool_debt_cleared`). It has no effect of its own: the engine's deficit penalties already apply while both stockpiles sit at zero.
 - **Not built yet:** the amounts in the debt tooltip. The influence factor was dropped (decided 2026-12-03).
 - **Ledger auditor** (built 2026-12-04, exit criteria). Its own code and variables in `duo_pool_effects.txt` (`duo_audit_*`), run by the daily sync before and after the ledger, switch `@duo_switch_audit`. It keeps its own pool per resource, moved only by the real changes in both stockpiles since its last read (and, on payday, by the two budget lines in force), and checks daily that (1) its pool equals the ledger's and (2) each stockpile equals the pool, limited to 0 and to its cap. A mismatch goes to `game.log` as "duo audit <resource>: MISMATCH ..." and the auditor's pool is reset to the ledger's; a yearly debug line gives the counts. On payday a resource whose payment the engine clamped (full store, or empty store with a negative income) is skipped for the day. It shares two inputs with the ledger: the budget lines and the combined-storage cap rule. Self-tests `ledger_audit_clean` (35 days, 1,998 checks, no mismatch) and `ledger_audit_catches_mismatch` (a planted +50 in the auditor's own pool is caught: "ledger=250 auditor=300"). The debt self-test writes the ledger directly, so it now sets the auditor's pool too; before that the auditor flagged it, as it should.
@@ -579,6 +584,29 @@ What building and measuring the spacing mod settled (2026-12-04, single player, 
 - **Fallen empires and marauders.** No setting controls their distance to other empires (`HOOKS.md`, spacing). With the new clusters their homes sat 4 to 18 jumps from the nearest regular home, about as in vanilla. Shipped as the spec's fallback: regular-empire spacing only.
 - **Loads clean:** a full start-up and exit with the mod on left `error.log` empty.
 - **Not tested:** galaxy sizes other than medium, multiplayer placement options, and Random placement (the generator can write `RANDOM_START_DISTANCE` with `--random-start-distance`). In one elliptical galaxy the player's home and a Shattered Ring empire sat 45 units apart; why is not known.
+
+## Build notes (after the first two-client session)
+
+Built 2026-12-04 from `TESTPLAN.md` part 1, section A, and checked in a single-player game through `duo_debug.4` (run S1).
+
+- **Relic edict name (A1).** The keys are `edict_duo_gift_relic` and `edict_duo_gift_relic_desc`, as vanilla names edicts. The edict list shows "Duo: Gift a Relic".
+- **Head of Industry seat filled at pairing (A2).** `duo_fill_hoi_seat` (in `duo_swap_research_seat`) seats an idle official, or a new level-1 official, in the converted seat chosen by government. Self-test `head_of_industry_seated_at_pairing`.
+- **Head of Industry tiers (A3).** Static modifiers `duo_hoi_tier_4`, `_8`, `_10` on the Industrialist, one at a time, set each month by `duo.71` (`duo_hoi_tier_update`) from `value:councilor_level|TYPE|<seat>|`, which reads the seat's level from country scope (an empty seat reads 0). Limits are totals (1, 3, 999 for unlimited) on `dyson_swarm_limit_add` and `arc_furnace_limit_add`, which vanilla compares with the number built; build speed +10/25/50%; upkeep −10/−25%. Tunables `@duo_hoi_t*`, switch `@duo_switch_hoi_tiers`. Flags `duo_hoi_reached_4/8/10` for the story popups. Self-tests `hoi_tier_*` set the councilor's level with `set_skill` and read the limits a day later: +1, +3 and +999.
+- **Quarterly research report (A4).** Every tech the mirror gives sets `duo_q_<tech>` on the receiver and counts it; a repeatable level counts in `duo_q_rep`. Every third monthly pulse (`@duo_report_months`), a human partner with something to report gets `duo_report.1`; an AI's flags are cleared. The popup's description is a list of `success_text` entries, one per tech, each the tech's own name key by reference (`duo_q_<tech>:0 "- $<tech>$"`), so no game text is copied (`tools/gen_mirror.py` writes the event, the clear effect and the localisation). The game starts each `success_text` on its own line, and the font has no "•" (shown as "?").
+- **Nucleotide Isolation (A5).** `duo.70`, from `on_tradition_picked` and the yearly country pulse, sets the three harvested-DNA flags once the vanilla trigger `has_mutation_nucleotide_isolation_tradition` holds. Drake-Scaled, Voidling and Polymelic then show in the template window with no requirement left but trait points. The trait list is not alphabetical: these three sit near the end. Switch `@duo_switch_nucleotide_leviathans`; console test `duo_debug.85`.
+- **Partner borders and intel (A6).** `duo_partner_access`, at pairing and every month: borders open both ways with `forced = 10`, and intel on the partner topped up to `@duo_partner_intel` (70). A script can still close them despite `forced` (self-test), so the monthly check reopens them.
+- **Debug edicts (A7).** "Duo Debug: Run the Self-Test" and "Duo Debug: Print the Pair's State" fire `duo_debug.20` and `duo_debug.10`, shown only to a human while the global flag `duo_debug` is set. The print edict gave the same lines as the console.
+- **Natural Wormhole event (B4).** The Duo wormhole counts as a natural wormhole, so vanilla's `apoc.5` ("If it could somehow be stabilized...") fired for the first ship through it. The pairing now sets `encountered_first_wormhole` and the seen type `wormhole` on both partners, as vanilla does for origins that start beside a wormhole. The cost: no flavour popup when the pair finds a real natural wormhole.
+- **Storage-full alert (B5).** The alert's condition is in the engine; `common/alerts.txt` only holds its look. `localisation/replace/duo_replace_l_english.yml` adds a line to its text: the pool holds both empires' storage combined, and the top bar shows at most the empire's own storage.
+- **Scripted effects and log brackets.** A `[This....]` in a `log` inside a scripted effect must be written `\\[This....]`, or the game reports an invalid macro (seen again 2026-12-04). Events need no escape.
+- **Global events have no country scope.** A variable set in `duo.10` (an `event`, not a `country_event`) is lost silently; the report's month counter lives on the Scholar.
+
+Checked the same day in runs S2 (the player as the Industrialist, from `duo_debug.5`) and S3 (the 2250 multiplayer save, copied to its own folder and loaded in single player):
+
+- **Shared debt (B6).** Spending 1,800 energy from each empire on the same day put the pool at −200: both stockpiles held at 0, the pool was repaid by the next payday, and the modifier went. The debt self-test passes on its own; run beside a manual overdraft its "cleared" check fails, as it should, because the pool is still in debt.
+- **Trade policy (B7).** After the Industrialist picks a policy, `duo.41` sets conversion back to none, and from the next month its own trade income is about 0 while its trade (about 28 a month) reaches the Scholar through the trade line. (Superseded 2026-12-04: trade is free in both roles; TESTPLAN B10.)
+- **Handover from the UI (B9).** The decision on a colony hands the system over at once; the next day "resettled".
+- **Older saves (B1).** The 2250 save loads with the pair intact (64 techs each), a clean audit (990,487 checks, 0 mismatches), and the Scholar's borders, closed to the partner, reopened on the first monthly pulse. Two gaps, both fixed: the Head of Industry seat was empty (filled at pairing only), and the report counters did not exist. `duo.71` now fills an empty seat for an AI Industrialist, and once for a human one with no `duo_hoi_seated_at_pairing` flag, with a 180-day cooldown so a failed fill cannot make a leader every month; `duo_q_report` creates missing counters. The AI Scholar kept its own four seats filled.
 
 ## Distribution and testing
 
@@ -675,7 +703,7 @@ A negative `P` is shared debt. Both stockpiles sit at zero until joint income re
 
 **Fallback.** If the budget line cannot be built, the ledger runs alone (`D` is zero) and a separate panel shows the joint net.
 
-**Trade is a special case.** Policy conversion acts on net trade, so the budget line for trade has to account for it. The Industrialist is given a no-conversion policy. The exact handling depends on whether the engine reports net trade before or after conversion. If the engine exempts some trade from conversion, as the user reports for branch offices, the mod has to read the two kinds apart: the Industrialist's exempt trade reaches the pool unconverted, and its convertible trade is converted once, at the Scholar's policy.
+**Trade is a special case.** Policy conversion acts on net trade, so the budget line for trade has to account for it. The Industrialist is given a no-conversion policy. The exact handling depends on whether the engine reports net trade before or after conversion. If the engine exempts some trade from conversion, as the user reports for branch offices, the mod has to read the two kinds apart: the Industrialist's exempt trade reaches the pool unconverted, and its convertible trade is converted once, at the Scholar's policy. (Superseded 2026-12-04: no special case. Trade carries no penalty, each empire converts its own, and trade is pooled by the ledger without a budget line; see the treasury notes.)
 
 Known limits:
 

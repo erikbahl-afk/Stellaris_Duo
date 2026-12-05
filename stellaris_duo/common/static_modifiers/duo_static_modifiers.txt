@@ -1,13 +1,13 @@
 # Stellaris Duo static modifiers. Values come from common/scripted_variables/duo_tunables.txt.
 
-# Industrialist: research, unity, consumer goods and trade from jobs are out of role.
+# Industrialist: research, unity and consumer goods from jobs are out of role. Trade belongs to
+# neither role and is never penalised (decided by the user 2026-12-04).
 duo_role_industrialist = {
 	planet_jobs_physics_research_produces_mult = @duo_penalty
 	planet_jobs_society_research_produces_mult = @duo_penalty
 	planet_jobs_engineering_research_produces_mult = @duo_penalty
 	planet_jobs_unity_produces_mult = @duo_penalty
 	planet_jobs_consumer_goods_produces_mult = @duo_penalty
-	planet_jobs_trade_produces_mult = @duo_penalty
 	# Round 6: unity from ruler jobs is exempt.
 	planet_jobs_ruler_unity_produces_mult = @duo_penalty_exemption
 	# Research lock (round 1, amended in round 8): no random research options.
@@ -78,4 +78,29 @@ duo_research_block_engineering = {
 # is 0 in common/defines/duo_defines.txt). Permanent.
 duo_tech_alternatives_base = {
 	num_tech_alternatives_add = @duo_tech_alternatives_base
+}
+
+# Head of Industry tiers (the user, 2026-12-04; parked item 24). On the Industrialist only, one at
+# a time, following the level of whoever holds the seat now (event duo.71). They add to the
+# role-output bonus per level. "+3" at level 8 is a total, not on top of level 4's +1. 999 stands
+# for unlimited (vanilla compares the number of swarms and furnaces with the sum of these keys).
+duo_hoi_tier_4 = {
+	icon = "gfx/interface/icons/modifiers/mod_megastructure_build_speed_mult.dds"
+	dyson_swarm_limit_add = @duo_hoi_t4_limit
+	arc_furnace_limit_add = @duo_hoi_t4_limit
+	megastructure_build_speed_mult = @duo_hoi_t4_speed
+}
+duo_hoi_tier_8 = {
+	icon = "gfx/interface/icons/modifiers/mod_megastructure_build_speed_mult.dds"
+	dyson_swarm_limit_add = @duo_hoi_t8_limit
+	arc_furnace_limit_add = @duo_hoi_t8_limit
+	megastructure_build_speed_mult = @duo_hoi_t8_speed
+	megastructures_upkeep_mult = @duo_hoi_t8_upkeep
+}
+duo_hoi_tier_10 = {
+	icon = "gfx/interface/icons/modifiers/mod_megastructure_build_speed_mult.dds"
+	dyson_swarm_limit_add = @duo_hoi_t10_limit
+	arc_furnace_limit_add = @duo_hoi_t10_limit
+	megastructure_build_speed_mult = @duo_hoi_t10_speed
+	megastructures_upkeep_mult = @duo_hoi_t10_upkeep
 }

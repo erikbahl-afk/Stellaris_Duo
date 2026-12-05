@@ -9,18 +9,13 @@ on_game_start = {
 on_monthly_pulse = {
 	events = {
 		duo.10
+		duo.12
 	}
 }
 
 on_yearly_pulse = {
 	events = {
 		duo.30
-	}
-}
-
-on_policy_changed = {
-	events = {
-		duo.41
 	}
 }
 
@@ -33,5 +28,19 @@ on_country_created = {
 on_tech_increased = {
 	events = {
 		duo.20
+	}
+}
+
+# Nucleotide Isolation unlocks the biological leviathan traits (duo.70). The yearly check covers a
+# save in which the tradition was taken before the mod was added.
+on_tradition_picked = {
+	events = {
+		duo.70
+	}
+}
+
+on_yearly_pulse_country = {
+	events = {
+		duo.70
 	}
 }

@@ -53,7 +53,8 @@ duo_budget_line_biomass = {
 	country_base_biomass_produces_add = 1
 }
 
-# Trade forwarding: negative on the Industrialist, positive on the Scholar.
+# The old trade forwarding line (before 2026-12-04). Kept so older saves load; removed from
+# both empires by duo_trade_legacy_clear.
 duo_trade_line = {
 	country_base_trade_produces_add = 1
 }

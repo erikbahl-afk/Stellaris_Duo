@@ -1,0 +1,4 @@
+﻿l_english:
+ # TESTPLAN B5: the alert's condition is in the engine (common/alerts.txt holds only its look),
+ # so only its text can change. A Duo pair's pool holds both empires' storage combined.
+ alert_capped_resources_instant:0 "Some of our resources have exceeded their storage limit. While our storage is full, any further income in these resources will be wasted.\n\n§YStellaris Duo:§! while we are paired, a pooled resource is shared up to the storage of both empires combined. Our top bar shows at most our own storage, so the pool may hold more than we see, and income is only lost once the combined storage is full."

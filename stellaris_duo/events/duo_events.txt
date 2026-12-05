@@ -137,7 +137,7 @@ event = {
 	hide_window = yes
 	is_triggered_only = yes
 
-	trigger = { has_global_flag = duo_active }
+	trigger = { has_global_flag = duo_active duo_pair_alive = yes }
 
 	immediate = {
 		duo_sync_techs = yes
@@ -163,6 +163,23 @@ event = {
 			}
 		}
 		event_target:duo_scholar = { country_event = { id = duo.11 days = 1 } }
+		# Partner borders and intel (TESTPLAN A6, parked item 22).
+		duo_partner_access = yes
+		# Head of Industry tiers (parked item 24).
+		event_target:duo_industrialist = { country_event = { id = duo.71 } }
+		# Quarterly report of the techs passed on (TESTPLAN A4, parked item 20): every third pulse,
+		# each human partner with something to report gets duo_report.1; an AI's flags are cleared.
+		# The month counter lives on the Scholar: this event has no country scope, and a variable
+		# set here is lost (no report fired in the first S1 run, 2026-12-04).
+		event_target:duo_scholar = {
+			change_variable = { which = duo_q_months value = 1 }
+			if = {
+				limit = { check_variable = { which = duo_q_months value >= @duo_report_months } }
+				set_variable = { which = duo_q_months value = 0 }
+				duo_q_report = yes
+				event_target:duo_industrialist = { duo_q_report = yes }
+			}
+		}
 	}
 }
 
@@ -174,6 +191,7 @@ country_event = {
 
 	trigger = {
 		has_global_flag = duo_active
+		duo_pair_alive = yes
 		has_country_flag = duo_role_scholar
 	}
 
@@ -195,25 +213,11 @@ country_event = {
 				}
 			}
 		}
-		# Step 2: trade forwarding, refreshed with the income the engine has just recalculated.
-		# (The budget lines are refreshed by the payday sync in duo.40.)
+		# Trade is free in both roles and pooled through the ledger alone (decided by the user
+		# 2026-12-04). A save paired before that still carries the old forwarding: cleared once.
 		if = {
-			limit = { check_variable = { which = duo_sw_pool value = 1 } }
-			if = {
-				limit = { check_variable = { which = duo_sw_trade_forwarding value = 1 } }
-				duo_trade_forward = yes
-				if = {
-					limit = { has_global_flag = duo_debug }
-					event_target:duo_industrialist = {
-						export_resource_income_to_variable = { resource = trade variable = duo_dbg_ti }
-						export_resource_produce_to_variable = { resource = trade variable = duo_dbg_tp }
-						export_resource_income_to_variable = { resource = energy variable = duo_dbg_ei }
-						log = "duo trade: industrialist income [This.duo_dbg_ti] produced [This.duo_dbg_tp] own [This.duo_own_trade] line [This.duo_tl] energy income [This.duo_dbg_ei]"
-					}
-					export_resource_income_to_variable = { resource = trade variable = duo_dbg_ti }
-					log = "duo trade: scholar income [This.duo_dbg_ti] line [This.duo_tl]"
-				}
-			}
+			limit = { NOT = { has_country_flag = duo_trade_free } }
+			duo_trade_legacy_clear = yes
 		}
 	}
 }
@@ -228,6 +232,7 @@ country_event = {
 
 	trigger = {
 		has_global_flag = duo_active
+		duo_pair_alive = yes
 		has_country_flag = duo_role_scholar
 		check_variable = { which = duo_sw_pool value = 1 }
 	}
@@ -295,27 +300,6 @@ country_event = {
 		event_target:duo_industrialist = { duo_update_research_block = yes }
 		set_country_flag = duo_pool_started
 		country_event = { id = duo.40 days = 1 }
-	}
-}
-
-# duo.41  The Industrialist changed a policy: put its trade conversion back to keeping all
-# trade ("handled by partner"). Fired from on_policy_changed, which runs after the change.
-country_event = {
-	id = duo.41
-	hide_window = yes
-	is_triggered_only = yes
-
-	trigger = {
-		has_global_flag = duo_active
-		has_country_flag = duo_role_industrialist
-		event_target:duo_scholar = {
-			check_variable = { which = duo_sw_pool value = 1 }
-			check_variable = { which = duo_sw_trade_forwarding value = 1 }
-		}
-	}
-
-	immediate = {
-		duo_trade_no_conversion = yes
 	}
 }
 
@@ -400,6 +384,7 @@ country_event = {
 
 	trigger = {
 		has_global_flag = duo_active
+		duo_pair_alive = yes
 		has_country_flag = duo_paired
 		NOT = { has_global_flag = duo_mirroring }
 	}
@@ -428,4 +413,103 @@ country_event = {
 			remove_global_flag = duo_mirroring
 		}
 	}
+}
+
+# duo.71  Head of Industry tiers (the user, 2026-12-04; parked item 24). Scope: the Industrialist.
+# Fired by the monthly pulse duo.10, and by the self-test. Exactly one tier modifier, matching the
+# level of whoever holds the seat now: a new councilor starts low and the tier climbs back. The
+# seat is chosen by government, as in the self-test (value:councilor_level reads 0 for an empty
+# seat). The work is the scripted effect duo_hoi_tier_update (duo_extras_effects.txt).
+country_event = {
+	id = duo.71
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = duo_role_industrialist }
+
+	immediate = {
+		# An empty Head of Industry seat is filled for an AI Industrialist, and once for a human one
+		# whose pair was bound before the seat was filled at pairing (S3, 2026-12-04: the 2250
+		# multiplayer save, with the AI running the Industrialist, kept the seat empty for months).
+		# The cooldown stops a fill that fails from making a new leader every month.
+		if = {
+			limit = {
+				OR = {
+					is_ai = yes
+					NOT = { has_country_flag = duo_hoi_seated_at_pairing }
+				}
+				NOT = { has_country_flag = duo_hoi_fill_cooldown }
+				NOT = {
+					any_owned_leader = {
+						is_councilor = yes
+						OR = {
+							is_councilor_type = councilor_research
+							is_councilor_type = councilor_research_nomadic
+							is_councilor_type = councilor_gestalt_cognitive
+						}
+					}
+				}
+			}
+			set_timed_country_flag = { flag = duo_hoi_fill_cooldown days = 180 }
+			duo_fill_hoi_seat = yes
+		}
+		duo_hoi_tier_update = yes
+	}
+}
+
+# duo.70  Nucleotide Isolation unlocks the biological leviathan traits (the user, 2026-12-04:
+# "I want Nucleotide Isolation to give the leviathan traits not gated behind killing the
+# leviathans"). Vanilla already makes this Mutation tradition the gate for Drake-Scaled, Voidling
+# and Polymelic (scripted trigger can_add_or_remove_leviathan_traits), but each trait also needs a
+# country flag that only killing or studying its leviathan sets. This sets the three flags.
+# Any empire, paired or not. Fired by on_tradition_picked and, for a save where the tradition was
+# taken before the mod was added, by on_yearly_pulse_country. Vanilla reads the same three flags in
+# the Evolutionary Predators origin's DNA events, so such an empire may now also gain the traits
+# there; that matches the intent. Switch @duo_switch_nucleotide_leviathans.
+country_event = {
+	id = duo.70
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = duo_leviathan_traits_unlocked }
+		has_mutation_nucleotide_isolation_tradition = yes
+	}
+
+	immediate = {
+		set_variable = { which = duo_sw_nucleotide_leviathans value = @duo_switch_nucleotide_leviathans }
+		if = {
+			limit = { check_variable = { which = duo_sw_nucleotide_leviathans value = 1 } }
+			set_country_flag = duo_leviathan_traits_unlocked
+			set_country_flag = harvested_dragon_dna
+			set_country_flag = harvested_voidspawn_dna
+			set_country_flag = harvested_tiyanki_dna
+			log = "duo leviathan traits unlocked by Nucleotide Isolation: [This.GetName]"
+		}
+	}
+}
+
+# duo.12  Monthly: a partner no longer exists, so the pair ends (S4 soak, 2026-12-04).
+event = {
+	id = duo.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = duo_active
+		NOT = { duo_pair_alive = yes }
+	}
+
+	immediate = { duo_pair_end = yes }
+}
+
+# duo.13  The survivor of an ended pair is told (a human only). Scope: the survivor.
+country_event = {
+	id = duo.13
+	title = duo.13.name
+	desc = duo.13.desc
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo.13.a }
 }

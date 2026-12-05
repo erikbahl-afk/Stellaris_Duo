@@ -30,6 +30,56 @@ duo_swap_research_seat = {
 		limit = { has_global_flag = duo_debug }
 		log = "duo council: research seat emptied and renamed Head of Industry"
 	}
+	duo_fill_hoi_seat = yes
+}
+
+# Seat an official in the Head of Industry seat (parked item 25, 2026-12-04): an unattended
+# Industrialist left it empty from pairing on in the two-client session. An idle official takes
+# it, else a new level-1 official. Scope: the Industrialist. The seat is chosen by government, as
+# in the self-test (assigning a seat the government lacks is an error).
+duo_fill_hoi_seat = {
+	if = {
+		limit = {
+			NOT = {
+				any_owned_leader = {
+					is_councilor = yes
+					OR = {
+						is_councilor_type = councilor_research
+						is_councilor_type = councilor_research_nomadic
+						is_councilor_type = councilor_gestalt_cognitive
+					}
+				}
+			}
+		}
+		if = {
+			limit = { any_owned_leader = { leader_class = official is_idle = yes is_councilor = no is_ruler = no } }
+			random_owned_leader = {
+				limit = { leader_class = official is_idle = yes is_councilor = no is_ruler = no }
+				save_event_target_as = duo_hoi_pick
+			}
+		}
+		else = {
+			create_leader = { class = official species = owner_main_species name = random skill = 1 }
+			last_created_leader = { save_event_target_as = duo_hoi_pick }
+		}
+		if = {
+			limit = { is_gestalt = yes }
+			event_target:duo_hoi_pick = { set_council_position = councilor_gestalt_cognitive }
+		}
+		else_if = {
+			limit = { is_nomadic = yes }
+			event_target:duo_hoi_pick = { set_council_position = councilor_research_nomadic }
+		}
+		else = { event_target:duo_hoi_pick = { set_council_position = councilor_research } }
+		if = {
+			limit = { event_target:duo_hoi_pick = { is_councilor = yes } }
+			set_country_flag = duo_hoi_seated_at_pairing
+			if = {
+				limit = { has_global_flag = duo_debug }
+				log = "duo council: Head of Industry seat filled"
+			}
+		}
+	}
 }
 
 # ---------------------------------------------------------------------------------------------
@@ -253,6 +303,166 @@ duo_handover_move_pop_group = {
 					}
 				}
 			}
+		}
+	}
+}
+
+# Head of Industry tiers (the user, 2026-12-04; parked item 24). Scope: the Industrialist. Called
+# monthly by duo.71 and by the self-test. Exactly one tier modifier, matching the level of whoever
+# holds the seat now; an empty seat reads 0. The test flag duo_test_hoi_tiers_off stands in for the
+# switch in the self-test. The first time a tier is reached a flag is set for the story popups.
+duo_hoi_tier_update = {
+	if = {
+		limit = { is_gestalt = yes }
+		set_variable = { which = duo_hoi_lvl value = value:councilor_level|TYPE|councilor_gestalt_cognitive| }
+	}
+	else_if = {
+		limit = { is_nomadic = yes }
+		set_variable = { which = duo_hoi_lvl value = value:councilor_level|TYPE|councilor_research_nomadic| }
+	}
+	else = { set_variable = { which = duo_hoi_lvl value = value:councilor_level|TYPE|councilor_research| } }
+	set_variable = { which = duo_sw_hoi_tiers value = @duo_switch_hoi_tiers }
+	set_variable = { which = duo_hoi_tier value = 0 }
+	if = {
+		limit = { check_variable = { which = duo_sw_hoi_tiers value = 1 } NOT = { has_country_flag = duo_test_hoi_tiers_off } }
+		if = { limit = { check_variable = { which = duo_hoi_lvl value >= 4 } } set_variable = { which = duo_hoi_tier value = 4 } }
+		if = { limit = { check_variable = { which = duo_hoi_lvl value >= 8 } } set_variable = { which = duo_hoi_tier value = 8 } }
+		if = { limit = { check_variable = { which = duo_hoi_lvl value >= 10 } } set_variable = { which = duo_hoi_tier value = 10 } }
+	}
+	if = {
+		limit = { has_modifier = duo_hoi_tier_4 NOT = { check_variable = { which = duo_hoi_tier value = 4 } } }
+		remove_modifier = duo_hoi_tier_4
+	}
+	if = {
+		limit = { has_modifier = duo_hoi_tier_8 NOT = { check_variable = { which = duo_hoi_tier value = 8 } } }
+		remove_modifier = duo_hoi_tier_8
+	}
+	if = {
+		limit = { has_modifier = duo_hoi_tier_10 NOT = { check_variable = { which = duo_hoi_tier value = 10 } } }
+		remove_modifier = duo_hoi_tier_10
+	}
+	if = {
+		limit = { check_variable = { which = duo_hoi_tier value = 4 } NOT = { has_modifier = duo_hoi_tier_4 } }
+		add_modifier = { modifier = duo_hoi_tier_4 days = -1 }
+		set_country_flag = duo_hoi_reached_4
+		log = "duo hoi tier 4: level \\[This.duo_hoi_lvl]"
+	}
+	if = {
+		limit = { check_variable = { which = duo_hoi_tier value = 8 } NOT = { has_modifier = duo_hoi_tier_8 } }
+		add_modifier = { modifier = duo_hoi_tier_8 days = -1 }
+		set_country_flag = duo_hoi_reached_8
+		log = "duo hoi tier 8: level \\[This.duo_hoi_lvl]"
+	}
+	if = {
+		limit = { check_variable = { which = duo_hoi_tier value = 10 } NOT = { has_modifier = duo_hoi_tier_10 } }
+		add_modifier = { modifier = duo_hoi_tier_10 days = -1 }
+		set_country_flag = duo_hoi_reached_10
+		log = "duo hoi tier 10: level \\[This.duo_hoi_lvl]"
+	}
+}
+
+# Quarterly report (TESTPLAN A4, parked item 20). Scope: a Duo empire, every third monthly pulse.
+# A human with techs or repeatable levels to report gets the popup duo_report.1, whose option
+# clears the flags; an AI's flags are cleared at once. Switch @duo_switch_report.
+duo_q_report = {
+	set_variable = { which = duo_sw_report value = @duo_switch_report }
+	# A pair bound before the counters existed has none (S3, the 2250 save: "Unknown property").
+	if = { limit = { NOT = { is_variable_set = duo_q_count } } set_variable = { which = duo_q_count value = 0 } }
+	if = { limit = { NOT = { is_variable_set = duo_q_rep } } set_variable = { which = duo_q_rep value = 0 } }
+	if = {
+		limit = {
+			is_ai = no
+			check_variable = { which = duo_sw_report value = 1 }
+			OR = {
+				check_variable = { which = duo_q_count value > 0 }
+				check_variable = { which = duo_q_rep value > 0 }
+			}
+		}
+		log = "duo report: \\[This.GetName] gets the quarterly report, \\[This.duo_q_count] techs and \\[This.duo_q_rep] repeatable levels"
+		country_event = { id = duo_report.1 }
+	}
+	else = {
+		if = {
+			limit = { has_global_flag = duo_debug }
+			log = "duo report: \\[This.GetName] cleared without a popup, \\[This.duo_q_count] techs and \\[This.duo_q_rep] repeatable levels"
+		}
+		duo_q_clear = yes
+	}
+}
+
+# Partner borders and intel (TESTPLAN A6, parked item 22). Any scope; needs both event targets.
+# A xenophobe defaults to the vanilla closed-border policy, which also closed its borders to its
+# own partner in the two-client session, and intel between the pair was 30, too low to show
+# opinion reasons. At pairing and every month: borders open both ways, held open for 10 years
+# (forced, so the border policy cannot close them again), and intel topped up to the cap.
+# Switch @duo_switch_partner_access.
+duo_partner_access = {
+	event_target:duo_scholar = { set_variable = { which = duo_sw_partner_access value = @duo_switch_partner_access } }
+	if = {
+		limit = { event_target:duo_scholar = { check_variable = { which = duo_sw_partner_access value = 1 } } }
+		event_target:duo_scholar = {
+			if = {
+				limit = { has_closed_borders = event_target:duo_industrialist }
+				set_closed_borders = { who = event_target:duo_industrialist status = no forced = 10 }
+				log = "duo partner access: \\[This.GetName] borders reopened to the partner"
+			}
+			if = {
+				limit = { NOT = { intel = { who = event_target:duo_industrialist value >= @duo_partner_intel } } }
+				add_intel = { amount = 100 who = event_target:duo_industrialist }
+			}
+		}
+		event_target:duo_industrialist = {
+			if = {
+				limit = { has_closed_borders = event_target:duo_scholar }
+				set_closed_borders = { who = event_target:duo_scholar status = no forced = 10 }
+				log = "duo partner access: \\[This.GetName] borders reopened to the partner"
+			}
+			if = {
+				limit = { NOT = { intel = { who = event_target:duo_scholar value >= @duo_partner_intel } } }
+				add_intel = { amount = 100 who = event_target:duo_scholar }
+			}
+		}
+	}
+}
+
+
+# The pair ends because a partner no longer exists (conquered, absorbed or otherwise gone).
+# Scope: any (fired from the global monthly event duo.12). Stops every Duo script by clearing
+# duo_active, and takes the shared lines and the debt off the survivor, whose stockpiles stay
+# as they are. Roles, the role modifier and the techs already shared stay.
+duo_pair_end = {
+	remove_global_flag = duo_active
+	set_global_flag = duo_pair_ended
+	log = "duo pair ended: a partner no longer exists"
+	every_country = {
+		limit = { has_country_flag = duo_paired }
+		remove_modifier = duo_budget_line_energy
+		remove_modifier = duo_budget_line_minerals
+		remove_modifier = duo_budget_line_food
+		remove_modifier = duo_budget_line_influence
+		remove_modifier = duo_budget_line_unity
+		remove_modifier = duo_budget_line_consumer_goods
+		remove_modifier = duo_budget_line_alloys
+		remove_modifier = duo_budget_line_volatile_motes
+		remove_modifier = duo_budget_line_exotic_gases
+		remove_modifier = duo_budget_line_rare_crystals
+		remove_modifier = duo_budget_line_sr_living_metal
+		remove_modifier = duo_budget_line_sr_zro
+		remove_modifier = duo_budget_line_sr_dark_matter
+		remove_modifier = duo_budget_line_nanites
+		remove_modifier = duo_budget_line_minor_artifacts
+		remove_modifier = duo_budget_line_astral_threads
+		remove_modifier = duo_budget_line_biomass
+		remove_modifier = duo_trade_line
+		remove_modifier = duo_research_line_physics
+		remove_modifier = duo_research_line_society
+		remove_modifier = duo_research_line_engineering
+		remove_modifier = duo_pool_debt
+		set_country_flag = duo_partner_lost
+		log = "duo pair ended: \\[This.GetName] carries on alone"
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = duo.13 }
 		}
 	}
 }

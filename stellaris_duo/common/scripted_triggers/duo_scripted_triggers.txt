@@ -47,3 +47,10 @@ duo_debug_sector_free = {
 	NOT = { any_system_planet = { exists = owner } }
 	any_system_planet = { is_colonizable = yes NOT = { has_modifier = holy_planet } }
 }
+
+# Both partners still exist (S4 soak, 2026-12-04: the AI Industrialist was conquered in 2296 and
+# every daily and monthly step went on addressing it, writing 3.4 GB of error.log in 23 years).
+duo_pair_alive = {
+	exists = event_target:duo_scholar
+	exists = event_target:duo_industrialist
+}

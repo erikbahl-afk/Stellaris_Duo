@@ -176,6 +176,12 @@ duo_spawn_pair_wormhole = {
 		# The type remembers no instances, so knowing the type is enough to use it.
 		event_target:duo_scholar = { add_seen_bypass_type = duo_wormhole }
 		event_target:duo_industrialist = { add_seen_bypass_type = duo_wormhole }
+		# TESTPLAN B4: the Duo wormhole counts as a natural wormhole, so the first ship through it
+		# got vanilla's "Natural Wormhole" event (apoc.5, on_entering_system_first_time), which says
+		# it still has to be stabilized. Vanilla skips that event for origins that start beside a
+		# wormhole by setting its flag and the seen type (starlit_citadel_start_effect); so does this.
+		event_target:duo_scholar = { set_country_flag = encountered_first_wormhole add_seen_bypass_type = wormhole }
+		event_target:duo_industrialist = { set_country_flag = encountered_first_wormhole add_seen_bypass_type = wormhole }
 		set_global_flag = duo_wormhole_built
 	}
 	if = {

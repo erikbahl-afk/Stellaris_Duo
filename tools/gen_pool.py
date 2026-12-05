@@ -10,12 +10,14 @@ game files and shown for veto."). Writes:
   stellaris_duo/common/scripted_triggers/duo_pool_triggers_generated.txt
       duo_pool_in_debt
   stellaris_duo/common/static_modifiers/duo_pool_modifiers_generated.txt
-      duo_budget_line_<resource>, duo_trade_line
+      duo_budget_line_<resource>, duo_trade_line (legacy, see below)
   stellaris_duo/localisation/english/duo_pool_l_english.yml
   data/pooled_resources.md   (the list for veto)
 
-Trade is pooled in the ledger but gets no two-way budget line; it is forwarded one way to the
-Scholar instead (duo_trade_forward).
+Trade is pooled in the ledger but gets no budget line: each empire converts its own trade at its
+own policy, and a line paid in trade would be converted a second time (decided 2026-12-04, trade
+free in both roles). duo_trade_line, the old one-way forwarding line, stays defined only so that
+older saves load; duo_trade_legacy_clear removes it.
 
 Usage: python gen_pool.py <vanilla_root> <repo_root>
 """
@@ -35,7 +37,7 @@ NOT_POOLED = {
     'feral_insight': 'path currency, not handled in v1',
     'willpower': 'Willpower ideology currency (not handled, Confirmed defaults)',
 }
-NO_BUDGET_LINE = {'trade': 'forwarded one way to the Scholar instead (trade special case)'}
+NO_BUDGET_LINE = {'trade': 'each empire converts its own trade; a line would convert it twice (shared through the ledger only)'}
 # Resources shown in the yearly debug line.
 DEBUG_LOG = ('energy', 'minerals', 'food', 'alloys', 'consumer_goods', 'influence', 'unity', 'trade')
 LOC_RE = re.compile(r'^\s*([A-Za-z0-9_.]+):\d*\s*"(.*)"\s*$')
@@ -111,7 +113,7 @@ def main():
         fx.append('\tlog = "duo pool %s: pool=\\\\[This.duo_P_%s] scholar=\\\\[This.duo_w_%s] line=\\\\[This.duo_bl_%s]"'
                   % (r, r, r, r))
         fx.append('\tevent_target:duo_industrialist = { log = "duo pool %s: industrialist=\\\\[This.duo_w_%s] '
-                  'line=\\\\[This.duo_bl_%s] trade_line=\\\\[This.duo_tl]" }' % (r, r, r))
+                  'line=\\\\[This.duo_bl_%s]" }' % (r, r, r))
     fx += ['}', '']
     write(os.path.join(mod, 'common', 'scripted_effects', 'duo_pool_generated.txt'), '\n'.join(fx))
 
@@ -123,7 +125,8 @@ def main():
           '# Budget lines: added with a variable multiplier equal to the partner\'s own net income.']
     for r in lined:
         sm += ['duo_budget_line_%s = {' % r, '\tcountry_base_%s_produces_add = 1' % r, '}']
-    sm += ['', '# Trade forwarding: negative on the Industrialist, positive on the Scholar.',
+    sm += ['', '# The old trade forwarding line (before 2026-12-04). Kept so older saves load; removed from',
+           '# both empires by duo_trade_legacy_clear.',
            'duo_trade_line = {', '\tcountry_base_trade_produces_add = 1', '}', '']
     write(os.path.join(mod, 'common', 'static_modifiers', 'duo_pool_modifiers_generated.txt'), '\n'.join(sm))
 
@@ -136,9 +139,9 @@ def main():
     # Vanilla modifiers that have no name of their own (error.log 2026-12-03).
     loc.append(' mod_country_base_minor_artifacts_produces_add:0 "Minor Artifacts per Month"')
     loc.append(' mod_country_base_biomass_produces_add:0 "Biomass per Month"')
-    loc.append(' duo_trade_line:0 "Duo: Trade Handled by the Scholar"')
-    loc.append(' duo_trade_line_desc:0 "The Industrialist\'s trade goes to the Scholar each month and is '
-               'converted once, at the Scholar\'s trade policy."')
+    loc.append(' duo_trade_line:0 "Duo: Old Trade Line"')
+    loc.append(' duo_trade_line_desc:0 "Left over from an earlier version of Stellaris Duo, in which the '
+               'Scholar handled all trade. It is removed at the next monthly update."')
     write(os.path.join(mod, 'localisation', 'english', 'duo_pool_l_english.yml'), '\n'.join(loc) + '\n', bom=True)
 
     md = ['# Pooled resources: list for veto', '',

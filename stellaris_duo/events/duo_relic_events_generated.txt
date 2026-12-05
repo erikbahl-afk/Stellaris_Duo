@@ -2,7 +2,7 @@
 
 namespace = duo_relic
 
-# duo.60 is fired by the edict duo_gift_relic. Scope: the giver.
+# Fired by the edict duo_gift_relic. Scope: the giver.
 country_event = {
 	id = duo_relic.1
 	title = duo_relic.1.name

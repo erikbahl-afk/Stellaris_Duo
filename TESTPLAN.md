@@ -37,7 +37,8 @@ Single-player runs, console available, any speed. Most of it checks work that is
 | B4 | Which vanilla event says the Duo Wormhole "must be stabilized" on arrival? Can it be skipped for `duo_wormhole`? | S2 |
 | B5 | Can the vanilla "Resource Storage Full ... will be wasted" alert be replaced or explained while the pool sits between one empire's cap and the combined cap? | S2 |
 | B6 | Shared debt by overdraft: spend from both empires on the same day (console `add_resource` on each). Does the debt modifier show on both, get repaid and clear? Also cross-check the clamping and skip rules (influence and energy sitting at cap). | S2 |
-| B7 | The Industrialist's own trade policy: the policy screen still offers it options. After it picks one, does the mod put `trade = 1` back (`duo.41`), and does no trade get lost? | S2 |
+| B7 | (Superseded 2026-12-04 by B10: trade is free in both roles.) The Industrialist's own trade policy: the policy screen still offers it options. After it picks one, does the mod put `trade = 1` back (`duo.41`), and does no trade get lost? | S2 |
+| B10 | Trade free in both roles (2026-12-04, replaces B7): the Industrialist's traders produce full trade, each empire's own trade policy converts its own trade, the trade stockpiles stay equal with no audit mismatch. On a save paired before the change, the one-time clean-up removes the old trade line from both empires and puts the Industrialist on Wealth Creation with its conversion working. | S2 |
 | B8 | Late game: repeatable techs mirrored, megastructure lock with the Industrialist building a Swarm, ascension paths, crisis, Galactic Market trades into the pool, performance near 2400. | S4 |
 | B9 | Handing over a colonised system from the UI, with pops resettling on both sides. So far only an uncolonised one was handed over in multiplayer. | S2 |
 
@@ -66,7 +67,7 @@ Each item needs a person at the second computer, or two humans acting at once.
 | M-g | Relic gift between two humans, the cooldown carried. | Needs a relic on each side. |
 | M-h | Defence together: the partner's fleet crosses the Scholar's space (after the borders fix) and uses the wormhole. The user's defensive pact. A war fought together. Joining a federation together (story milestone 26). | Needs both players giving orders. |
 | M-i | Megastructure lock from both sides: the Industrialist builds a Swarm, the Scholar is refused. | Needs the Industrialist's hands. |
-| M-j | The Industrialist changes its trade policy in the UI while the Scholar changes the pair's policy. | Simultaneous policy changes (`duo.41`). |
+| M-j | (Dropped 2026-12-04: each empire now runs its own trade policy, so there is no shared policy to race.) |  |
 | M-k | Debug edicts: the self-test runs in multiplayer from the edict and passes. | Console missing in multiplayer. |
 | M-l | Speed: a short trial at Fast to find the client's limit (stop at the first "waiting for players"). | Client performance. |
 | M-m | Council upkeep on both sides: leaders die and get replaced. Tiers follow the new Head of Industry. | Needs both players looking after their councils. |
@@ -79,7 +80,7 @@ Game settings for the next sessions (the user's item 5, to decide): fewer AI emp
 | --- | --- | --- | --- |
 | M1 The Industrialist's side | The user at the second computer playing the Industrialist, this computer hosting the Scholar. Fresh game with A1 to A7 built. | M-a, M-i, M-k, M-m, and the first 20 years of pairing on a real client. | 1.5 h |
 | M2 Stress and recovery | Both computers attended. Start from M1's save. | M-b, M-c, M-d, M-e, M-l. Save before each step, so a failed rejoin costs little. | 1 h |
-| M3 Together | Both attended, from M2's save or a new game with the settings above. | M-f, M-g, M-h, M-j, plus the story popups that need events (first war, federation). | 1.5 to 2 h |
+| M3 Together | Both attended, from M2's save or a new game with the settings above. | M-f, M-g, M-h, plus the story popups that need events (first war, federation). | 1.5 to 2 h |
 
 ### Before any multiplayer run
 
@@ -87,3 +88,23 @@ Game settings for the next sessions (the user's item 5, to decide): fewer AI emp
 - Build and pass S1 first. A broken self-test is cheaper to find in single player.
 - Fire the self-test in single player, save, and host that save, until the debug edicts exist (A7).
 - Write the run's checklist before unpausing, run at Normal speed, and close windows by their X (Escape opens the game menu).
+
+## Results, 2026-12-04 (single player)
+
+| Item | Result | Run |
+| --- | --- | --- |
+| A1 | Pass. The edict list shows "Duo: Gift a Relic". | S1 |
+| A2 | Pass at pairing (self-test). On a save paired before the fix the seat stayed empty, and an AI Industrialist did not fill it: fixed, `duo.71` now fills it (see B1). | S1, S3 |
+| A3 | Pass: limits +1, +3 and 999, switch off, follows the seat, none for the Scholar. Back to no tier when the level drops. | S1, S2 |
+| A4 | Pass: the popup lists the techs (no "?" bullets, no blank lines), an AI's list is cleared, it fires every third month, and on an older save. | S1 to S3 |
+| A5 | Pass: the flags are set and the three traits appear in the template window. | S1 |
+| A6 | Pass. Borders reopened with `forced` hold. A script could close borders opened without it. | S1, S2 |
+| A7 | Pass: both edicts show, and the print edict gives the console's lines. | S1 |
+| A8 | Not applicable: the story branch has no popups yet. | none |
+| B1 | Pass after two fixes. The pair loads intact, the audit is clean (990,487 checks, 0 mismatches), the Scholar's closed borders are reopened. The Head of Industry seat was empty and the report counters were missing: both fixed and checked on the same save. The original save was not opened: a copy was loaded from its own folder. | S3 |
+| B2, B3 | Skipped (the user, 2026-12-04). | none |
+| B4 | Fixed: the pairing sets `encountered_first_wormhole`, so `apoc.5` no longer fires. Cost: no flavour popup for a real natural wormhole. | S2 |
+| B5 | The text can be changed, not the condition: the alert now explains the combined storage. | S2 |
+| B6 | Pass: pool −200, both stockpiles 0, repaid at the next payday, modifier gone. Found and fixed a clamping bug on the way (DESIGN.md, step 2 notes): a lump that filled the store the day before the payday sync was dropped. Re-tested on the S3 save: kept. | S2, S3 |
+| B7 | Pass: conversion set back to none, the Industrialist's own trade income about 0 from the next month, its trade reaches the Scholar. | S2 |
+| B9 | Pass: handover from the planet's decision, resettled the next day. | S2 |

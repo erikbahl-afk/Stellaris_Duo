@@ -336,6 +336,15 @@ country_event = {
 			else = { log = "duo test wormhole_closed_to_others: FAIL" }
 		}
 		else = { log = "duo test wormhole_closed_to_others: SKIPPED (no third empire, or the homes are neighbours)" }
+		# B4: vanilla's "Natural Wormhole" event (apoc.5) is skipped for the pair.
+		if = {
+			limit = {
+				event_target:duo_scholar = { has_country_flag = encountered_first_wormhole }
+				event_target:duo_industrialist = { has_country_flag = encountered_first_wormhole }
+			}
+			log = "duo test wormhole_no_stabilize_event: PASS"
+		}
+		else = { log = "duo test wormhole_no_stabilize_event: FAIL" }
 		# Option B (Parked item 4) has its own console command, duo_debug.44: the check makes the
 		# Scholar a Wilderness empire for a moment, and that empties its council a few days later
 		# (seen 2026-12-03).
@@ -568,6 +577,24 @@ country_event = {
 		# The seat is councilor_research, councilor_research_nomadic or councilor_gestalt_cognitive
 		# by government (vanilla `possible`); assigning a seat the government lacks is an error.
 		event_target:duo_industrialist = {
+			# A2 (parked item 25): the pairing itself seats an official, so an unattended
+			# Industrialist does not leave the seat empty. The flag is set only if the pairing's
+			# own pick took the seat (an AI fills it within a day, which would hide a failure).
+			if = {
+				limit = {
+					has_country_flag = duo_hoi_seated_at_pairing
+					any_owned_leader = {
+						leader_class = official
+						OR = {
+							is_councilor_type = councilor_research
+							is_councilor_type = councilor_research_nomadic
+							is_councilor_type = councilor_gestalt_cognitive
+						}
+					}
+				}
+				log = "duo test head_of_industry_seated_at_pairing: PASS"
+			}
+			else = { log = "duo test head_of_industry_seated_at_pairing: FAIL" }
 			create_leader = { class = scientist species = owner_main_species name = random skill = 3 }
 			last_created_leader = { save_global_event_target_as = duo_test_sci }
 			create_leader = { class = official species = owner_main_species name = random skill = 3 }
@@ -622,6 +649,38 @@ country_event = {
 			log = "duo test scholar_head_of_research_kept: PASS"
 		}
 		else = { log = "duo test scholar_head_of_research_kept: FAIL" }
+		# A6 partner borders and intel (parked item 22).
+		duo_partner_access = yes
+		if = {
+			limit = {
+				event_target:duo_scholar = {
+					NOT = { has_closed_borders = event_target:duo_industrialist }
+					intel = { who = event_target:duo_industrialist value >= @duo_partner_intel }
+				}
+				event_target:duo_industrialist = {
+					NOT = { has_closed_borders = event_target:duo_scholar }
+					intel = { who = event_target:duo_scholar value >= @duo_partner_intel }
+				}
+			}
+			log = "duo test partner_access: PASS"
+		}
+		else = { log = "duo test partner_access: FAIL" }
+		# A script (like a border policy) tries to close the Scholar's borders to the partner: the
+		# forced opening should hold; if it does not, the next pulse must reopen them.
+		event_target:duo_scholar = { set_closed_borders = { who = event_target:duo_industrialist status = yes } }
+		if = {
+			limit = { event_target:duo_scholar = { has_closed_borders = event_target:duo_industrialist } }
+			log = "duo test partner_borders_forced: closed by script despite forced; checking the reopen"
+			duo_partner_access = yes
+			if = {
+				limit = { event_target:duo_scholar = { NOT = { has_closed_borders = event_target:duo_industrialist } } }
+				log = "duo test partner_borders_reopened: PASS"
+			}
+			else = { log = "duo test partner_borders_reopened: FAIL" }
+		}
+		else = { log = "duo test partner_borders_forced: PASS" }
+		# A3 Head of Industry tiers: duo_debug.80 to .84, one step a day.
+		event_target:duo_industrialist = { country_event = { id = duo_debug.80 } }
 	}
 }
 
@@ -1350,6 +1409,43 @@ country_event = {
 			else = { log = "duo test mirror_industrialist_to_scholar: FAIL" }
 		}
 		else = { log = "duo test mirror_industrialist_to_scholar: SKIPPED (tech already held)" }
+		# A4 quarterly report: each mirrored tech is flagged on the receiver for the next report.
+		if = {
+			limit = { has_global_flag = duo_test_mirror_s2i }
+			if = {
+				limit = { event_target:duo_industrialist = { has_country_flag = duo_q_tech_lasers_2 check_variable = { which = duo_q_count value > 0 } } }
+				log = "duo test report_flag_industrialist: PASS"
+			}
+			else = { log = "duo test report_flag_industrialist: FAIL" }
+		}
+		else = { log = "duo test report_flag_industrialist: SKIPPED (tech already held)" }
+		if = {
+			limit = { has_global_flag = duo_test_mirror_i2s }
+			if = {
+				limit = { event_target:duo_scholar = { has_country_flag = duo_q_tech_mass_drivers_2 check_variable = { which = duo_q_count value > 0 } } }
+				log = "duo test report_flag_scholar: PASS"
+			}
+			else = { log = "duo test report_flag_scholar: FAIL" }
+		}
+		else = { log = "duo test report_flag_scholar: SKIPPED (tech already held)" }
+		if = {
+			limit = { event_target:duo_industrialist = { check_variable = { which = duo_q_rep value > 0 } } }
+			log = "duo test report_repeatable_counted: PASS"
+		}
+		else = { log = "duo test report_repeatable_counted: FAIL" }
+		# The report now: a human partner sees the popup (look at it), an AI's flags are cleared.
+		event_target:duo_scholar = { duo_q_report = yes }
+		event_target:duo_industrialist = {
+			duo_q_report = yes
+			if = {
+				limit = { is_ai = yes }
+				if = {
+					limit = { NOT = { has_country_flag = duo_q_tech_lasers_2 } check_variable = { which = duo_q_count value = 0 } check_variable = { which = duo_q_rep value = 0 } }
+					log = "duo test report_ai_cleared: PASS"
+				}
+				else = { log = "duo test report_ai_cleared: FAIL" }
+			}
+		}
 		event_target:duo_industrialist = {
 			export_trigger_value_to_variable = { trigger = num_repeatable_techs variable = duo_test_rep1 }
 			log = "duo test repeatable levels before/after: [This.duo_test_rep0]/[This.duo_test_rep1]"
@@ -1480,5 +1576,245 @@ country_event = {
 		duo_debug_sector_report = { TAG = a }
 		duo_debug_sector_report = { TAG = b }
 		duo_debug_sector_report = { TAG = c }
+	}
+}
+
+# ---------------------------------------------------------------------------------------------
+# A3 Head of Industry tiers (parked item 24). Scope: the Industrialist. The seat holder's level is
+# set with set_skill and duo_hoi_tier_update is called directly; the limits are read a day later
+# (modifiers are recalculated on the next tick). Each check is one log line; the original level
+# and seat are put back at the end.
+# ---------------------------------------------------------------------------------------------
+
+# duo_debug.80  Day 0: save the seat holder and its level, set it to level 1 (no tier).
+country_event = {
+	id = duo_debug.80
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					any_owned_leader = {
+						is_councilor = yes
+						OR = {
+							is_councilor_type = councilor_research
+							is_councilor_type = councilor_research_nomadic
+							is_councilor_type = councilor_gestalt_cognitive
+						}
+					}
+				}
+			}
+			log = "duo test hoi_tiers: SKIPPED (the seat is empty)"
+		}
+		else = {
+			random_owned_leader = {
+				limit = {
+					is_councilor = yes
+					OR = {
+						is_councilor_type = councilor_research
+						is_councilor_type = councilor_research_nomadic
+						is_councilor_type = councilor_gestalt_cognitive
+					}
+				}
+				save_global_event_target_as = duo_t_hoi
+			}
+			duo_hoi_tier_update = yes
+			set_variable = { which = duo_t_hoi_orig value = duo_hoi_lvl }
+			event_target:duo_t_hoi = { set_skill = 1 }
+			duo_hoi_tier_update = yes
+			log = "duo test hoi_tiers: original level [This.duo_t_hoi_orig], now [This.duo_hoi_lvl]"
+		if = {
+			limit = { check_variable = { which = duo_hoi_lvl value = 1 } NOR = { has_modifier = duo_hoi_tier_4 has_modifier = duo_hoi_tier_8 has_modifier = duo_hoi_tier_10 } }
+			log = "duo test hoi_tier_reads_level: PASS"
+		}
+		else = { log = "duo test hoi_tier_reads_level: FAIL" }
+			country_event = { id = duo_debug.81 days = 1 }
+		}
+	}
+}
+
+# duo_debug.81  Day 1: read the limits with no tier, then level 4.
+country_event = {
+	id = duo_debug.81
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		set_variable = { which = duo_t_ds0 value = value:dyson_swarm_limit }
+		set_variable = { which = duo_t_af0 value = value:arc_furnace_limit }
+		event_target:duo_t_hoi = { set_skill = 4 }
+		duo_hoi_tier_update = yes
+		if = {
+			limit = { has_modifier = duo_hoi_tier_4 NOT = { has_modifier = duo_hoi_tier_8 } NOT = { has_modifier = duo_hoi_tier_10 } }
+			log = "duo test hoi_tier_4: PASS"
+		}
+		else = { log = "duo test hoi_tier_4: FAIL" }
+		country_event = { id = duo_debug.82 days = 1 }
+	}
+}
+
+# duo_debug.82  Day 2: level 4 limits (+1), then level 8.
+country_event = {
+	id = duo_debug.82
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		set_variable = { which = duo_t_ds1 value = value:dyson_swarm_limit }
+		subtract_variable = { which = duo_t_ds1 value = duo_t_ds0 }
+		set_variable = { which = duo_t_af1 value = value:arc_furnace_limit }
+		subtract_variable = { which = duo_t_af1 value = duo_t_af0 }
+		log = "duo test hoi_tier_4_limits: dyson swarm +[This.duo_t_ds1] arc furnace +[This.duo_t_af1]"
+		if = {
+			limit = { check_variable = { which = duo_t_ds1 value = 1 } check_variable = { which = duo_t_af1 value = 1 } }
+			log = "duo test hoi_tier_4_limits: PASS"
+		}
+		else = { log = "duo test hoi_tier_4_limits: FAIL" }
+		event_target:duo_t_hoi = { set_skill = 8 }
+		duo_hoi_tier_update = yes
+		if = {
+			limit = { has_modifier = duo_hoi_tier_8 NOT = { has_modifier = duo_hoi_tier_4 } NOT = { has_modifier = duo_hoi_tier_10 } }
+			log = "duo test hoi_tier_8: PASS"
+		}
+		else = { log = "duo test hoi_tier_8: FAIL" }
+		country_event = { id = duo_debug.83 days = 1 }
+	}
+}
+
+# duo_debug.83  Day 3: level 8 limits (+3 in total), then level 10.
+country_event = {
+	id = duo_debug.83
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		set_variable = { which = duo_t_ds1 value = value:dyson_swarm_limit }
+		subtract_variable = { which = duo_t_ds1 value = duo_t_ds0 }
+		set_variable = { which = duo_t_af1 value = value:arc_furnace_limit }
+		subtract_variable = { which = duo_t_af1 value = duo_t_af0 }
+		log = "duo test hoi_tier_8_limits: dyson swarm +[This.duo_t_ds1] arc furnace +[This.duo_t_af1]"
+		if = {
+			limit = { check_variable = { which = duo_t_ds1 value = 3 } check_variable = { which = duo_t_af1 value = 3 } }
+			log = "duo test hoi_tier_8_limits: PASS"
+		}
+		else = { log = "duo test hoi_tier_8_limits: FAIL" }
+		event_target:duo_t_hoi = { set_skill = 10 }
+		duo_hoi_tier_update = yes
+		if = {
+			limit = { has_modifier = duo_hoi_tier_10 NOT = { has_modifier = duo_hoi_tier_4 } NOT = { has_modifier = duo_hoi_tier_8 } }
+			log = "duo test hoi_tier_10: PASS"
+		}
+		else = { log = "duo test hoi_tier_10: FAIL" }
+		country_event = { id = duo_debug.84 days = 1 }
+	}
+}
+
+# duo_debug.84  Day 4: level 10 limits (unlimited), the switch, an empty seat, the Scholar; then
+# the seat holder goes back with its original level.
+country_event = {
+	id = duo_debug.84
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		set_variable = { which = duo_t_ds1 value = value:dyson_swarm_limit }
+		subtract_variable = { which = duo_t_ds1 value = duo_t_ds0 }
+		set_variable = { which = duo_t_af1 value = value:arc_furnace_limit }
+		subtract_variable = { which = duo_t_af1 value = duo_t_af0 }
+		log = "duo test hoi_tier_10_limits: dyson swarm +[This.duo_t_ds1] arc furnace +[This.duo_t_af1]"
+		if = {
+			limit = { check_variable = { which = duo_t_ds1 value >= 999 } check_variable = { which = duo_t_af1 value >= 999 } }
+			log = "duo test hoi_tier_10_limits: PASS"
+		}
+		else = { log = "duo test hoi_tier_10_limits: FAIL" }
+		set_country_flag = duo_test_hoi_tiers_off
+		duo_hoi_tier_update = yes
+		if = {
+			limit = { NOR = { has_modifier = duo_hoi_tier_4 has_modifier = duo_hoi_tier_8 has_modifier = duo_hoi_tier_10 } }
+			log = "duo test hoi_tier_switch_off: PASS"
+		}
+		else = { log = "duo test hoi_tier_switch_off: FAIL" }
+		remove_country_flag = duo_test_hoi_tiers_off
+		duo_hoi_tier_update = yes
+		event_target:duo_t_hoi = { remove_from_empire_council = yes }
+		duo_hoi_tier_update = yes
+		if = {
+			limit = { NOR = { has_modifier = duo_hoi_tier_4 has_modifier = duo_hoi_tier_8 has_modifier = duo_hoi_tier_10 } check_variable = { which = duo_hoi_lvl value = 0 } }
+			log = "duo test hoi_tier_follows_seat: PASS"
+		}
+		else = { log = "duo test hoi_tier_follows_seat: FAIL" }
+		if = {
+			limit = { is_gestalt = yes }
+			event_target:duo_t_hoi = { set_council_position = councilor_gestalt_cognitive }
+		}
+		else_if = {
+			limit = { is_nomadic = yes }
+			event_target:duo_t_hoi = { set_council_position = councilor_research_nomadic }
+		}
+		else = { event_target:duo_t_hoi = { set_council_position = councilor_research } }
+		if = { limit = { check_variable = { which = duo_t_hoi_orig value = 1 } } event_target:duo_t_hoi = { set_skill = 1 } }
+		if = { limit = { check_variable = { which = duo_t_hoi_orig value = 2 } } event_target:duo_t_hoi = { set_skill = 2 } }
+		if = { limit = { check_variable = { which = duo_t_hoi_orig value = 3 } } event_target:duo_t_hoi = { set_skill = 3 } }
+		if = { limit = { check_variable = { which = duo_t_hoi_orig value = 4 } } event_target:duo_t_hoi = { set_skill = 4 } }
+		if = { limit = { check_variable = { which = duo_t_hoi_orig value = 5 } } event_target:duo_t_hoi = { set_skill = 5 } }
+		if = { limit = { check_variable = { which = duo_t_hoi_orig value = 6 } } event_target:duo_t_hoi = { set_skill = 6 } }
+		if = { limit = { check_variable = { which = duo_t_hoi_orig value = 7 } } event_target:duo_t_hoi = { set_skill = 7 } }
+		if = { limit = { check_variable = { which = duo_t_hoi_orig value = 8 } } event_target:duo_t_hoi = { set_skill = 8 } }
+		if = { limit = { check_variable = { which = duo_t_hoi_orig value = 9 } } event_target:duo_t_hoi = { set_skill = 9 } }
+		if = { limit = { check_variable = { which = duo_t_hoi_orig value = 10 } } event_target:duo_t_hoi = { set_skill = 10 } }
+		duo_hoi_tier_update = yes
+		log = "duo test hoi_tiers: seat holder back at level [This.duo_hoi_lvl] (was [This.duo_t_hoi_orig])"
+		event_target:duo_scholar = {
+			if = {
+				limit = { NOR = { has_modifier = duo_hoi_tier_4 has_modifier = duo_hoi_tier_8 has_modifier = duo_hoi_tier_10 } }
+				log = "duo test hoi_tier_scholar_none: PASS"
+			}
+			else = { log = "duo test hoi_tier_scholar_none: FAIL" }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------------------------
+# A5 Nucleotide Isolation (TESTPLAN A5). Console: event duo_debug.85 on the player's empire.
+# Before: the three DNA flags are absent (unless a leviathan was already harvested). The test gives
+# the Mutation stage-3 tradition (flag and tradition, as vanilla's gate reads them) and fires
+# duo.70; a day later duo_debug.86 checks the flags. Then look in species modification for
+# Drake-Scaled, Voidling and Polymelic.
+# ---------------------------------------------------------------------------------------------
+country_event = {
+	id = duo_debug.85
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_mutation_nucleotide_isolation_tradition = yes }
+			log = "duo test nucleotide: the tradition was already held"
+		}
+		else = {
+			set_country_flag = genetic_ascension_stage_3_mutation
+			add_tradition = tr_mutation_stage_3_swap
+		}
+		if = {
+			limit = { has_mutation_nucleotide_isolation_tradition = yes }
+			log = "duo test nucleotide_gate: PASS"
+		}
+		else = { log = "duo test nucleotide_gate: FAIL (the vanilla gate still reads no)" }
+		country_event = { id = duo.70 }
+		country_event = { id = duo_debug.86 days = 1 }
+	}
+}
+
+country_event = {
+	id = duo_debug.86
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = duo_leviathan_traits_unlocked
+				has_country_flag = harvested_dragon_dna
+				has_country_flag = harvested_voidspawn_dna
+				has_country_flag = harvested_tiyanki_dna
+			}
+			log = "duo test nucleotide_leviathan_flags: PASS"
+		}
+		else = { log = "duo test nucleotide_leviathan_flags: FAIL" }
 	}
 }

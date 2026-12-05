@@ -166,19 +166,19 @@ duo_budget_line_all = {
 # Scope: the Scholar. Debug: the pool and both stockpiles for the main resources.
 duo_debug_log_pool = {
 	log = "duo pool energy: pool=\\[This.duo_P_energy] scholar=\\[This.duo_w_energy] line=\\[This.duo_bl_energy]"
-	event_target:duo_industrialist = { log = "duo pool energy: industrialist=\\[This.duo_w_energy] line=\\[This.duo_bl_energy] trade_line=\\[This.duo_tl]" }
+	event_target:duo_industrialist = { log = "duo pool energy: industrialist=\\[This.duo_w_energy] line=\\[This.duo_bl_energy]" }
 	log = "duo pool minerals: pool=\\[This.duo_P_minerals] scholar=\\[This.duo_w_minerals] line=\\[This.duo_bl_minerals]"
-	event_target:duo_industrialist = { log = "duo pool minerals: industrialist=\\[This.duo_w_minerals] line=\\[This.duo_bl_minerals] trade_line=\\[This.duo_tl]" }
+	event_target:duo_industrialist = { log = "duo pool minerals: industrialist=\\[This.duo_w_minerals] line=\\[This.duo_bl_minerals]" }
 	log = "duo pool food: pool=\\[This.duo_P_food] scholar=\\[This.duo_w_food] line=\\[This.duo_bl_food]"
-	event_target:duo_industrialist = { log = "duo pool food: industrialist=\\[This.duo_w_food] line=\\[This.duo_bl_food] trade_line=\\[This.duo_tl]" }
+	event_target:duo_industrialist = { log = "duo pool food: industrialist=\\[This.duo_w_food] line=\\[This.duo_bl_food]" }
 	log = "duo pool alloys: pool=\\[This.duo_P_alloys] scholar=\\[This.duo_w_alloys] line=\\[This.duo_bl_alloys]"
-	event_target:duo_industrialist = { log = "duo pool alloys: industrialist=\\[This.duo_w_alloys] line=\\[This.duo_bl_alloys] trade_line=\\[This.duo_tl]" }
+	event_target:duo_industrialist = { log = "duo pool alloys: industrialist=\\[This.duo_w_alloys] line=\\[This.duo_bl_alloys]" }
 	log = "duo pool consumer_goods: pool=\\[This.duo_P_consumer_goods] scholar=\\[This.duo_w_consumer_goods] line=\\[This.duo_bl_consumer_goods]"
-	event_target:duo_industrialist = { log = "duo pool consumer_goods: industrialist=\\[This.duo_w_consumer_goods] line=\\[This.duo_bl_consumer_goods] trade_line=\\[This.duo_tl]" }
+	event_target:duo_industrialist = { log = "duo pool consumer_goods: industrialist=\\[This.duo_w_consumer_goods] line=\\[This.duo_bl_consumer_goods]" }
 	log = "duo pool influence: pool=\\[This.duo_P_influence] scholar=\\[This.duo_w_influence] line=\\[This.duo_bl_influence]"
-	event_target:duo_industrialist = { log = "duo pool influence: industrialist=\\[This.duo_w_influence] line=\\[This.duo_bl_influence] trade_line=\\[This.duo_tl]" }
+	event_target:duo_industrialist = { log = "duo pool influence: industrialist=\\[This.duo_w_influence] line=\\[This.duo_bl_influence]" }
 	log = "duo pool unity: pool=\\[This.duo_P_unity] scholar=\\[This.duo_w_unity] line=\\[This.duo_bl_unity]"
-	event_target:duo_industrialist = { log = "duo pool unity: industrialist=\\[This.duo_w_unity] line=\\[This.duo_bl_unity] trade_line=\\[This.duo_tl]" }
+	event_target:duo_industrialist = { log = "duo pool unity: industrialist=\\[This.duo_w_unity] line=\\[This.duo_bl_unity]" }
 	log = "duo pool trade: pool=\\[This.duo_P_trade] scholar=\\[This.duo_w_trade] line=\\[This.duo_bl_trade]"
-	event_target:duo_industrialist = { log = "duo pool trade: industrialist=\\[This.duo_w_trade] line=\\[This.duo_bl_trade] trade_line=\\[This.duo_tl]" }
+	event_target:duo_industrialist = { log = "duo pool trade: industrialist=\\[This.duo_w_trade] line=\\[This.duo_bl_trade]" }
 }

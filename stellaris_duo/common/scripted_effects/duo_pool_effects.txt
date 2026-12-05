@@ -42,12 +42,19 @@ duo_pool_read = {
 # negative income) lost part of the monthly payment to the engine's clamp; the pool counts the
 # income instead of the clamped change. The income read on the 1st is the new month's, which
 # is close to the one just paid.
+# The income replaces the change only when it is larger (smaller, for a negative income): a
+# lump gain that filled the store on the same day, or a lump spend that emptied it, is a real
+# change and is kept (S2 test: 24K energy added the day before payday was lost; the mirror
+# case would have handed a spend back to the pool).
 duo_pool_clamp_fix = {
 	export_resource_income_to_variable = { resource = $RES$ variable = duo_inc }
+	set_variable = { which = duo_tmp2 value = duo_inc }
+	subtract_variable = { which = duo_tmp2 value = duo_d }
 	if = {
 		limit = {
 			check_variable = { which = duo_inc value > 0 }
 			check_variable = { which = duo_cap value > 0 }
+			check_variable = { which = duo_tmp2 value > 0 }
 		}
 		set_variable = { which = duo_tmp value = duo_cap }
 		subtract_variable = { which = duo_tmp value = duo_stk }
@@ -60,6 +67,7 @@ duo_pool_clamp_fix = {
 		limit = {
 			check_variable = { which = duo_inc value < 0 }
 			check_variable = { which = duo_stk value < 0.001 }
+			check_variable = { which = duo_tmp2 value < 0 }
 		}
 		set_variable = { which = duo_d value = duo_inc }
 	}
@@ -293,33 +301,40 @@ duo_budget_line_resource = {
 	add_modifier = { modifier = duo_budget_line_$RES$ days = -1 multiplier = duo_bl_$RES$ }
 }
 
-# Scope: the Scholar. Trade (DESIGN.md "Trade is a special case"). The Industrialist converts
-# nothing; its own trade income is moved to the Scholar each month, where the Scholar's policy
-# converts it once. Both lines cancel, so the ledger needs no correction for trade.
-#   duo_tl  the trade line in force on each empire (negative on the Industrialist)
-duo_trade_forward = {
-	event_target:duo_industrialist = {
-		duo_trade_no_conversion = yes
-		export_resource_income_to_variable = { resource = trade variable = duo_own_trade }
-		subtract_variable = { which = duo_own_trade value = duo_tl }
-		if = {
-			limit = { check_variable = { which = duo_own_trade value < 0 } }
-			set_variable = { which = duo_own_trade value = 0 }
-		}
-		set_variable = { which = duo_tl value = duo_own_trade }
-		multiply_variable = { which = duo_tl value = -1 }
-		remove_modifier = duo_trade_line
-		add_modifier = { modifier = duo_trade_line days = -1 multiplier = duo_tl }
-	}
-	set_variable = { which = duo_tl value = event_target:duo_industrialist.duo_own_trade }
+# Trade (DESIGN.md "Trade"; decided by the user 2026-12-04). Trade is free in both roles: no
+# penalty, and each empire converts its own trade at its own policy, into resources that are
+# pooled with their budget lines as usual. Trade itself is pooled through the ledger alone,
+# with no budget line, because a line paid in trade would be converted a second time by the
+# receiving empire's policy. Each top bar therefore shows only its own trade income, while
+# both stockpiles hold the shared trade.
+#
+# Scope: the Scholar. A save paired before 2026-12-04 carries the old forwarding: the trade
+# line on both empires (they cancel in the pool, so both go at once) and the Industrialist's
+# trade kept unconverted by script, whatever its policy screen showed. Run once, then marked by
+# duo_trade_free, which the pairing sets on new pairs. The Industrialist goes back to the vanilla
+# default policy with that policy's own conversion (copied from vanilla 4.6.1; a worker
+# cooperative gets Mutual Aid, the only option open to it). Gestalts keep vanilla's logistics
+# policy, which the old build never changed.
+duo_trade_legacy_clear = {
+	set_country_flag = duo_trade_free
 	remove_modifier = duo_trade_line
-	add_modifier = { modifier = duo_trade_line days = -1 multiplier = duo_tl }
-}
-
-# Scope: the Industrialist. "Handled by partner": all trade is kept as trade, the way the
-# vanilla gestalt policy does it (trade = 1). An empty conversion is not the same: it throws
-# the trade away (solo run 2026-12-03: 27 trade produced, income 0). Re-applied at pairing,
-# monthly and after any policy change.
-duo_trade_no_conversion = {
-	set_trade_conversions = { trade = 1 }
+	set_variable = { which = duo_tl value = 0 }
+	event_target:duo_industrialist = {
+		set_country_flag = duo_trade_free
+		remove_modifier = duo_trade_line
+		set_variable = { which = duo_tl value = 0 }
+		if = {
+			limit = { is_gestalt = no }
+			if = {
+				limit = { is_worker_coop_empire = no }
+				set_policy = { policy = trade_policy option = trade_policy_default cooldown = no }
+				set_trade_conversions = { trade = 0.5 energy = 0.5 }
+			}
+			else = {
+				set_policy = { policy = trade_policy option = trade_policy_mutual_aid cooldown = no }
+				set_trade_conversions = { trade = 0.25 energy = 0.20 minerals = 0.20 food = 0.20 unity = 0.075 }
+			}
+		}
+	}
+	log = "duo trade: old forwarding cleared; the Industrialist's trade policy is back to the vanilla default"
 }

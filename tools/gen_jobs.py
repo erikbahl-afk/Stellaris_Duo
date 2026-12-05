@@ -7,7 +7,8 @@ situation conditions counted as satisfied).
 
 Roles, from DESIGN.md:
   Industrialist: energy, minerals, food, alloys, refined motes/gases/crystals
-  Scholar:       physics/society/engineering research, unity, consumer goods, trade
+  Scholar:       physics/society/engineering research, unity, consumer goods
+  Trade belongs to neither role (decided 2026-12-04) and counts as neutral.
   Rare resources made without a minerals upkeep count as extraction, which pays full in either empire
   (round 7); made with a minerals upkeep they count as refining, which is Industrialist work.
   Everything else (influence, zro, dark matter, living metal, nanites, ...) is neutral.
@@ -26,7 +27,7 @@ from gen_bound_techs import Evaluator, PROFILES
 
 IND = {'energy', 'minerals', 'food', 'alloys'}
 RARE = {'volatile_motes', 'exotic_gases', 'rare_crystals'}
-SCH = {'physics_research', 'society_research', 'engineering_research', 'unity', 'consumer_goods', 'trade'}
+SCH = {'physics_research', 'society_research', 'engineering_research', 'unity', 'consumer_goods'}
 
 
 def amounts(block, variables):
