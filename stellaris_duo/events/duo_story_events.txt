@@ -24,6 +24,10 @@
 #    the popups are that id with the stretch appended: 610 routes to 6101, 6102, 6103, 6104. A milestone
 #    with fewer texts shows the nearest one (1140 routes to 11403 and 11404 only).
 #    The Pact: 110 and 111 route to 112 and 113 (with the wormhole) or 114 and 115 (without).
+#    Fewer texts: 16, 18 and 27 have stretches 2 to 4; the Head of Industry has two per level (1510 and
+#    1511 stretches 1 and 2, 1520 and 1521 stretches 2 and 3, 1530 and 1531 stretches 3 and 4).
+#    A loss (24101 to 24134) has two texts per popup, keys .desc.taken and .desc.destroyed, chosen by
+#    the global flag duo_story_loss_destroyed.
 #
 #  GLOBAL FLAGS
 #    duo_story_on                 the switch as read at game start and every month (also needs both partners alive)
@@ -2504,67 +2508,247 @@ country_event = {
 # duo_story.1510  Head of Industry, level 4: the Scholar's popup.
 country_event = {
 	id = duo_story.1510
-	title = duo_story.1510.name
-	desc = duo_story.1510.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.15102 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.15102 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step1 }
+			country_event = { id = duo_story.15102 }
+		}
+		else = { country_event = { id = duo_story.15101 } }
+	}
+}
+
+# duo_story.15101  The text for stretch 1.
+country_event = {
+	id = duo_story.15101
+	title = duo_story.15101.name
+	desc = duo_story.15101.desc
 	picture = GFX_evt_mining_station
 	is_triggered_only = yes
 
-	option = { name = duo_story.1510.a }
+	option = { name = duo_story.15101.a }
+}
+
+# duo_story.15102  The text for stretch 2.
+country_event = {
+	id = duo_story.15102
+	title = duo_story.15102.name
+	desc = duo_story.15102.desc
+	picture = GFX_evt_mining_station
+	is_triggered_only = yes
+
+	option = { name = duo_story.15102.a }
 }
 
 # duo_story.1511  Head of Industry, level 4: the Industrialist's popup.
 country_event = {
 	id = duo_story.1511
-	title = duo_story.1511.name
-	desc = duo_story.1511.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.15112 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.15112 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step1 }
+			country_event = { id = duo_story.15112 }
+		}
+		else = { country_event = { id = duo_story.15111 } }
+	}
+}
+
+# duo_story.15111  The text for stretch 1.
+country_event = {
+	id = duo_story.15111
+	title = duo_story.15111.name
+	desc = duo_story.15111.desc
 	picture = GFX_evt_mining_station
 	is_triggered_only = yes
 
-	option = { name = duo_story.1511.a }
+	option = { name = duo_story.15111.a }
+}
+
+# duo_story.15112  The text for stretch 2.
+country_event = {
+	id = duo_story.15112
+	title = duo_story.15112.name
+	desc = duo_story.15112.desc
+	picture = GFX_evt_mining_station
+	is_triggered_only = yes
+
+	option = { name = duo_story.15112.a }
 }
 
 # duo_story.1520  Head of Industry, level 8: the Scholar's popup.
 country_event = {
 	id = duo_story.1520
-	title = duo_story.1520.name
-	desc = duo_story.1520.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.15203 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.15203 }
+		}
+		else = { country_event = { id = duo_story.15202 } }
+	}
+}
+
+# duo_story.15202  The text for stretch 2.
+country_event = {
+	id = duo_story.15202
+	title = duo_story.15202.name
+	desc = duo_story.15202.desc
 	picture = GFX_evt_mining_operations
 	is_triggered_only = yes
 
-	option = { name = duo_story.1520.a }
+	option = { name = duo_story.15202.a }
+}
+
+# duo_story.15203  The text for stretch 3.
+country_event = {
+	id = duo_story.15203
+	title = duo_story.15203.name
+	desc = duo_story.15203.desc
+	picture = GFX_evt_mining_operations
+	is_triggered_only = yes
+
+	option = { name = duo_story.15203.a }
 }
 
 # duo_story.1521  Head of Industry, level 8: the Industrialist's popup.
 country_event = {
 	id = duo_story.1521
-	title = duo_story.1521.name
-	desc = duo_story.1521.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.15213 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.15213 }
+		}
+		else = { country_event = { id = duo_story.15212 } }
+	}
+}
+
+# duo_story.15212  The text for stretch 2.
+country_event = {
+	id = duo_story.15212
+	title = duo_story.15212.name
+	desc = duo_story.15212.desc
 	picture = GFX_evt_mining_operations
 	is_triggered_only = yes
 
-	option = { name = duo_story.1521.a }
+	option = { name = duo_story.15212.a }
+}
+
+# duo_story.15213  The text for stretch 3.
+country_event = {
+	id = duo_story.15213
+	title = duo_story.15213.name
+	desc = duo_story.15213.desc
+	picture = GFX_evt_mining_operations
+	is_triggered_only = yes
+
+	option = { name = duo_story.15213.a }
 }
 
 # duo_story.1530  Head of Industry, level 10: the Scholar's popup.
 country_event = {
 	id = duo_story.1530
-	title = duo_story.1530.name
-	desc = duo_story.1530.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.15304 }
+		}
+		else = { country_event = { id = duo_story.15303 } }
+	}
+}
+
+# duo_story.15303  The text for stretch 3.
+country_event = {
+	id = duo_story.15303
+	title = duo_story.15303.name
+	desc = duo_story.15303.desc
 	picture = GFX_evt_megastructure_construction
 	is_triggered_only = yes
 
-	option = { name = duo_story.1530.a }
+	option = { name = duo_story.15303.a }
+}
+
+# duo_story.15304  The text for stretch 4.
+country_event = {
+	id = duo_story.15304
+	title = duo_story.15304.name
+	desc = duo_story.15304.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.15304.a }
 }
 
 # duo_story.1531  Head of Industry, level 10: the Industrialist's popup.
 country_event = {
 	id = duo_story.1531
-	title = duo_story.1531.name
-	desc = duo_story.1531.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.15314 }
+		}
+		else = { country_event = { id = duo_story.15313 } }
+	}
+}
+
+# duo_story.15313  The text for stretch 3.
+country_event = {
+	id = duo_story.15313
+	title = duo_story.15313.name
+	desc = duo_story.15313.desc
 	picture = GFX_evt_megastructure_construction
 	is_triggered_only = yes
 
-	option = { name = duo_story.1531.a }
+	option = { name = duo_story.15313.a }
+}
+
+# duo_story.15314  The text for stretch 4.
+country_event = {
+	id = duo_story.15314
+	title = duo_story.15314.name
+	desc = duo_story.15314.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.15314.a }
 }
 
 # ----- 16  A great work -----
@@ -2572,45 +2756,209 @@ country_event = {
 # duo_story.1610  A great work. The Scholar's popup: we built it.
 country_event = {
 	id = duo_story.1610
-	title = duo_story.1610.name
-	desc = duo_story.1610.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.16104 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.16103 }
+		}
+		else = { country_event = { id = duo_story.16102 } }
+	}
+}
+
+# duo_story.16102  The text for stretch 2.
+country_event = {
+	id = duo_story.16102
+	title = duo_story.16102.name
+	desc = duo_story.16102.desc
 	picture = GFX_evt_megastructure_construction
 	is_triggered_only = yes
 
-	option = { name = duo_story.1610.a }
+	option = { name = duo_story.16102.a }
+}
+
+# duo_story.16103  The text for stretch 3.
+country_event = {
+	id = duo_story.16103
+	title = duo_story.16103.name
+	desc = duo_story.16103.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.16103.a }
+}
+
+# duo_story.16104  The text for stretch 4.
+country_event = {
+	id = duo_story.16104
+	title = duo_story.16104.name
+	desc = duo_story.16104.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.16104.a }
 }
 
 # duo_story.1611  A great work. The Industrialist's popup: the Scholar built it.
 country_event = {
 	id = duo_story.1611
-	title = duo_story.1611.name
-	desc = duo_story.1611.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.16114 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.16113 }
+		}
+		else = { country_event = { id = duo_story.16112 } }
+	}
+}
+
+# duo_story.16112  The text for stretch 2.
+country_event = {
+	id = duo_story.16112
+	title = duo_story.16112.name
+	desc = duo_story.16112.desc
 	picture = GFX_evt_megastructure_construction
 	is_triggered_only = yes
 
-	option = { name = duo_story.1611.a }
+	option = { name = duo_story.16112.a }
+}
+
+# duo_story.16113  The text for stretch 3.
+country_event = {
+	id = duo_story.16113
+	title = duo_story.16113.name
+	desc = duo_story.16113.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.16113.a }
+}
+
+# duo_story.16114  The text for stretch 4.
+country_event = {
+	id = duo_story.16114
+	title = duo_story.16114.name
+	desc = duo_story.16114.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.16114.a }
 }
 
 # duo_story.1612  A great work. The Scholar's popup: the Industrialist built it.
 country_event = {
 	id = duo_story.1612
-	title = duo_story.1612.name
-	desc = duo_story.1612.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.16124 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.16123 }
+		}
+		else = { country_event = { id = duo_story.16122 } }
+	}
+}
+
+# duo_story.16122  The text for stretch 2.
+country_event = {
+	id = duo_story.16122
+	title = duo_story.16122.name
+	desc = duo_story.16122.desc
 	picture = GFX_evt_megastructure_construction
 	is_triggered_only = yes
 
-	option = { name = duo_story.1612.a }
+	option = { name = duo_story.16122.a }
+}
+
+# duo_story.16123  The text for stretch 3.
+country_event = {
+	id = duo_story.16123
+	title = duo_story.16123.name
+	desc = duo_story.16123.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.16123.a }
+}
+
+# duo_story.16124  The text for stretch 4.
+country_event = {
+	id = duo_story.16124
+	title = duo_story.16124.name
+	desc = duo_story.16124.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.16124.a }
 }
 
 # duo_story.1613  A great work. The Industrialist's popup: we built it.
 country_event = {
 	id = duo_story.1613
-	title = duo_story.1613.name
-	desc = duo_story.1613.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.16134 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.16133 }
+		}
+		else = { country_event = { id = duo_story.16132 } }
+	}
+}
+
+# duo_story.16132  The text for stretch 2.
+country_event = {
+	id = duo_story.16132
+	title = duo_story.16132.name
+	desc = duo_story.16132.desc
 	picture = GFX_evt_megastructure_construction
 	is_triggered_only = yes
 
-	option = { name = duo_story.1613.a }
+	option = { name = duo_story.16132.a }
+}
+
+# duo_story.16133  The text for stretch 3.
+country_event = {
+	id = duo_story.16133
+	title = duo_story.16133.name
+	desc = duo_story.16133.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.16133.a }
+}
+
+# duo_story.16134  The text for stretch 4.
+country_event = {
+	id = duo_story.16134
+	title = duo_story.16134.name
+	desc = duo_story.16134.desc
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = { name = duo_story.16134.a }
 }
 
 # ----- 18  A capital comes of age -----
@@ -2618,45 +2966,209 @@ country_event = {
 # duo_story.1810  The first ecumenopolis. The Scholar's popup: ours.
 country_event = {
 	id = duo_story.1810
-	title = duo_story.1810.name
-	desc = duo_story.1810.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.18104 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.18103 }
+		}
+		else = { country_event = { id = duo_story.18102 } }
+	}
+}
+
+# duo_story.18102  The text for stretch 2.
+country_event = {
+	id = duo_story.18102
+	title = duo_story.18102.name
+	desc = duo_story.18102.desc
 	picture = GFX_evt_city_planet
 	is_triggered_only = yes
 
-	option = { name = duo_story.1810.a }
+	option = { name = duo_story.18102.a }
+}
+
+# duo_story.18103  The text for stretch 3.
+country_event = {
+	id = duo_story.18103
+	title = duo_story.18103.name
+	desc = duo_story.18103.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.18103.a }
+}
+
+# duo_story.18104  The text for stretch 4.
+country_event = {
+	id = duo_story.18104
+	title = duo_story.18104.name
+	desc = duo_story.18104.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.18104.a }
 }
 
 # duo_story.1811  The first ecumenopolis. The Industrialist's popup: the Scholar's.
 country_event = {
 	id = duo_story.1811
-	title = duo_story.1811.name
-	desc = duo_story.1811.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.18114 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.18113 }
+		}
+		else = { country_event = { id = duo_story.18112 } }
+	}
+}
+
+# duo_story.18112  The text for stretch 2.
+country_event = {
+	id = duo_story.18112
+	title = duo_story.18112.name
+	desc = duo_story.18112.desc
 	picture = GFX_evt_city_planet
 	is_triggered_only = yes
 
-	option = { name = duo_story.1811.a }
+	option = { name = duo_story.18112.a }
+}
+
+# duo_story.18113  The text for stretch 3.
+country_event = {
+	id = duo_story.18113
+	title = duo_story.18113.name
+	desc = duo_story.18113.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.18113.a }
+}
+
+# duo_story.18114  The text for stretch 4.
+country_event = {
+	id = duo_story.18114
+	title = duo_story.18114.name
+	desc = duo_story.18114.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.18114.a }
 }
 
 # duo_story.1812  The first ecumenopolis. The Scholar's popup: the Industrialist's.
 country_event = {
 	id = duo_story.1812
-	title = duo_story.1812.name
-	desc = duo_story.1812.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.18124 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.18123 }
+		}
+		else = { country_event = { id = duo_story.18122 } }
+	}
+}
+
+# duo_story.18122  The text for stretch 2.
+country_event = {
+	id = duo_story.18122
+	title = duo_story.18122.name
+	desc = duo_story.18122.desc
 	picture = GFX_evt_city_planet
 	is_triggered_only = yes
 
-	option = { name = duo_story.1812.a }
+	option = { name = duo_story.18122.a }
+}
+
+# duo_story.18123  The text for stretch 3.
+country_event = {
+	id = duo_story.18123
+	title = duo_story.18123.name
+	desc = duo_story.18123.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.18123.a }
+}
+
+# duo_story.18124  The text for stretch 4.
+country_event = {
+	id = duo_story.18124
+	title = duo_story.18124.name
+	desc = duo_story.18124.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.18124.a }
 }
 
 # duo_story.1813  The first ecumenopolis. The Industrialist's popup: ours.
 country_event = {
 	id = duo_story.1813
-	title = duo_story.1813.name
-	desc = duo_story.1813.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.18134 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.18133 }
+		}
+		else = { country_event = { id = duo_story.18132 } }
+	}
+}
+
+# duo_story.18132  The text for stretch 2.
+country_event = {
+	id = duo_story.18132
+	title = duo_story.18132.name
+	desc = duo_story.18132.desc
 	picture = GFX_evt_city_planet
 	is_triggered_only = yes
 
-	option = { name = duo_story.1813.a }
+	option = { name = duo_story.18132.a }
+}
+
+# duo_story.18133  The text for stretch 3.
+country_event = {
+	id = duo_story.18133
+	title = duo_story.18133.name
+	desc = duo_story.18133.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.18133.a }
+}
+
+# duo_story.18134  The text for stretch 4.
+country_event = {
+	id = duo_story.18134
+	title = duo_story.18134.name
+	desc = duo_story.18134.desc
+	picture = GFX_evt_city_planet
+	is_triggered_only = yes
+
+	option = { name = duo_story.18134.a }
 }
 
 # ----- 21  First contact -----
@@ -2824,45 +3336,381 @@ country_event = {
 # duo_story.2410  A loss. The Scholar's popup: we lost a world.
 country_event = {
 	id = duo_story.2410
-	title = duo_story.2410.name
-	desc = duo_story.2410.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.24104 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.24103 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step1 }
+			country_event = { id = duo_story.24102 }
+		}
+		else = { country_event = { id = duo_story.24101 } }
+	}
+}
+
+# duo_story.24101  The text for stretch 1.
+country_event = {
+	id = duo_story.24101
+	title = duo_story.24101.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24101.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24101.desc.taken
+	}
 	picture = GFX_evt_burning_settlement
 	is_triggered_only = yes
 
-	option = { name = duo_story.2410.a }
+	option = { name = duo_story.24101.a }
+}
+
+# duo_story.24102  The text for stretch 2.
+country_event = {
+	id = duo_story.24102
+	title = duo_story.24102.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24102.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24102.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24102.a }
+}
+
+# duo_story.24103  The text for stretch 3.
+country_event = {
+	id = duo_story.24103
+	title = duo_story.24103.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24103.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24103.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24103.a }
+}
+
+# duo_story.24104  The text for stretch 4.
+country_event = {
+	id = duo_story.24104
+	title = duo_story.24104.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24104.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24104.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24104.a }
 }
 
 # duo_story.2411  A loss. The Industrialist's popup: the Scholar lost a world.
 country_event = {
 	id = duo_story.2411
-	title = duo_story.2411.name
-	desc = duo_story.2411.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.24114 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.24113 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step1 }
+			country_event = { id = duo_story.24112 }
+		}
+		else = { country_event = { id = duo_story.24111 } }
+	}
+}
+
+# duo_story.24111  The text for stretch 1.
+country_event = {
+	id = duo_story.24111
+	title = duo_story.24111.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24111.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24111.desc.taken
+	}
 	picture = GFX_evt_burning_settlement
 	is_triggered_only = yes
 
-	option = { name = duo_story.2411.a }
+	option = { name = duo_story.24111.a }
+}
+
+# duo_story.24112  The text for stretch 2.
+country_event = {
+	id = duo_story.24112
+	title = duo_story.24112.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24112.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24112.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24112.a }
+}
+
+# duo_story.24113  The text for stretch 3.
+country_event = {
+	id = duo_story.24113
+	title = duo_story.24113.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24113.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24113.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24113.a }
+}
+
+# duo_story.24114  The text for stretch 4.
+country_event = {
+	id = duo_story.24114
+	title = duo_story.24114.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24114.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24114.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24114.a }
 }
 
 # duo_story.2412  A loss. The Scholar's popup: the Industrialist lost a world.
 country_event = {
 	id = duo_story.2412
-	title = duo_story.2412.name
-	desc = duo_story.2412.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.24124 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.24123 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step1 }
+			country_event = { id = duo_story.24122 }
+		}
+		else = { country_event = { id = duo_story.24121 } }
+	}
+}
+
+# duo_story.24121  The text for stretch 1.
+country_event = {
+	id = duo_story.24121
+	title = duo_story.24121.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24121.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24121.desc.taken
+	}
 	picture = GFX_evt_burning_settlement
 	is_triggered_only = yes
 
-	option = { name = duo_story.2412.a }
+	option = { name = duo_story.24121.a }
+}
+
+# duo_story.24122  The text for stretch 2.
+country_event = {
+	id = duo_story.24122
+	title = duo_story.24122.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24122.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24122.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24122.a }
+}
+
+# duo_story.24123  The text for stretch 3.
+country_event = {
+	id = duo_story.24123
+	title = duo_story.24123.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24123.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24123.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24123.a }
+}
+
+# duo_story.24124  The text for stretch 4.
+country_event = {
+	id = duo_story.24124
+	title = duo_story.24124.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24124.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24124.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24124.a }
 }
 
 # duo_story.2413  A loss. The Industrialist's popup: we lost a world.
 country_event = {
 	id = duo_story.2413
-	title = duo_story.2413.name
-	desc = duo_story.2413.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.24134 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.24133 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step1 }
+			country_event = { id = duo_story.24132 }
+		}
+		else = { country_event = { id = duo_story.24131 } }
+	}
+}
+
+# duo_story.24131  The text for stretch 1.
+country_event = {
+	id = duo_story.24131
+	title = duo_story.24131.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24131.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24131.desc.taken
+	}
 	picture = GFX_evt_burning_settlement
 	is_triggered_only = yes
 
-	option = { name = duo_story.2413.a }
+	option = { name = duo_story.24131.a }
+}
+
+# duo_story.24132  The text for stretch 2.
+country_event = {
+	id = duo_story.24132
+	title = duo_story.24132.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24132.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24132.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24132.a }
+}
+
+# duo_story.24133  The text for stretch 3.
+country_event = {
+	id = duo_story.24133
+	title = duo_story.24133.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24133.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24133.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24133.a }
+}
+
+# duo_story.24134  The text for stretch 4.
+country_event = {
+	id = duo_story.24134
+	title = duo_story.24134.name
+	desc = {
+		trigger = { has_global_flag = duo_story_loss_destroyed }
+		text = duo_story.24134.desc.destroyed
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = duo_story_loss_destroyed } }
+		text = duo_story.24134.desc.taken
+	}
+	picture = GFX_evt_burning_settlement
+	is_triggered_only = yes
+
+	option = { name = duo_story.24134.a }
 }
 
 # ----- 26  A federation -----
@@ -2870,23 +3718,135 @@ country_event = {
 # duo_story.2610  A federation together: the Scholar's popup.
 country_event = {
 	id = duo_story.2610
-	title = duo_story.2610.name
-	desc = duo_story.2610.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.26104 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.26103 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step1 }
+			country_event = { id = duo_story.26102 }
+		}
+		else = { country_event = { id = duo_story.26101 } }
+	}
+}
+
+# duo_story.26101  The text for stretch 1.
+country_event = {
+	id = duo_story.26101
+	title = duo_story.26101.name
+	desc = duo_story.26101.desc
 	picture = GFX_evt_federation_fleet
 	is_triggered_only = yes
 
-	option = { name = duo_story.2610.a }
+	option = { name = duo_story.26101.a }
+}
+
+# duo_story.26102  The text for stretch 2.
+country_event = {
+	id = duo_story.26102
+	title = duo_story.26102.name
+	desc = duo_story.26102.desc
+	picture = GFX_evt_federation_fleet
+	is_triggered_only = yes
+
+	option = { name = duo_story.26102.a }
+}
+
+# duo_story.26103  The text for stretch 3.
+country_event = {
+	id = duo_story.26103
+	title = duo_story.26103.name
+	desc = duo_story.26103.desc
+	picture = GFX_evt_federation_fleet
+	is_triggered_only = yes
+
+	option = { name = duo_story.26103.a }
+}
+
+# duo_story.26104  The text for stretch 4.
+country_event = {
+	id = duo_story.26104
+	title = duo_story.26104.name
+	desc = duo_story.26104.desc
+	picture = GFX_evt_federation_fleet
+	is_triggered_only = yes
+
+	option = { name = duo_story.26104.a }
 }
 
 # duo_story.2611  A federation together: the Industrialist's popup.
 country_event = {
 	id = duo_story.2611
-	title = duo_story.2611.name
-	desc = duo_story.2611.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.26114 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.26113 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step1 }
+			country_event = { id = duo_story.26112 }
+		}
+		else = { country_event = { id = duo_story.26111 } }
+	}
+}
+
+# duo_story.26111  The text for stretch 1.
+country_event = {
+	id = duo_story.26111
+	title = duo_story.26111.name
+	desc = duo_story.26111.desc
 	picture = GFX_evt_federation_fleet
 	is_triggered_only = yes
 
-	option = { name = duo_story.2611.a }
+	option = { name = duo_story.26111.a }
+}
+
+# duo_story.26112  The text for stretch 2.
+country_event = {
+	id = duo_story.26112
+	title = duo_story.26112.name
+	desc = duo_story.26112.desc
+	picture = GFX_evt_federation_fleet
+	is_triggered_only = yes
+
+	option = { name = duo_story.26112.a }
+}
+
+# duo_story.26113  The text for stretch 3.
+country_event = {
+	id = duo_story.26113
+	title = duo_story.26113.name
+	desc = duo_story.26113.desc
+	picture = GFX_evt_federation_fleet
+	is_triggered_only = yes
+
+	option = { name = duo_story.26113.a }
+}
+
+# duo_story.26114  The text for stretch 4.
+country_event = {
+	id = duo_story.26114
+	title = duo_story.26114.name
+	desc = duo_story.26114.desc
+	picture = GFX_evt_federation_fleet
+	is_triggered_only = yes
+
+	option = { name = duo_story.26114.a }
 }
 
 # ----- 27  Custodian -----
@@ -2894,45 +3854,209 @@ country_event = {
 # duo_story.2710  Custodian. The Scholar's popup: we are the Custodian.
 country_event = {
 	id = duo_story.2710
-	title = duo_story.2710.name
-	desc = duo_story.2710.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.27104 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.27103 }
+		}
+		else = { country_event = { id = duo_story.27102 } }
+	}
+}
+
+# duo_story.27102  The text for stretch 2.
+country_event = {
+	id = duo_story.27102
+	title = duo_story.27102.name
+	desc = duo_story.27102.desc
 	picture = GFX_evt_galactic_senate
 	is_triggered_only = yes
 
-	option = { name = duo_story.2710.a }
+	option = { name = duo_story.27102.a }
+}
+
+# duo_story.27103  The text for stretch 3.
+country_event = {
+	id = duo_story.27103
+	title = duo_story.27103.name
+	desc = duo_story.27103.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.27103.a }
+}
+
+# duo_story.27104  The text for stretch 4.
+country_event = {
+	id = duo_story.27104
+	title = duo_story.27104.name
+	desc = duo_story.27104.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.27104.a }
 }
 
 # duo_story.2711  Custodian. The Industrialist's popup: the Scholar is the Custodian.
 country_event = {
 	id = duo_story.2711
-	title = duo_story.2711.name
-	desc = duo_story.2711.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.27114 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.27113 }
+		}
+		else = { country_event = { id = duo_story.27112 } }
+	}
+}
+
+# duo_story.27112  The text for stretch 2.
+country_event = {
+	id = duo_story.27112
+	title = duo_story.27112.name
+	desc = duo_story.27112.desc
 	picture = GFX_evt_galactic_senate
 	is_triggered_only = yes
 
-	option = { name = duo_story.2711.a }
+	option = { name = duo_story.27112.a }
+}
+
+# duo_story.27113  The text for stretch 3.
+country_event = {
+	id = duo_story.27113
+	title = duo_story.27113.name
+	desc = duo_story.27113.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.27113.a }
+}
+
+# duo_story.27114  The text for stretch 4.
+country_event = {
+	id = duo_story.27114
+	title = duo_story.27114.name
+	desc = duo_story.27114.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.27114.a }
 }
 
 # duo_story.2712  Custodian. The Scholar's popup: the Industrialist is the Custodian.
 country_event = {
 	id = duo_story.2712
-	title = duo_story.2712.name
-	desc = duo_story.2712.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.27124 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.27123 }
+		}
+		else = { country_event = { id = duo_story.27122 } }
+	}
+}
+
+# duo_story.27122  The text for stretch 2.
+country_event = {
+	id = duo_story.27122
+	title = duo_story.27122.name
+	desc = duo_story.27122.desc
 	picture = GFX_evt_galactic_senate
 	is_triggered_only = yes
 
-	option = { name = duo_story.2712.a }
+	option = { name = duo_story.27122.a }
+}
+
+# duo_story.27123  The text for stretch 3.
+country_event = {
+	id = duo_story.27123
+	title = duo_story.27123.name
+	desc = duo_story.27123.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.27123.a }
+}
+
+# duo_story.27124  The text for stretch 4.
+country_event = {
+	id = duo_story.27124
+	title = duo_story.27124.name
+	desc = duo_story.27124.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.27124.a }
 }
 
 # duo_story.2713  Custodian. The Industrialist's popup: we are the Custodian.
 country_event = {
 	id = duo_story.2713
-	title = duo_story.2713.name
-	desc = duo_story.2713.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.27134 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.27133 }
+		}
+		else = { country_event = { id = duo_story.27132 } }
+	}
+}
+
+# duo_story.27132  The text for stretch 2.
+country_event = {
+	id = duo_story.27132
+	title = duo_story.27132.name
+	desc = duo_story.27132.desc
 	picture = GFX_evt_galactic_senate
 	is_triggered_only = yes
 
-	option = { name = duo_story.2713.a }
+	option = { name = duo_story.27132.a }
+}
+
+# duo_story.27133  The text for stretch 3.
+country_event = {
+	id = duo_story.27133
+	title = duo_story.27133.name
+	desc = duo_story.27133.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.27133.a }
+}
+
+# duo_story.27134  The text for stretch 4.
+country_event = {
+	id = duo_story.27134
+	title = duo_story.27134.name
+	desc = duo_story.27134.desc
+	picture = GFX_evt_galactic_senate
+	is_triggered_only = yes
+
+	option = { name = duo_story.27134.a }
 }
 
 # ----- 28  The ancients -----
@@ -2940,23 +4064,135 @@ country_event = {
 # duo_story.2810  The ancients: the Scholar's popup.
 country_event = {
 	id = duo_story.2810
-	title = duo_story.2810.name
-	desc = duo_story.2810.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.28104 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.28103 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step1 }
+			country_event = { id = duo_story.28102 }
+		}
+		else = { country_event = { id = duo_story.28101 } }
+	}
+}
+
+# duo_story.28101  The text for stretch 1.
+country_event = {
+	id = duo_story.28101
+	title = duo_story.28101.name
+	desc = duo_story.28101.desc
 	picture = GFX_evt_fallen_empire
 	is_triggered_only = yes
 
-	option = { name = duo_story.2810.a }
+	option = { name = duo_story.28101.a }
+}
+
+# duo_story.28102  The text for stretch 2.
+country_event = {
+	id = duo_story.28102
+	title = duo_story.28102.name
+	desc = duo_story.28102.desc
+	picture = GFX_evt_fallen_empire
+	is_triggered_only = yes
+
+	option = { name = duo_story.28102.a }
+}
+
+# duo_story.28103  The text for stretch 3.
+country_event = {
+	id = duo_story.28103
+	title = duo_story.28103.name
+	desc = duo_story.28103.desc
+	picture = GFX_evt_fallen_empire
+	is_triggered_only = yes
+
+	option = { name = duo_story.28103.a }
+}
+
+# duo_story.28104  The text for stretch 4.
+country_event = {
+	id = duo_story.28104
+	title = duo_story.28104.name
+	desc = duo_story.28104.desc
+	picture = GFX_evt_fallen_empire
+	is_triggered_only = yes
+
+	option = { name = duo_story.28104.a }
 }
 
 # duo_story.2811  The ancients: the Industrialist's popup.
 country_event = {
 	id = duo_story.2811
-	title = duo_story.2811.name
-	desc = duo_story.2811.desc
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = duo_story_techs_step3 }
+			country_event = { id = duo_story.28114 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step2 }
+			country_event = { id = duo_story.28113 }
+		}
+		else_if = {
+			limit = { has_global_flag = duo_story_techs_step1 }
+			country_event = { id = duo_story.28112 }
+		}
+		else = { country_event = { id = duo_story.28111 } }
+	}
+}
+
+# duo_story.28111  The text for stretch 1.
+country_event = {
+	id = duo_story.28111
+	title = duo_story.28111.name
+	desc = duo_story.28111.desc
 	picture = GFX_evt_fallen_empire
 	is_triggered_only = yes
 
-	option = { name = duo_story.2811.a }
+	option = { name = duo_story.28111.a }
+}
+
+# duo_story.28112  The text for stretch 2.
+country_event = {
+	id = duo_story.28112
+	title = duo_story.28112.name
+	desc = duo_story.28112.desc
+	picture = GFX_evt_fallen_empire
+	is_triggered_only = yes
+
+	option = { name = duo_story.28112.a }
+}
+
+# duo_story.28113  The text for stretch 3.
+country_event = {
+	id = duo_story.28113
+	title = duo_story.28113.name
+	desc = duo_story.28113.desc
+	picture = GFX_evt_fallen_empire
+	is_triggered_only = yes
+
+	option = { name = duo_story.28113.a }
+}
+
+# duo_story.28114  The text for stretch 4.
+country_event = {
+	id = duo_story.28114
+	title = duo_story.28114.name
+	desc = duo_story.28114.desc
+	picture = GFX_evt_fallen_empire
+	is_triggered_only = yes
+
+	option = { name = duo_story.28114.a }
 }
 
 # ----- 32  The crisis arrives (text by crisis) -----
