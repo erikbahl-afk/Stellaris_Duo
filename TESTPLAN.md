@@ -108,3 +108,22 @@ Game settings for the next sessions (the user's item 5, to decide): fewer AI emp
 | B6 | Pass: pool −200, both stockpiles 0, repaid at the next payday, modifier gone. Found and fixed a clamping bug on the way (DESIGN.md, step 2 notes): a lump that filled the store the day before the payday sync was dropped. Re-tested on the S3 save: kept. | S2, S3 |
 | B7 | Pass: conversion set back to none, the Industrialist's own trade income about 0 from the next month, its trade reaches the Scholar. | S2 |
 | B9 | Pass: handover from the planet's decision, resettled the next day. | S2 |
+
+## Results, 2026-12-05 (24-hour run: two computers, then single player)
+
+| Item | Result | Run |
+| --- | --- | --- |
+| M1 | Pass: two humans paired through the role popups, the second pick changed nothing, the day-1 setup ran on both screens. | M1 |
+| M-a | Partly seen: the Head of Industry seat renamed and filled on the client, 0 research options for the Industrialist (expected for two regular empires), quarterly reports shown. Found and fixed: unanswered reports stacked (`duo_q_report_open`). Story popups not built yet. | M1 |
+| B10 | Pass on a real client: full trade income, each empire its own policy, trade stock equal, pool trade line 0. | M1 |
+| M-b | Pass: both players sold energy on the same paused day; debt shown on both, repaid, modifier gone. | M2 |
+| M-c | Pass: saved, both left, the client updated from GitHub, the host loaded the save, the client rejoined; no out-of-sync. | M2 |
+| M-d | Pass with one out-of-sync (economy) right after the hot join, cleared by Resync. Rejoining needs a different player name. | M2 |
+| M-e | Pass: the dated `duo` lines of both `game.log` files hashed the same at every comparison, 2200 to 2207. | M1, M2 |
+| M-k | Pass: the self-test edict run from the client gave 53 PASS, 0 FAIL, 3 SKIPPED. | M1 |
+| M-l | Skipped: tests stay at Normal speed or slower. | none |
+| M-f, M-g, M-i, M-m | Not yet: the client's laptop lost power at 2207.11.18. | none |
+| A2 (again) | The 2285 seat error ("Can't assign to Council position that doesn't exist in government"): fixed by seating only the Industrialist's own leader. New check `head_of_industry_refill`: PASS for a regular and a machine Industrialist; the old 2250 save's empty seat filled through the new code. | single player |
+| Pair end | Fixed: the research block stayed on a surviving Industrialist. New console test `duo_debug.90`: three checks PASS, popup shown to the human survivor, no Duo script after the end. Open for the user: the survivor keeps its role and its research-option lock. | single player |
+| Trade clean-up | Pass on the pre-redesign 2250 save: cleared once on the first research pulse, audit clean through 2289. | single player |
+| Long soak | Pass: 2251 to 2289 in observer mode, 1,728,750 audit checks with 0 mismatches, no mod line in `error.log`. | single player |
