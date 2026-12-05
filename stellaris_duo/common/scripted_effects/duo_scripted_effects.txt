@@ -127,11 +127,28 @@ duo_forward_research_field = {
 	set_variable = { which = duo_line_$FIELD$ value = event_target:duo_industrialist.duo_own_$FIELD$ }
 	event_target:duo_industrialist = {
 		set_variable = { which = duo_line_$FIELD$ value = event_target:duo_scholar.duo_own_$FIELD$ }
-		remove_modifier = duo_research_line_$FIELD$
-		add_modifier = { modifier = duo_research_line_$FIELD$ days = -1 multiplier = duo_line_$FIELD$ }
+		duo_apply_research_line = { FIELD = $FIELD$ }
 	}
+	duo_apply_research_line = { FIELD = $FIELD$ }
+}
+
+# Put the research line duo_line_FIELD on the receiver. Scope: the receiver. The receiver's
+# country research multiplier scales the injected base output (probe 2026-12-05: a nomadic
+# Industrialist in the nomad economy's critical stage, -75%, showed income = own + 0.25 x line,
+# so its own output read as 0 for years), so the modifier carries line / (1 + multiplier): the
+# receiver gets exactly the partner's output, and income minus duo_line_FIELD is again its own.
+# The factor is floored at 0.05 so a -100% multiplier does not divide by zero.
+duo_apply_research_line = {
+	export_modifier_to_variable = { modifier = country_$FIELD$_research_produces_mult variable = duo_rf_$FIELD$ }
+	change_variable = { which = duo_rf_$FIELD$ value = 1 }
+	if = {
+		limit = { check_variable = { which = duo_rf_$FIELD$ value < 0.05 } }
+		set_variable = { which = duo_rf_$FIELD$ value = 0.05 }
+	}
+	set_variable = { which = duo_li_$FIELD$ value = duo_line_$FIELD$ }
+	divide_variable = { which = duo_li_$FIELD$ value = duo_rf_$FIELD$ }
 	remove_modifier = duo_research_line_$FIELD$
-	add_modifier = { modifier = duo_research_line_$FIELD$ days = -1 multiplier = duo_line_$FIELD$ }
+	add_modifier = { modifier = duo_research_line_$FIELD$ days = -1 multiplier = duo_li_$FIELD$ }
 }
 
 # One-off research forwarding for one field. Scope: the Scholar. FIELD as above.

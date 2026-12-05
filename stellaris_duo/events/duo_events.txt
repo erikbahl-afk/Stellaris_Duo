@@ -210,7 +210,18 @@ country_event = {
 				log = "duo research stock forwarded: [This.duo_fwd_physics]/[This.duo_fwd_society]/[This.duo_fwd_engineering]"
 				event_target:duo_industrialist = {
 					log = "duo research lines: industrialist gets [This.duo_line_physics]/[This.duo_line_society]/[This.duo_line_engineering]"
+					# Probe (2026-12-05 nomadic soak: the Scholar's line read 0 in long stretches): the
+					# raw income the forward read, before its own line was taken off. The engine
+					# recalculates income only at the monthly tick, so this is the same reading.
+					export_resource_income_to_variable = { resource = physics_research variable = duo_dbg_inc_physics }
+					export_resource_income_to_variable = { resource = society_research variable = duo_dbg_inc_society }
+					export_resource_income_to_variable = { resource = engineering_research variable = duo_dbg_inc_engineering }
+					log = "duo research income: industrialist [This.duo_dbg_inc_physics]/[This.duo_dbg_inc_society]/[This.duo_dbg_inc_engineering], own read [This.duo_own_physics]/[This.duo_own_society]/[This.duo_own_engineering], factor [This.duo_rf_physics]/[This.duo_rf_society]/[This.duo_rf_engineering]"
 				}
+				export_resource_income_to_variable = { resource = physics_research variable = duo_dbg_inc_physics }
+				export_resource_income_to_variable = { resource = society_research variable = duo_dbg_inc_society }
+				export_resource_income_to_variable = { resource = engineering_research variable = duo_dbg_inc_engineering }
+				log = "duo research income: scholar [This.duo_dbg_inc_physics]/[This.duo_dbg_inc_society]/[This.duo_dbg_inc_engineering], own read [This.duo_own_physics]/[This.duo_own_society]/[This.duo_own_engineering], factor [This.duo_rf_physics]/[This.duo_rf_society]/[This.duo_rf_engineering]"
 			}
 		}
 		# Trade is free in both roles and pooled through the ledger alone (decided by the user
