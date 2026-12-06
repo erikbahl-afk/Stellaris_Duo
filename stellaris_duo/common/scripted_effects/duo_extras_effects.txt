@@ -116,30 +116,38 @@ duo_fill_hoi_seat = {
 # the partner, and the giver's activation cooldown (the country modifier relic_activation_cooldown,
 # HOOKS.md) goes with it for its remaining days, unless the partner already has a cooldown.
 # ---------------------------------------------------------------------------------------------
+# The partner is named through the pair's global targets, not a target saved here: the event
+# option's effect is also read for its tooltip when the popup opens, where a target saved inside
+# the effect is undefined ("Undefined event target: duo_gift_to", seen 2026-12-05).
 duo_gift_relic = {
 	if = {
 		limit = { has_country_flag = duo_role_industrialist }
-		event_target:duo_scholar = { save_event_target_as = duo_gift_to }
+		duo_gift_relic_to = { RELIC = $RELIC$ TO = duo_scholar }
 	}
 	else = {
-		event_target:duo_industrialist = { save_event_target_as = duo_gift_to }
+		duo_gift_relic_to = { RELIC = $RELIC$ TO = duo_industrialist }
 	}
+}
+
+# Country scope: the giver. TO is the receiver's global event target (duo_scholar or
+# duo_industrialist).
+duo_gift_relic_to = {
 	remove_relic = $RELIC$
-	event_target:duo_gift_to = { add_relic = $RELIC$ }
+	event_target:$TO$ = { add_relic = $RELIC$ }
 	if = {
 		limit = {
 			has_modifier = relic_activation_cooldown
-			event_target:duo_gift_to = { NOT = { has_modifier = relic_activation_cooldown } }
+			event_target:$TO$ = { NOT = { has_modifier = relic_activation_cooldown } }
 		}
 		export_modifier_duration_to_variable = { modifier = relic_activation_cooldown variable = duo_relic_cd }
-		event_target:duo_gift_to = {
+		event_target:$TO$ = {
 			set_variable = { which = duo_relic_cd value = prev.duo_relic_cd }
 			add_modifier = { modifier = relic_activation_cooldown days = 1 time_multiplier = duo_relic_cd }
 		}
 	}
 	if = {
 		limit = { has_global_flag = duo_debug }
-		event_target:duo_gift_to = { log = "duo relic gifted to \\[This.GetName]" }
+		event_target:$TO$ = { log = "duo relic gifted to \\[This.GetName]" }
 	}
 }
 
