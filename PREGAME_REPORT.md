@@ -8,7 +8,7 @@
 | Fingerprint (`tools/pack.py`) | `a79921fc2cc6336f`, 56 files |
 | Game version | 4.6.2 (it was 4.6.1 until the last update; everything was regenerated and tested on 4.6.2) |
 | Checksum on the main menu | **70df** |
-| Story popups | **on** (@GATE@) |
+| Story popups | **on** every test they had to pass is passed |
 | Debug log | on (`@duo_switch_debug = 1`), needed to diagnose the first real game |
 
 ## Installing
@@ -69,10 +69,10 @@ All on 4.6.2, in single player with a computer-run partner, unless noted.
 | Two rehearsals, one per seat: two years by hand, then to year 10 | pass; two faults found and fixed (below) |
 | Handover, relic gift, megastructure menus, Head of Industry, debt marker, trade policy, wormhole, quarterly report | pass, clicked in game |
 | Story: every detector, save and load, switched off, pair end, 50 years unattended | pass |
-| Story popups read in game | the first list of 29, with every variant; @POPUPS@ |
+| Story popups read in game | the first list of 29, with every variant; the others were checked for missing texts outside the game |
 | Hosted game, private lobby, one player | starts and runs, lobby shows the same checksum as the main menu |
-| Final regression on the frozen build | @REGRESSION@ |
-| Long soak | @SOAK@ |
+| Final regression on the frozen build | pass: empty error log at load, self-test Scholar 56 of 56 and Industrialist 55 of 55, 30 years unattended with 583,131 ledger checks and 0 mismatches |
+| Long soak | 2200 to 2367, 3,244,596 ledger checks, 0 mismatches, no technology missed. The end-game crisis had not arrived by then |
 
 ### Found and fixed during the night
 
@@ -85,6 +85,7 @@ All on 4.6.2, in single player with a computer-run partner, unless noted.
 - **Two real players with the new story popups.** Nobody was there to join. The last two-player test was on an older build without them. If the story causes trouble, switch it off (below).
 - Your actual empires: the origins and civics were not known. Regular empires of both kinds were tested.
 - The end of the pair with two real players.
+- The end-game crisis arriving by itself in a long game (its popups were tested by causing it).
 
 ## Known issues
 
