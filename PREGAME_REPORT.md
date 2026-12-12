@@ -27,6 +27,7 @@ The host's computer already runs from the same unpacked files. The partner gets 
 - The numbers at the top are stale on the first day and right from the first of February.
 - The two capitals are joined by a wormhole.
 - **Sign the defensive pact in the first days; the mod cannot do it for you.** One of you opens Contacts, picks the partner, then Diplomacy, and chooses **Establish Embassy**. The partner accepts. About a month later **Form Defensive Pact** is available; the partner accepts again. It costs no influence. Without it, nothing stops a war between the two of you: if one of you drops out and the computer takes over that empire, it can declare war on the other (this happened in a test).
+- **Pick an Industrialist species that eats food.** The Industrialist makes the food for both. A rock species (Lithoid) or a machine empire grows none, so a Scholar whose people eat starves within months (seen in a test). With such an Industrialist, the Scholar needs farms of its own or must buy food.
 - Work outside your role yields 90% less. Trade is the exception: both roles make it at full strength.
 - A technology one of you gets, the other gets too. Each of you gets a report every three months with what came over.
 
