@@ -8,6 +8,34 @@ Two people start a real multiplayer campaign with this mod at about **11:30 PST 
 
 The user's request, in their words: integrate the story popups into the mod, adding and fixing where needed, then test and patch the entire mod as much as possible, with no input after the initial permissions.
 
+## Setup by the user, before leaving
+
+The session may not change system or Steam settings, so these are the user's:
+
+1. **No sleep, no lock.** Windows Settings, System, Power: screen and sleep timeouts to Never. Accounts, Sign-in options: require sign-in after being away, Never. Screen saver off. Leave the monitor on (dim it if needed): switching it off can rearrange the desktop.
+2. **No restart.** Windows Update: pause updates. A restart ends game control for the night.
+3. **Nothing that steals the foreground.** Game Bar off (Settings, Gaming). Do not disturb on. Close other games and the Paradox launcher.
+4. **Steam** running and signed in, Stellaris up to date, no download queued.
+5. **The session.** A new local session in the Claude desktop app, opened in the same folder as the earlier runs (the Stellaris user-data folder), automatic permission mode, the model and effort used for the earlier runs. Paste the opening message below, with the answers filled in.
+6. **Stay for the preflight** (about 20 minutes): approve the access card for Stellaris and anything else the session asks for, and wait until it reports the preflight as passed.
+
+## Opening message
+
+```
+Pre-game run. You are on the game computer. In mod\_duo_repo under the Stellaris user-data folder, run git pull, then read PREGAME.md and follow it exactly.
+
+For this run I allow: everything in rule 5 of OVERNIGHT.md; git commit and git push to the branch claude/funny-johnson-5b40s8; creating and deleting a heartbeat schedule for this session; starting, closing and force-closing Stellaris; subagents on smaller models.
+
+Answers:
+1. Game start: 11:30 PST on 2026-12-12.
+2. Tomorrow's empires: Scholar = regular, Industrialist = regular. Other details I know (origins, civics, galaxy size, number of AI empires, difficulty): none yet.
+3. Languages: both players English. Other mods: none. Host: this computer.
+4. Story popups: ship switched on only if the story gate passes.
+5. Pair end: leave as built.
+
+Do phase 0 now, while I am here. Report each preflight line as pass or fail and tell me when I can leave. After that, ask me nothing: decide by the runbook and keep going until the report is delivered.
+```
+
 ## Deadlines (PST, the game computer's clock)
 
 | Time | What |
@@ -64,7 +92,7 @@ Units:
 
 - **1.1 Static, no game (a subagent can do it while 1.2 runs).** Every on_action the story hooks use exists in vanilla with the scopes the story file assumes. Every trigger, effect and scope from the review's token list exists in the 4.6.1 script documentation. Fix what is wrong.
 - **1.2 Load.** The game loads with the story files and adds no line to `error.log`.
-- **1.3 Every popup renders.** As the Scholar, then as the Industrialist: open each of the 168 popups from the console (`event duo_story.<id>`; build a debug event or a console batch file that walks them). For each: a title, a body and an option, no raw key, no empty name where a saved target is expected (set the targets and the crisis flag first), and no new `error.log` line. Fix texts that contradict the game state they appear in.
+- **1.3 Every popup renders.** As the Scholar, then as the Industrialist: open each of the 168 popups from the console (`event duo_story.<id>`; build a debug event or a console batch file that walks them). `data/story_popups.md` lists every popup with its seat, the saved targets its text names, its text variants and the hidden event that sends it. For each: a title, a body and an option, no raw key, no empty name where a saved target is expected (set the targets and the crisis flag first), and no new `error.log` line. Fix texts that contradict the game state they appear in.
 - **1.4 Every detector fires once.** For each milestone that can be reached in single player, cause it (console and debug effects are fine) and check: one popup for the human partner, none for the AI, the milestone's flag set, a second trigger does nothing. Cover at least: the Pact, first contact, first war, handover, shared debt, the three knowledge steps and the first repeatable, Head of Industry levels, megastructure, city world, a world taken and a world destroyed, federation, an ascension path for each role, the fallen empire, the crisis arriving and defeated. Settle each `PROBE` note in the file and replace it with what was found.
 - **1.5 Switched off.** With `@duo_switch_story = 0`: a new game runs five years with no story flag, variable, popup or log line.
 - **1.6 Pair end.** After the pair-end test (`duo_debug.90`), two more game years add no `error.log` line and no story popup.
