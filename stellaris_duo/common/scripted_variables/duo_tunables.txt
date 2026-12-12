@@ -95,3 +95,7 @@
 
 # Debug: verbose log lines and the debug pairing. Off for a campaign build.
 @duo_switch_debug = 1
+
+# Story popups ("the journey of these two nations"): at key milestones of the campaign each human
+# partner gets its own popup (events/duo_story_events.txt). 0 turns the whole series off.
+@duo_switch_story = 1
