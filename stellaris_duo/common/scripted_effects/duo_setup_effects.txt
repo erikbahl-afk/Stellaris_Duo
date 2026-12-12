@@ -215,6 +215,10 @@ duo_day1_setup = {
 		if = {
 			limit = { check_variable = { which = duo_sw_free_pact value = 1 } }
 			set_global_flag = duo_free_pact
+			# The game only allows a pact with an embassy and 20 trust (or positive relations), so a
+			# fresh pair could not sign it on day 1 (2026-12-12). Trust falls by 0.25 a month.
+			event_target:duo_scholar = { add_trust = { amount = 30 who = event_target:duo_industrialist } }
+			event_target:duo_industrialist = { add_trust = { amount = 30 who = event_target:duo_scholar } }
 		}
 		if = {
 			limit = { has_global_flag = duo_debug }
