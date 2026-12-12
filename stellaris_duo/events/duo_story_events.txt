@@ -150,6 +150,7 @@ event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_ecumenopolis }
 	}
 
@@ -197,6 +198,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_pact }
 	}
 
@@ -246,6 +248,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_handover }
 		exists = fromfrom
 		OR = {
@@ -270,6 +273,7 @@ ship_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_handover }
 		exists = from
 		exists = owner
@@ -296,6 +300,7 @@ carrier_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_handover }
 		exists = from
 		exists = fromfrom
@@ -350,6 +355,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_debt }
 		has_modifier = duo_pool_debt
 	}
@@ -399,6 +405,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_debt }
 		has_country_flag = duo_role_scholar
 		NOT = { has_country_flag = duo_story_debt_poll }
@@ -428,6 +435,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		has_country_flag = duo_paired
 		OR = {
 			NOT = { has_global_flag = duo_story_techs_step3 }
@@ -511,6 +519,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		has_country_flag = duo_paired
 	}
 
@@ -731,6 +740,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		has_country_flag = duo_role_industrialist
 		NOT = { has_global_flag = duo_story_hoi_10 }
 	}
@@ -869,6 +879,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_megastructure }
 		has_country_flag = duo_paired
 		exists = from
@@ -988,6 +999,7 @@ carrier_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_ecumenopolis }
 		is_planet_class = pc_city
 		exists = owner
@@ -1039,12 +1051,17 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_first_contact }
 		has_country_flag = duo_paired
 		exists = from
+		# The pairing itself establishes contact before both partners carry the paired flag (seen
+		# 2026-12-11: the popup named the partner), so the two are also ruled out by name.
 		from = {
 			is_country_type = default
 			NOT = { has_country_flag = duo_paired }
+			NOT = { is_same_value = event_target:duo_scholar }
+			NOT = { is_same_value = event_target:duo_industrialist }
 		}
 	}
 
@@ -1075,6 +1092,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_war }
 		has_country_flag = duo_paired
 		event_target:duo_scholar = { is_at_war = yes }
@@ -1127,6 +1145,7 @@ carrier_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_loss }
 		exists = fromfrom
 		fromfrom = { has_country_flag = duo_paired }
@@ -1162,6 +1181,7 @@ carrier_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_loss }
 		NOT = { has_planet_flag = duo_handover_pending }
 		exists = owner
@@ -1219,6 +1239,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_federation }
 		event_target:duo_scholar = {
 			has_federation = yes
@@ -1251,6 +1272,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_custodian }
 		OR = {
 			event_target:duo_scholar = { is_galactic_custodian = yes }
@@ -1288,6 +1310,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_fallen_empire }
 		has_country_flag = duo_paired
 		exists = from
@@ -1328,6 +1351,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_crisis }
 	}
 
@@ -1386,6 +1410,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_crisis }
 		OR = {
 			is_country_type = swarm
@@ -1424,6 +1449,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		has_global_flag = duo_story_crisis
 		NOT = { has_global_flag = duo_story_crisis_defeated }
 		OR = {
@@ -1451,6 +1477,7 @@ country_event = {
 	trigger = {
 		has_global_flag = duo_active
 		has_global_flag = duo_story_on
+		duo_pair_alive = yes
 		has_global_flag = duo_story_crisis
 		NOT = { has_global_flag = duo_story_crisis_defeated }
 		OR = {
