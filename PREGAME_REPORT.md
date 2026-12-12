@@ -51,3 +51,53 @@ The host's computer already runs from the same unpacked files. The partner gets 
 - To give a system to your partner: open a planet in it, Decisions, "Duo: Hand Over System". The whole system goes: starbase, colonies, megastructures.
 - To give a relic: Policies and Edicts, "Duo: Gift a Relic".
 - Dyson Spheres, Dyson Swarms, Arc Furnaces and Matter Decompressors can only be built by the Industrialist; Science Nexus, Mega Art Installation and Synaptic Lathe only by the Scholar. Repairing a ruin is open to both.
+
+## What was tested
+
+All on 4.6.2, in single player with a computer-run partner, unless noted.
+
+| Area | Result |
+| --- | --- |
+| Self-test, both seats, regular empires | pass (55 checks, 3 not applicable) |
+| Self-test, hive Industrialist | pass (56 checks, 2 not applicable) |
+| Two rehearsals, one per seat: two years by hand, then to year 10 | pass; two faults found and fixed (below) |
+| Handover, relic gift, megastructure menus, Head of Industry, debt marker, trade policy, wormhole, quarterly report | pass, clicked in game |
+| Story: every detector, save and load, switched off, pair end, 50 years unattended | pass |
+| Story popups read in game | the first list of 29, with every variant; @POPUPS@ |
+| Hosted game, private lobby, one player | starts and runs, lobby shows the same checksum as the main menu |
+| Final regression on the frozen build | @REGRESSION@ |
+| Long soak | @SOAK@ |
+
+### Found and fixed during the night
+
+- A computer-run partner could declare a rivalry, which closed its borders to you. The mod now ends it every month.
+- The defensive pact could not be signed at the start, for lack of trust. The pair now starts with 30.
+- Several story detectors did not check that both partners exist, and one named the partner as the first alien contact. Fixed.
+
+### Not tested
+
+- **Two real players with the new story popups.** Nobody was there to join. The last two-player test was on an older build without them. If the story causes trouble, switch it off (below).
+- Your actual empires: the origins and civics were not known. Regular empires of both kinds were tested.
+- The end of the pair with two real players.
+
+## Known issues
+
+| Issue | What to do |
+| --- | --- |
+| **Even Spacing does nothing in a hosted game.** The lobby's Empire Placement setting never reaches the game, with any of its four options. It works in single player only. | Nothing; it is harmless. Keep it on: everything was tested with it, and both checksums must match. Empires may start close together. |
+| After someone joins a running game, the two computers can drift apart. | Press Resync. |
+| A player who lost the connection cannot get back in under the same name. | Change the player name in the multiplayer menu, then join. |
+| When a player drops, the host sees "Player Lost". | "Continue" unpauses the game; wait for your partner first. |
+| If one partner is destroyed or leaves for good, the survivor keeps the role and the research lock. | As designed for now. |
+| A story milestone reached while a player is disconnected shows that player no popup later. | None needed. |
+| The handover decision appears a few days after a colony is founded. It does not work towards a nomadic empire. | Wait a few days. |
+| The research share follows a change with one month's delay. | None needed. |
+| The Industrialist sees "up to -100 new options" on the technology screen. | That is the lock. |
+
+## If something goes wrong
+
+- **Switch the story off:** on both computers, set `@duo_switch_story = 0` in `stellaris_duo/common/scripted_variables/duo_tunables.txt` and restart the game before loading the save. The checksums change, but stay equal to each other.
+- **The game updates before you start:** if the main menu no longer says 4.6.2, the files that replace base-game files no longer match. Both of you can pick 4.6.2 in Steam (Stellaris, Properties, Betas) if it is offered there. Otherwise the mod has to be rebuilt first: postpone.
+- **Send back:** `logs/game.log` and `logs/error.log` from both computers, copied before the game is started again (a restart overwrites them), and the latest save.
+
+@DECISIONS@

@@ -39,3 +39,8 @@ Then one player hosts (Multiplayer, Host New Game) and the other joins. The pair
 exactly two people are playing when the game starts, each with their own empire. On the first day
 a window asks for your role. Agree beforehand who takes which: the first to click decides for
 both. Read the first-hour guide before you start.
+
+In the first days, sign the pact yourselves; the mod cannot do it for you:
+  - Contacts, choose your partner, Diplomacy, Establish Embassy. The partner accepts.
+  - About a month later, in the same place: Form Defensive Pact. The partner accepts.
+It costs no influence and it stops the two empires from going to war with each other.

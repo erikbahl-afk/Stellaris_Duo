@@ -43,3 +43,21 @@ The 14 homes in the vanilla elliptical galaxy are more than the default 9 plus t
 ## Fallen empires and marauders
 
 Fallen empire and marauder homes ended up 4 to 18 jumps from the nearest regular home with the new setting, about as in vanilla (4 to 14 in the two vanilla galaxies above, 2 to 22 in the cartwheel set). The files offer no knob for their distance to other empires: fallen empires have two defines for distance from the rim and the core only, and marauder homes already avoid systems in or next to an empire cluster (`HOOKS.md`, spacing). The mod leaves both as vanilla, the fallback in `DESIGN.md` ("If their spacing cannot be forced, ship regular-empire spacing only").
+
+## Hosted multiplayer games (2026-12-12, Stellaris 4.6.2)
+
+Medium galaxy, 9 AI empires, one human, private lobby, spacing mod on. The save records the lobby's Empire Placement as `player_locations`, and `clustered=no` every time.
+
+| Lobby option | `player_locations` | Shape | NN CV | NN min | Space ratio | Home radius min-max |
+| --- | --- | --- | --- | --- | --- | --- |
+| Clusters (remembered) | normal | Ring | 0.74 | 45 | 12.3 | 276-421 |
+| Clusters (remembered) | normal | Ring | 0.30 | 85 | 13.6 | 254-388 |
+| Clusters (remembered) | normal | Spoked | 0.57 | 34 | 29.7 | 91-388 |
+| Clusters (set by hand) | normal | Spoked | 0.21 | 85 | 13.4 | 119-380 |
+| Distributed Players | clustered | Spoked | 0.88 | 10 | 192 | 166-359 |
+| Random | random | Spoked | 0.95 | 12 | 224 | 103-394 |
+| Clustered Players | close | Spoked | 0.33 | 100 | 4.6 | 97-365 |
+
+For comparison, single player the same night (Clusters, spoked, `clustered=yes`), games with 10 or 11 regular homes: NN CV 0.24, 0.11, 0.18; NN min 86, 125, 94. With 18 regular homes on a medium galaxy the clusters overlap: NN CV 0.84 and 0.67.
+
+So the mod does its work in single player only. One game per option is too little to rank the options against each other.

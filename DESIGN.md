@@ -179,7 +179,7 @@ On 2026-12-03 the user decided the even-split question: the uneven shape is inte
 - If the two empire types or the two ship types do not match on day 1, the mod warns and runs anyway.
 - Halving economy-based weight is a rough correction, not an exact one.
 - Ideology features from Willpower are not handled.
-- The spacing mod only works with Empire Placement set to Clusters.
+- The spacing mod only works with Empire Placement set to Clusters, and only in single player: a hosted game on 4.6.2 never uses the clusters (found 2026-12-12, `data/spacing_results.md`).
 - Every stockpiled resource is pooled, except research (forwarded one way) and crisis currencies such as menace. The final list is generated from the game files and shown for veto.
 - The in-role and out-of-role job lists for each empire type are generated from the game files and shown for veto before the build.
 - Trade is free in both roles: no penalty, and each empire runs its own trade policy (decided by the user 2026-12-04, replacing the "handled by partner" lock).
