@@ -67,9 +67,9 @@ All on 4.6.2, in single player with a computer-run partner, unless noted.
 | Self-test, both seats, regular empires | pass (55 checks, 3 not applicable) |
 | Self-test, hive Industrialist | pass (56 checks, 2 not applicable) |
 | Two rehearsals, one per seat: two years by hand, then to year 10 | pass; two faults found and fixed (below) |
-| Handover, relic gift, megastructure menus, Head of Industry, debt marker, trade policy, wormhole, quarterly report | pass, clicked in game |
+| Handover, relic gift, megastructure menus, Head of Industry, debt marker, trade policy, storage alert, wormhole, quarterly report | pass, clicked in game |
 | Story: every detector, save and load, switched off, pair end, 50 years unattended | pass |
-| Story popups read in game | the first list of 29, with every variant; the others were checked for missing texts outside the game |
+| Story popups read in game | all 168: titles, pictures, texts, names and buttons in place |
 | Hosted game, private lobby, one player | starts and runs, lobby shows the same checksum as the main menu |
 | Final regression on the frozen build | pass: empty error log at load, self-test with 0 failures in both seats (56 and 55 checks passed), 30 years unattended with 583,131 ledger checks and 0 mismatches |
 | Long soak | 2200 to 2367, 3,244,596 ledger checks, 0 mismatches, no technology missed. The end-game crisis had not arrived by then |
@@ -118,4 +118,4 @@ All on 4.6.2, in single player with a computer-run partner, unless noted.
 
 ## Going back to the development copy
 
-The game now loads the mods from `mod/stellaris_duo` and `mod/even_spacing`. To load them from the repository again, copy the two `.mod` files saved at close-down from `_duo_backup/` back to `mod/` and restart the launcher.
+The game now loads the mods from `mod/stellaris_duo` and `mod/even_spacing`. To load them from the repository again, copy `stellaris_duo.mod.dev_copy.bak` and `even_spacing.mod.dev_copy.bak` from `_duo_backup/` to `mod/`, drop the `.dev_copy.bak` ending, and restart the launcher.
