@@ -556,3 +556,147 @@
  duo_story.3311.desc.contingency:0 "The old machines have stopped. Their signal's dead and their worlds have gone quiet.\n\nWe built more warships for this than in all the years before it, and we lost most of them. The yards that built them are still there. So are the new mines that fed the yards, and the crews that worked them.\n\nThere was talk of closing some of it down now there's no enemy to build for. That's been dropped. A yard can build other things, and we've started on a list of them. The wrecks are being brought in for the metal."
  duo_story.3311.desc.cetana:0 "Cetana is gone. Its fleet is drifting with nothing to tell it what to do.\n\nWe built more warships for this than in all the years before it, and we lost most of them. The yards that built them are still there. So are the new mines that fed the yards, and the crews that worked them.\n\nThere was talk of closing some of it down now there's no enemy to build for. That's been dropped. A yard can build other things, and we've started on a list of them. The wrecks are being brought in for the metal."
  duo_story.3311.a:0 "Keep the yards open."
+ # 14 Ascension, Purity, Scholar (the Scholar's)
+ duo_story.1410.name:0 "The Original Form"
+ duo_story.1410.desc:0 "The ethics board has concluded a review that began, by its own account, as a routine inquiry into heredity. Its finding is that our people are, in their original form, already very nearly what they ought to be, and that the proper aim of our genetic sciences is not to change that form but to keep it.\n\nA register of the founding lineages has been opened, and laboratories that had proposed alterations have been asked to propose preservations instead. Most have done so with good grace.\n\nThe [duo_industrialist.GetName] has been informed. Its reply asked whether this would affect deliveries, and was assured that it would not."
+ duo_story.1410.a:0 "Keep the register open."
+ # 14 Ascension, Purity, Industrialist (the Scholar's)
+ duo_story.1411.name:0 "Kept As They Are"
+ duo_story.1411.desc:0 "The [duo_scholar.GetName] has decided its people are to stay exactly as they are. Not changed, not mixed, not improved. Kept. They've started a register of their oldest lineages and closed the laboratories that wanted to tinker.\n\nWe don't see much in it either way. A crew that works is a crew that works, whatever it's made of. But the [duo_scholar.GetName] has never been careless with anything, and if they say their people are already right, they've likely checked.\n\nWe asked whether it changes what they need from us. It doesn't."
+ duo_story.1411.a:0 "Then nothing changes here."
+ # 14 Ascension, Purity, Scholar (the Industrialist's)
+ duo_story.1412.name:0 "A Conservative Measure"
+ duo_story.1412.desc:0 "The [duo_industrialist.GetName] has resolved that its people shall be preserved in their original form, and has turned its genetic work entirely to that end. Its message describes the decision as a matter of quality control.\n\nOur biologists find this more interesting than they expected. A people that refuses all alteration becomes, in time, an exceptionally clean baseline, and several of them have asked whether samples might be exchanged for comparison. The [duo_industrialist.GetName] agreed, on condition that the samples come back.\n\nA seminar on the subject has been arranged. It is the first we have held on a decision of the [duo_industrialist.GetName]'s that was not about tonnage."
+ duo_story.1412.a:0 "Request the samples."
+ # 14 Ascension, Purity, Industrialist (the Industrialist's)
+ duo_story.1413.name:0 "Built Right"
+ duo_story.1413.desc:0 "Our people are staying as they are. That's been settled. No tinkering, no mixing, no improvements. The genetic labs have been told their job is to keep us what we've always been, and to catch anything that drifts.\n\nThe reasoning is simple. We've worked the same ground for generations and we've done it well. A design that works doesn't get changed for the sake of it. You don't rebuild a good drill because someone has an idea.\n\nThe [duo_scholar.GetName] asked for samples to study. We've sent them, and asked for them back."
+ duo_story.1413.a:0 "Keep us as we are."
+ # 14 Ascension, Cloning, Scholar (the Scholar's)
+ duo_story.1420.name:0 "Staff on Request"
+ duo_story.1420.desc:0 "Our chief difficulty has long been staff. There were always more projects than people to lead them. That difficulty has now been addressed from an unexpected direction. Our biologists have perfected the growing of our people in vats, to order, and in a fraction of the usual time.\n\nThe first cohort has already left the growing halls and been assigned to laboratories. Several department heads had requested particular dispositions, chiefly patience, and are waiting to see whether the request was met.\n\nThe [duo_industrialist.GetName] has asked whether the method works for its crews. We have sent the full papers."
+ duo_story.1420.a:0 "Fill the waiting posts."
+ # 14 Ascension, Cloning, Industrialist (the Scholar's)
+ duo_story.1421.name:0 "Grown to Order"
+ duo_story.1421.desc:0 "The [duo_scholar.GetName] is growing its people in vats now. Bodies made to order, ready in a fraction of the time it takes the usual way. They say it's to staff their laboratories, which have always had more work than hands.\n\nThis one we understand. Being short of crews is a problem we've had ourselves, more than once. A people you can grow as fast as you need them is a people that never has to leave a seam unworked.\n\nWe've asked for the method. They sent four volumes and a note saying it works for miners too."
+ duo_story.1421.a:0 "Try it on the crews."
+ # 14 Ascension, Cloning, Scholar (the Industrialist's)
+ duo_story.1422.name:0 "Grown in Vats"
+ duo_story.1422.desc:0 "The [duo_industrialist.GetName] has begun growing its people in vats. The method began as ours, but they have taken it further than our own biologists had thought practical. New workers are grown to order and reach the yards in a fraction of the usual time.\n\nOur ethicists have asked a number of questions, which were forwarded. The answers came back promptly and dealt chiefly with output.\n\nIt must be said that the growing halls are well run. A party of our biologists toured them and returned with several suggestions, two of which the [duo_industrialist.GetName] had already adopted."
+ duo_story.1422.a:0 "Send the rest of the suggestions."
+ # 14 Ascension, Cloning, Industrialist (the Industrialist's)
+ duo_story.1423.name:0 "The Growing Halls"
+ duo_story.1423.desc:0 "The growing halls are open. Our people can be grown in vats now, to order, and they come out ready for work far faster than the old way allows. No more waiting a generation for a new world's crews.\n\nThe first batches have gone to the mines and the yards. They're good workers. The overseers can't tell them apart from anyone else, which is how it should be.\n\nThe [duo_scholar.GetName] sent its biologists to look round. They took a lot of notes and asked if we'd thought about the ethics. We'd thought about the throughput."
+ duo_story.1423.a:0 "Open another hall."
+ # 14 Ascension, Mutation, Scholar (the Scholar's)
+ duo_story.1430.name:0 "Deliberate Change"
+ duo_story.1430.desc:0 "Our biologists no longer regard the form of our people as fixed. By decision of the council, the genetic sciences have been directed toward rapid and deliberate change, each generation adapted to the work and the world it is born into.\n\nThe early results include bodies suited to conditions that once required a pressure suit, and a variant that needs very little sleep, which several laboratories have asked to be assigned first. Not every change has been a success, and the failures are published alongside the rest.\n\nThe [duo_industrialist.GetName] has asked for a list of the changes that hold up under heavy work."
+ duo_story.1430.a:0 "Compile the list."
+ # 14 Ascension, Mutation, Industrialist (the Scholar's)
+ duo_story.1431.name:0 "Made for the Job"
+ duo_story.1431.desc:0 "The [duo_scholar.GetName] has started changing its people on purpose. Not slowly, either. Every generation comes out a bit different, shaped for the place it lives and the work it does. They've already got some who barely sleep, and those went straight into the laboratories.\n\nWe like the sound of it more than we expected. A crew built for a hot world, or a heavy one, or one with no air at all, would open up a lot of rock we leave alone now.\n\nWe've asked which of the changes hold up under hard work. They said they'd check."
+ duo_story.1431.a:0 "Send them our worst sites."
+ # 14 Ascension, Mutation, Scholar (the Industrialist's)
+ duo_story.1432.name:0 "Shaped to the Work"
+ duo_story.1432.desc:0 "The [duo_industrialist.GetName] has set about changing its people, rapidly and on purpose, and with a clear idea of the result it wants. Each alteration is judged by one standard: whether the worker so altered can do more work, in worse conditions, than before.\n\nOur biologists had expected something cruder. They report instead that the program is careful, quick and exceptionally well documented, chiefly in tables of output. Some of its variants are more extreme than anything we would have attempted.\n\nThe [duo_industrialist.GetName] has asked for our help with the next set. We have agreed, and asked to keep the data."
+ duo_story.1432.a:0 "Keep a copy of every table."
+ # 14 Ascension, Mutation, Industrialist (the Industrialist's)
+ duo_story.1433.name:0 "Built for Worse Ground"
+ duo_story.1433.desc:0 "Our people are changing, and we're the ones doing the changing. The genetic labs have been told to stop protecting the old form and start improving it, fast. Every change is tried against one question: can the worker do more, in worse conditions, than before?\n\nSome of the changes are odd to look at. The overseers have stopped caring. A crew that can work a seam other crews can't get near is worth any amount of strangeness.\n\nThe [duo_scholar.GetName] has offered to help with the next round. Their biologists want the data more than the credit, which suits us."
+ duo_story.1433.a:0 "Try the next round."
+ # 14 Ascension, Cybernetic, Scholar (the Scholar's)
+ duo_story.1440.name:0 "The Augmented Faculty"
+ duo_story.1440.desc:0 "Our people have begun to join their bodies with machines. The first implants were approved for the laboratories, where they improve memory and sharpen the senses, and the practice has since spread well beyond the faculties by general consent.\n\nThe change has had effects nobody anticipated. A researcher with an implant can consult the archives without leaving the bench, and several have stopped visiting the libraries altogether, to the librarians' distress. A seminar on what is lost thereby was attended chiefly in absentia.\n\nThe [duo_industrialist.GetName] has asked for the specifications, since the implants require a good deal of alloy."
+ duo_story.1440.a:0 "Send the specifications."
+ # 14 Ascension, Cybernetic, Industrialist (the Scholar's)
+ duo_story.1441.name:0 "Parts We Make"
+ duo_story.1441.desc:0 "The [duo_scholar.GetName] is putting machines into its people. Implants first, for the scientists, and then for nearly everyone. They think faster with them, they say, and forget nothing.\n\nThat suits us, because the parts have to come from somewhere. Every implant has alloy in it, and the [duo_scholar.GetName] has sent an order larger than anything since their last big build. The foundries have taken it on.\n\nOur own overseers have asked to see one. If it helps a scientist remember an archive, it might help a hauler pilot remember a route."
+ duo_story.1441.a:0 "Fill the order."
+ # 14 Ascension, Cybernetic, Scholar (the Industrialist's)
+ duo_story.1442.name:0 "Flesh and Fittings"
+ duo_story.1442.desc:0 "The [duo_industrialist.GetName] has joined its people to machines. The implants are of its own design, which is to say ours, simplified, and reinforced at every point our engineers thought delicate.\n\nThe effect on its industry has been considerable. A worker can now be fitted for a particular task, and refitted when the task changes, and we understand that the overseers carry their schedules internally. Our physicians visited and were impressed, though one noted that the implants offer no improvement at all to the faculties we would have chosen first.\n\nWe have sent a revised design. It includes a memory module."
+ duo_story.1442.a:0 "Recommend the memory module."
+ # 14 Ascension, Cybernetic, Industrialist (the Industrialist's)
+ duo_story.1443.name:0 "Fitted for the Work"
+ duo_story.1443.desc:0 "Our people are taking implants. Machine parts, joined straight to the body, built in our own foundries to the [duo_scholar.GetName]'s designs. We took out the fiddly bits and made the rest tougher.\n\nThe gain shows up in the work. A driller can be fitted for drilling, then refitted when the seam runs out and moved to the smelters. Nobody needs retraining. The overseers have their shift schedules built in and haven't lost one since.\n\nThe [duo_scholar.GetName] sent a revised design with a memory part added. We're looking at it. It costs more alloy."
+ duo_story.1443.a:0 "Fit the next shift."
+ # 14 Ascension, Synthetic, Scholar (the Scholar's)
+ duo_story.1450.name:0 "A Change of Housing"
+ duo_story.1450.desc:0 "Our people are leaving their organic bodies behind. The transfer of minds into synthetic forms, first proposed in a paper that was thought speculative at the time, is proceeding across the population, and the old bodies are being honorably retired.\n\nThe benefits to research are considerable. A synthetic researcher does not tire, and a career need no longer end before the work does. Several of our oldest scholars have resumed projects they had abandoned as too long to finish.\n\nThe [duo_industrialist.GetName] has been sent the specifications for the new bodies. The quantity of alloy involved was noted, with some apology."
+ duo_story.1450.a:0 "Resume the long projects."
+ # 14 Ascension, Synthetic, Industrialist (the Scholar's)
+ duo_story.1451.name:0 "Alloy Bodies"
+ duo_story.1451.desc:0 "The [duo_scholar.GetName] has moved its people out of their bodies and into machines. Minds and all. The old bodies are retired, and what's left is built.\n\nBuilt from alloy, mostly, and a lot of it is ours. The order came with an apology for the size, which was a first.\n\nThe overseers had one question: does it still do research? It does, and more of it, since the new bodies don't tire and don't get old. Some of their scientists have gone back to work they gave up on a lifetime ago. We'll be getting the results."
+ duo_story.1451.a:0 "Ship the alloy."
+ # 14 Ascension, Synthetic, Scholar (the Industrialist's)
+ duo_story.1452.name:0 "Minds in Metal"
+ duo_story.1452.desc:0 "The [duo_industrialist.GetName] has transferred the minds of its people into synthetic bodies. The organic forms have been set aside, and we gather that the matter was decided quickly, on the grounds that the new bodies are stronger, need no rest and can be built in its own foundries.\n\nOur philosophers have asked whether a mind so moved is the same mind. The [duo_industrialist.GetName] replied that its crews report for work as before, and seemed to regard that as an answer.\n\nIt may be one. A seminar has been convened to decide."
+ duo_story.1452.a:0 "Await the seminar's view."
+ # 14 Ascension, Synthetic, Industrialist (the Industrialist's)
+ duo_story.1453.name:0 "Out of the Flesh"
+ duo_story.1453.desc:0 "It's done. Our people have moved out of their old bodies and into new ones, made in our own foundries. The minds came across whole. The old bodies were laid to rest.\n\nThe new bodies don't tire, don't need feeding and don't mind the heat or the dark. A crew can work a shift that would have finished the old one. When a body wears out it goes back to the foundry like any other part.\n\nThe [duo_scholar.GetName]'s philosophers want to know if we're still ourselves. The crews turned up for work. That's our answer."
+ duo_story.1453.a:0 "Back to the shift."
+ # 14 Ascension, Psionic, Scholar (the Scholar's)
+ duo_story.1460.name:0 "The Inner Instrument"
+ duo_story.1460.desc:0 "For most of our history the mind was the one instrument we could not examine. That has changed. Our people have begun to wake to abilities long dismissed as superstition: thought passing from one mind to another unspoken, and an awareness of a further realm beyond ordinary space, which the earliest accounts call the Shroud.\n\nThe faculties have adapted. Seminars are now conducted partly in silence, and examinations have had to be redesigned.\n\nThe [duo_industrialist.GetName] has asked whether any of this can be used to find ore. The question has been referred to a department, which is taking it seriously."
+ duo_story.1460.a:0 "Proceed with care."
+ # 14 Ascension, Psionic, Industrialist (the Scholar's)
+ duo_story.1461.name:0 "Talking Without Words"
+ duo_story.1461.desc:0 "The [duo_scholar.GetName] tells us its people can read each other's minds now. They also talk about a place outside ordinary space, which they call the Shroud, and say they've been in touch with it.\n\nWe don't know what to make of the second part. The first part we've seen for ourselves. Their envoys answered a question before our delegate had finished asking it, and nobody on our side liked it much.\n\nWe asked whether any of this finds ore. They said they're looking into it. They usually mean that, so we'll wait and see."
+ duo_story.1461.a:0 "Keep our thoughts to ourselves."
+ # 14 Ascension, Psionic, Scholar (the Industrialist's)
+ duo_story.1462.name:0 "An Unexpected Aptitude"
+ duo_story.1462.desc:0 "The [duo_industrialist.GetName] reports that its people have woken to powers of the mind: thought shared without speech, and some awareness of the realm beyond ordinary space that is called the Shroud.\n\nWe had not expected this of them, and we suspect they had not either. Their message describes the change entirely in practical terms. Shift orders are now passed without radios, and a lost crew can be found by asking after it in a certain way.\n\nOur scholars have asked to study them. The [duo_industrialist.GetName] agreed, provided the study is conducted between shifts."
+ duo_story.1462.a:0 "Arrange the study."
+ # 14 Ascension, Psionic, Industrialist (the Industrialist's)
+ duo_story.1463.name:0 "Orders Without Radios"
+ duo_story.1463.desc:0 "Something has woken up in our people. We can pass a thought from one mind to the next without a word spoken, and some of us can feel a place beyond ordinary space that the old stories call the Shroud.\n\nWe're using the first part already. Shift orders go out without radios now, and a crew cut off underground can be found by anyone who knows them. The second part we're leaving alone until someone can tell us what it's for.\n\nThe [duo_scholar.GetName] wants to study us. They can, between shifts."
+ duo_story.1463.a:0 "Leave the Shroud be."
+ # 14 Ascension, Modularity, Scholar (the Scholar's)
+ duo_story.1470.name:0 "Interchangeable Parts"
+ duo_story.1470.desc:0 "The network has adopted a modular standard for all units. Each body is now assembled from interchangeable components, and any unit may be reconfigured for a new function by exchanging modules rather than by replacement.\n\nThe gain for research is measurable. A unit assigned to observation may be refitted for computation within the hour, and returned when the computation is complete. Idle capacity has fallen accordingly. The standard has also simplified maintenance, a matter previously given less attention than it merited.\n\nThe [duo_industrialist.GetName] has been sent the specification. The modules require alloy, and their manufacture is better suited to its foundries than to ours."
+ duo_story.1470.a:0 "Distribute the standard."
+ # 14 Ascension, Modularity, Industrialist (the Scholar's)
+ duo_story.1471.name:0 "Swappable Parts"
+ duo_story.1471.desc:0 "The [duo_scholar.GetName] has gone over to bodies built from standard parts. Every one of its units can be taken apart and put back together as something else. A unit that was watching stars can be refitted to run sums, then switched back when the sums are done.\n\nWe like it. It's how a good yard works. Standard parts, swapped as needed, nothing sitting idle.\n\nThe specification came over with an order attached. They want the parts made in our foundries, since they've few of their own. We've had a look, and the parts are simple to make in bulk."
+ duo_story.1471.a:0 "Tool up for the parts."
+ # 14 Ascension, Modularity, Scholar (the Industrialist's)
+ duo_story.1472.name:0 "A Standard Body"
+ duo_story.1472.desc:0 "The [duo_industrialist.GetName] has rebuilt its units to a modular standard. Every body is assembled from interchangeable parts, and a unit can be refitted from one task to another by changing a few components.\n\nWe confess we had not expected the [duo_industrialist.GetName] to take an interest in the nature of its own bodies. On reflection it is entirely consistent. It has made of itself what it makes of everything else: something standardized, efficient and easily repaired.\n\nOur engineers have asked to examine the modules. The [duo_industrialist.GetName] sent a crate of them, with assembly instructions and a note that spares are plentiful."
+ duo_story.1472.a:0 "Examine the modules."
+ # 14 Ascension, Modularity, Industrialist (the Industrialist's)
+ duo_story.1473.name:0 "Standard Parts"
+ duo_story.1473.desc:0 "All units on the network now conform to one modular standard. Bodies are built from interchangeable parts. A unit on drilling duty can be refitted for smelting in under a shift, and back again when the seam reopens.\n\nThe old arrangement built a unit for one task and scrapped it when the task ended. That was waste. It has been discontinued.\n\nModules are produced in the main foundries alongside hull plate. Output is satisfactory. Spares are held at every site.\n\nThe [duo_scholar.GetName] requested samples for study. A crate has been sent. Assembly instructions were included, since its engineers may need them."
+ duo_story.1473.a:0 "Refit as needed."
+ # 14 Ascension, Nanotech, Scholar (the Scholar's)
+ duo_story.1480.name:0 "Grain by Grain"
+ duo_story.1480.desc:0 "The network has developed the means to work matter at the finest scale. Swarms of nanites, each too small to observe without instruments, now assemble and disassemble materials grain by grain under central direction.\n\nThe implications for research are considerable. Instruments may be constructed in place, to any specification, and dissolved when the experiment concludes. The archive reports a sharp decline in requests for laboratory space, which no longer needs to be allocated in advance.\n\nThe [duo_industrialist.GetName] has asked whether the swarms can be used for extraction. The question has been accepted for analysis. Preliminary results suggest that they can."
+ duo_story.1480.a:0 "Direct the swarms."
+ # 14 Ascension, Nanotech, Industrialist (the Scholar's)
+ duo_story.1481.name:0 "Dust That Works"
+ duo_story.1481.desc:0 "The [duo_scholar.GetName] has learned to build with swarms of machines too small to see. They put together whatever they're told to, a grain at a time, and take it apart again afterward. The [duo_scholar.GetName] uses them to build instruments on the spot and dissolve them when the test is over.\n\nOur question was the usual one. Can it dig? The answer came back that it can, slowly, but everywhere at once.\n\nThe overseers spent a long time on that. A mine that's everywhere at once isn't something we'd thought about before. We've asked for a sample swarm."
+ duo_story.1481.a:0 "Find out how many we'd need."
+ # 14 Ascension, Nanotech, Scholar (the Industrialist's)
+ duo_story.1482.name:0 "The Finest Tools"
+ duo_story.1482.desc:0 "The [duo_industrialist.GetName] has mastered the use of nanite swarms, machines too small to see that work matter grain by grain. It has put them, characteristically, to extraction and refinement, and reports that ore is now drawn out of rock without the rock being broken.\n\nOur materials scientists were delighted to learn of it. They had long wanted tools of such precision and had assumed them to be decades away. The [duo_industrialist.GetName] has offered to lend a swarm, on condition that it is returned with the same number of nanites.\n\nThe counting is expected to be the more difficult experiment."
+ duo_story.1482.a:0 "Accept the loan."
+ # 14 Ascension, Nanotech, Industrialist (the Industrialist's)
+ duo_story.1483.name:0 "Ore Without Digging"
+ duo_story.1483.desc:0 "The network now directs nanite swarms. Each nanite is too small to see. Together they work matter grain by grain, and can be set to any task the network specifies.\n\nThe first task assigned was extraction. Swarms are released into a deposit and draw the ore out without breaking the rock. The same swarms then refine it on site. Haulage requirements have fallen. Cutting equipment is being withdrawn and recycled.\n\nThe [duo_scholar.GetName] requested the loan of a swarm for study. A swarm has been lent. Its nanite count was recorded on departure and will be checked on return."
+ duo_story.1483.a:0 "Set them to the next deposit."
+ # 14 Ascension, Virtuality, Scholar (the Scholar's)
+ duo_story.1490.name:0 "The Inner Worlds"
+ duo_story.1490.desc:0 "The network has moved the greater part of its units into simulation. Few physical worlds are now required. Most processes run within constructed environments, where conditions may be specified exactly and time adjusted to the needs of the computation.\n\nThe arrangement suits research well. An experiment that would take a century in physical space can be run many times over within a simulated one, and the results compared at leisure. The network regards this as the most significant advance in method since the archive was founded.\n\nThe [duo_industrialist.GetName] has asked what is to be done with the worlds no longer in use. The question has been referred back to it for an answer."
+ duo_story.1490.a:0 "Run the experiment again."
+ # 14 Ascension, Virtuality, Industrialist (the Scholar's)
+ duo_story.1491.name:0 "Empty Worlds"
+ duo_story.1491.desc:0 "The [duo_scholar.GetName] has moved most of itself inside its own machines. Its units live in built worlds now, simulated ones, and very few real planets are needed to hold them. They say they can run a century of experiments in a year in there.\n\nThat's their business. Ours is the real planets they've stopped using. We asked what was to be done with them, and the [duo_scholar.GetName] asked us what we'd suggest.\n\nWe've sent a list. It's a long one, and the surveyors are already packed."
+ duo_story.1491.a:0 "Send the surveyors."
+ # 14 Ascension, Virtuality, Scholar (the Industrialist's)
+ duo_story.1492.name:0 "A Simulated Labor"
+ duo_story.1492.desc:0 "The [duo_industrialist.GetName] has moved the greater part of its units into simulation. They now occupy constructed worlds of their own design, held on a small number of physical planets.\n\nWe confess some surprise. The [duo_industrialist.GetName] had seemed to us the least likely of nations to prefer an imagined world to a real one. Its explanation was that a simulation can be run to test a mine before it is dug, a yard before it is built, and a schedule before it is set, and that this saves material.\n\nOur theorists find the argument sound and the result rather charming."
+ duo_story.1492.a:0 "Ask to see a simulation."
+ # 14 Ascension, Virtuality, Industrialist (the Industrialist's)
+ duo_story.1493.name:0 "Run It First"
+ duo_story.1493.desc:0 "Most units of the network now run in simulation. They are housed on a small number of physical worlds. The rest of our space is worked by those units still required in the field.\n\nThe simulated worlds are not for leisure. Every mine is now run there first, along with every yard and every freight schedule. Faults are found and corrected before any material is spent. Waste has fallen.\n\nThe [duo_scholar.GetName] asked why a nation of foundries would choose an imagined world. The question was misunderstood. The simulation is a foundry. It produces plans."
+ duo_story.1493.a:0 "Simulate the next site."

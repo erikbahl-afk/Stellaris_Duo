@@ -853,4 +853,5 @@ None. Rounds 1 to 8 settled everything that can be decided without the game file
 - The Pact popups route on the wormhole switch, so a game without the wormhole gets wording without it. Later texts still use the two nations' names for the wormhole; a game with the wormhole off needs those reworded or hidden.
 - The crisis popups choose their text by the `duo_story_crisis_<name>` flag with one desc block per crisis.
 - The loss popups (24101 to 24134) choose between two texts the same way, by the flag `duo_story_loss_destroyed`: one desc block for a world destroyed, one for a world taken. The megastructure, city world and Custodian have texts for stretches 2 to 4; each Head of Industry level has two (level 4 stretches 1 and 2, level 8 stretches 2 and 3, level 10 stretches 3 and 4).
-- Not yet built: hive and machine wording, and text for milestones 14, 15, 16, 18, 24, 26, 27 and 28.
+- The ascension paths (milestone 14, popups 1410 to 1493) received text on 2026-12-12: four popups per path, by who took it and whose popup it is. In the three machine paths the nation that took the path speaks as a machine intelligence.
+- Not yet built: hive and machine wording for the other milestones. Merged into the working branch on 2026-12-12; nothing in the story series has been run in the game yet (`PREGAME.md`, phase 1).
