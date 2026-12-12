@@ -1,21 +1,26 @@
 # Pre-game report, 2026-12-12
 
-DRAFT, written during the night. The parts marked `@...@` are filled in at the freeze.
-
 ## The build
 
 | | |
 | --- | --- |
-| Commit | @COMMIT@ |
-| Fingerprint (`tools/pack.py`) | @FINGERPRINT@ |
+| Commit | `c8ce454` (mod files unchanged since `c692d04`, 02:02) |
+| Fingerprint (`tools/pack.py`) | `a79921fc2cc6336f`, 56 files |
 | Game version | 4.6.2 (it was 4.6.1 until the last update; everything was regenerated and tested on 4.6.2) |
-| Checksum on the main menu | @CHECKSUM@ |
-| Story popups | @STORY@ |
+| Checksum on the main menu | **70df** |
+| Story popups | **on** (@GATE@) |
 | Debug log | on (`@duo_switch_debug = 1`), needed to diagnose the first real game |
 
 ## Installing
 
-The host's computer already runs from the same unpacked files. The partner gets `stellaris_duo_pack.zip` and follows `INSTALL_STELLARIS_DUO.txt` inside it. Both players must see the same version and the same checksum on the main menu.
+**Partner:** send `stellaris_duo_pack.zip` (in `mod/stellaris_duo_transfer/` on the host's computer). It holds a short sheet, `INSTALL_STELLARIS_DUO.txt`; follow it.
+
+**Host:** the files are already unpacked, the same copy the partner gets. Only the launcher is left:
+
+1. Open the launcher, Playsets. Create one that holds **only** "Stellaris Duo" and "Even Spacing", both switched on, and make it active. The playset used before also had another mod; with it on, the checksums differ and nobody can join.
+2. Press Play.
+
+**Both:** the bottom left of the main menu must say **v4.6.2 (70df)**. If it does not, stop and compare the steps. The pair forms only if exactly two people are in the game when it starts.
 
 ## The first hour
 
@@ -99,7 +104,17 @@ All on 4.6.2, in single player with a computer-run partner, unless noted.
 ## If something goes wrong
 
 - **Switch the story off:** on both computers, set `@duo_switch_story = 0` in `stellaris_duo/common/scripted_variables/duo_tunables.txt` and restart the game before loading the save. The checksums change, but stay equal to each other.
-- **The game updates before you start:** if the main menu no longer says 4.6.2, the files that replace base-game files no longer match. Both of you can pick 4.6.2 in Steam (Stellaris, Properties, Betas) if it is offered there. Otherwise the mod has to be rebuilt first: postpone.
+- **The game updates before you start:** if the main menu no longer says 4.6.2, do not play on the new version: some mod files replace base-game files and no longer match. Both of you: Steam, right-click Stellaris, Properties, Betas, and pick 4.6.2 if the list has it (older versions are usually offered there; not checked for 4.6.2). If it is not there, postpone; the mod has to be rebuilt.
 - **Send back:** `logs/game.log` and `logs/error.log` from both computers, copied before the game is started again (a restart overwrites them), and the latest save.
 
-@DECISIONS@
+## Decisions taken without you
+
+- The self-test edict is gone from the build, so nobody can click it in a real game. The "Print the Pair's State" edict stays; it only writes to the log.
+- A rivalry between the partners is ended every month, and the pair starts with 30 trust. Both came from faults found during the night.
+- Story texts and first-contact checks were corrected so that the partner is never treated as a stranger.
+- Even Spacing stays in the build although it does nothing in a hosted game.
+- The debug log stays on for this first game.
+
+## Going back to the development copy
+
+The game now loads the mods from `mod/stellaris_duo` and `mod/even_spacing`. To load them from the repository again, copy the two `.mod` files saved at close-down from `_duo_backup/` back to `mod/` and restart the launcher.
