@@ -31,7 +31,7 @@ You need
    with forward slashes. Then start the launcher again. The path does not change the checksum.
 
 6. Press Play. At the bottom left the main menu must show
-     v4.6.2  and the checksum  @CHECKSUM@
+     v4.6.2  and the checksum  70df
    Both players must see the same four characters. If yours differ, the files or the game
    version differ: repeat steps 1 to 5, and check that no other mod is on.
 
