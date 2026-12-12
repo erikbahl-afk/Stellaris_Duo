@@ -49,7 +49,7 @@
 #    duo_story_handover_system, duo_story_hoi_leader, duo_story_great_work (the megastructure),
 #    duo_story_city, duo_story_alien, duo_story_ancients, duo_story_enemy, duo_story_lost_world,
 #    duo_story_taker (only when the world was taken), duo_story_union (the federation)
-#    PROBE: each gives a name in localisation ([duo_story_city.GetName] and so on).
+#    Each gives a name in localisation (seen in the popups, 2026-12-12).
 #  READ FROM THE REST OF THE MOD, never written here
 #    duo_active, duo_paired, duo_role_scholar, duo_role_industrialist, the modifier duo_pool_debt,
 #    the variable duo_sw_pool, the planet flag duo_handover_pending, and the country flags
@@ -60,13 +60,13 @@
 #  The crisis popups (3210, 3211, 3310, 3311) pick their text by a duo_story_crisis_<name> flag:
 #  set one first (effect set_global_flag = duo_story_crisis_prethoryn).
 #
-#  Lines marked PROBE name what the first test game must confirm.
 # =====================================================================
 
 namespace = duo_story
 
 # Shared techs for the three knowledge popups, counted on the Scholar.
-# PROBE: what num_researched_techs counts (a pair starts near 30; are repeatable levels included?).
+# num_researched_techs counts every level of a repeatable tech too (298, 299, 300 after two levels of
+# one tech, seen 2026-12-12).
 # The detector writes the count to game.log each time a popup fires.
 @duo_story_techs_1 = 75
 @duo_story_techs_2 = 150
@@ -236,8 +236,7 @@ country_event = {
 # ---------------------------------------------------------------------
 # The handover (duo_handover_system) sets the owner of the starbase, the colonies and the
 # megastructures. Three vanilla on_actions may see that; the first to fire sets the flag.
-# PROBE: which of the three fire for set_owner, and whether on_starbase_transfer runs after the
-# owner has changed. If none fires, the fallback is one line in duo.61 (a shared file).
+# Seen 2026-12-12: the flag is set the same day the handover runs, and the system is named right.
 
 # duo_story.600  on_system_lost. This = previous owner, From = system, FromFrom = new owner.
 country_event = {
@@ -510,7 +509,7 @@ country_event = {
 # situation that sets a country flag, which the monthly check reads. The machine paths have no
 # perk of their own (Synthetic Age opens all three), so they count from the tree.
 # Without their DLC, the plain genetics tree and Synthetic Age alone show no popup.
-# PROBE: has_ascension_perk and has_tradition are already true when the two on_actions fire.
+# Both triggers are already true when the two on_actions fire (popups the same day, 2026-12-12).
 country_event = {
 	id = duo_story.1400
 	hide_window = yes
@@ -730,8 +729,8 @@ country_event = {
 # seat. Three readings, any of which counts: the vanilla councilor-level value, the flags the
 # Head of Industry tiers set when they unlock, and the seated leader's own level. A level reached
 # in one step past a lower one shows only the highest popup.
-# PROBE: the councilor-level value read in country scope (0 if it does not resolve there), and
-# that it equals the level the tiers use, so the popup and the new bonus arrive together.
+# The councilor-level value resolves in country scope and equals the level the tiers use (4, 8 and
+# 10 read at those levels, 2026-12-12).
 country_event = {
 	id = duo_story.1500
 	hide_window = yes
@@ -1041,8 +1040,9 @@ country_event = {
 #  21  First contact: communications with another empire
 # ---------------------------------------------------------------------
 
-# duo_story.2100  Detector, on_post_communications_established_always_fire. This = the partner
-# that made contact, From = the other empire (a regular empire outside the pair).
+# duo_story.2100  Detector, on_post_communications_established_always_fire. The game fires it once
+# per contact, with This = the side that completed it and From = the other (seen 2026-12-12), so a
+# contact counts whichever side the partner is on. The other side is a regular empire outside the pair.
 country_event = {
 	id = duo_story.2100
 	hide_window = yes
@@ -1053,22 +1053,37 @@ country_event = {
 		has_global_flag = duo_story_on
 		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_first_contact }
-		has_country_flag = duo_paired
 		exists = from
 		# The pairing itself establishes contact before both partners carry the paired flag (seen
 		# 2026-12-11: the popup named the partner), so the two are also ruled out by name.
-		from = {
-			is_country_type = default
-			NOT = { has_country_flag = duo_paired }
-			NOT = { is_same_value = event_target:duo_scholar }
-			NOT = { is_same_value = event_target:duo_industrialist }
+		OR = {
+			AND = {
+				has_country_flag = duo_paired
+				from = {
+					is_country_type = default
+					NOT = { has_country_flag = duo_paired }
+					NOT = { is_same_value = event_target:duo_scholar }
+					NOT = { is_same_value = event_target:duo_industrialist }
+				}
+			}
+			AND = {
+				from = { has_country_flag = duo_paired }
+				is_country_type = default
+				NOT = { has_country_flag = duo_paired }
+				NOT = { is_same_value = event_target:duo_scholar }
+				NOT = { is_same_value = event_target:duo_industrialist }
+			}
 		}
 	}
 
 	immediate = {
 		set_global_flag = duo_story_first_contact
 		log = "duo story first_contact"
-		from = { save_global_event_target_as = duo_story_alien }
+		if = {
+			limit = { has_country_flag = duo_paired }
+			from = { save_global_event_target_as = duo_story_alien }
+		}
+		else = { save_global_event_target_as = duo_story_alien }
 		event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.2110 } } }
 		event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.2111 } } }
 	}
@@ -1082,8 +1097,7 @@ country_event = {
 # duo_story.2200  Detector, on_war_beginning (Root = a country in the war), on_war_entered (This =
 # the country that joined) and monthly. Together means both partners are at war with the same
 # country.
-# PROBE: both partners already count as at war when on_war_beginning fires for the first of them
-# (if not, on_war_entered or the monthly check fires it).
+# Seen 2026-12-12: it fires the day the second partner is at war with the same enemy.
 country_event = {
 	id = duo_story.2200
 	hide_window = yes
@@ -1136,7 +1150,8 @@ country_event = {
 # world to the partner, releasing it to an own subject and abandoning it in peace do not count.
 
 # duo_story.2400  on_colony_transfer. This = the planet, From = new owner, FromFrom = previous owner.
-# PROBE: a world released to a new subject already has that subject's overlord set here.
+# Seen 2026-12-12 for a world taken by an enemy. Not tried: a world released to a new subject, where
+# the overlord may not be set yet.
 carrier_event = {
 	id = duo_story.2400
 	hide_window = yes
@@ -1172,7 +1187,8 @@ carrier_event = {
 
 # duo_story.2401  on_colony_destroyed. This = the planet, just before its owner is cleared. The
 # planet flag is the handover's (its second step empties and re-seeds the colonies).
-# PROBE: the owner is still set and reads as at war here; a world killed by a crisis or a colossus.
+# Seen 2026-12-12: the owner is still set and reads as at war here (a new colony that died out
+# during a war). Not tried: a world killed by a crisis or a colossus.
 carrier_event = {
 	id = duo_story.2401
 	hide_window = yes
@@ -1230,7 +1246,7 @@ country_event = {
 
 # duo_story.2600  Detector, on_join_federation (This = federation leader, From = new member) and
 # monthly. Fires when both partners are in the same federation.
-# PROBE: on_join_federation also fires for the founders (if not, the monthly check fires it).
+# on_join_federation also fires for the founders (popup the day the two founded one, 2026-12-12).
 country_event = {
 	id = duo_story.2600
 	hide_window = yes
@@ -1263,7 +1279,7 @@ country_event = {
 
 # duo_story.2700  Detector, on_resolution_passed (Root = the proposer) and monthly: there is no
 # on_action for the Custodian.
-# PROBE: the Custodian is already named when on_resolution_passed fires (if not, monthly).
+# The monthly check was seen to work (2026-12-12). Not tried: a resolution passed by a vote.
 country_event = {
 	id = duo_story.2700
 	hide_window = yes
@@ -1312,12 +1328,23 @@ country_event = {
 		has_global_flag = duo_story_on
 		duo_pair_alive = yes
 		NOT = { has_global_flag = duo_story_fallen_empire }
-		has_country_flag = duo_paired
 		exists = from
-		from = {
-			OR = {
-				is_country_type = fallen_empire
-				is_country_type = awakened_fallen_empire
+		OR = {
+			AND = {
+				has_country_flag = duo_paired
+				from = {
+					OR = {
+						is_country_type = fallen_empire
+						is_country_type = awakened_fallen_empire
+					}
+				}
+			}
+			AND = {
+				from = { has_country_flag = duo_paired }
+				OR = {
+					is_country_type = fallen_empire
+					is_country_type = awakened_fallen_empire
+				}
 			}
 		}
 	}
@@ -1325,7 +1352,11 @@ country_event = {
 	immediate = {
 		set_global_flag = duo_story_fallen_empire
 		log = "duo story fallen_empire"
-		from = { save_global_event_target_as = duo_story_ancients }
+		if = {
+			limit = { has_country_flag = duo_paired }
+			from = { save_global_event_target_as = duo_story_ancients }
+		}
+		else = { save_global_event_target_as = duo_story_ancients }
 		event_target:duo_scholar = { if = { limit = { is_ai = no } country_event = { id = duo_story.2810 } } }
 		event_target:duo_industrialist = { if = { limit = { is_ai = no } country_event = { id = duo_story.2811 } } }
 	}
@@ -1401,7 +1432,7 @@ country_event = {
 
 # duo_story.3201  on_country_created. This = the new country: the crisis country of the Prethoryn,
 # the Unbidden or the Contingency.
-# PROBE: on_country_created fires for the crisis countries (if not, the monthly check fires it).
+# on_country_created fires for a crisis country (popup the same day, 2026-12-12, Prethoryn).
 country_event = {
 	id = duo_story.3201
 	hide_window = yes
@@ -1440,7 +1471,7 @@ country_event = {
 
 # duo_story.3300  Detector. Scope: the Scholar. Monthly, and a day after a crisis country is
 # destroyed. Reads vanilla's "defeated" flag of the crisis whose arrival was shown.
-# PROBE: how soon after the last blow vanilla sets each flag (the monthly check is the net).
+# The monthly check was seen to read the flag (2026-12-12); it is the net if vanilla sets it late.
 country_event = {
 	id = duo_story.3300
 	hide_window = yes
@@ -1509,7 +1540,7 @@ country_event = {
 # ----- 1  The Pact -----
 
 # duo_story.110  The Pact: the Scholar's popup.
-# Hidden router. PROBE: the wormhole switch is read from the variable duo_sw_wormhole on either partner.
+# Hidden router. The wormhole switch is the variable duo_sw_wormhole, set on the Scholar at the pairing.
 country_event = {
 	id = duo_story.110
 	hide_window = yes
@@ -1547,7 +1578,7 @@ country_event = {
 }
 
 # duo_story.111  The Pact: the Industrialist's popup.
-# Hidden router. PROBE: the wormhole switch is read from the variable duo_sw_wormhole on either partner.
+# Hidden router. The wormhole switch is the variable duo_sw_wormhole, set on the Scholar at the pairing.
 country_event = {
 	id = duo_story.111
 	hide_window = yes
