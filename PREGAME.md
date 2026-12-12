@@ -179,7 +179,7 @@ For a session started after 08:00 PST with no report delivered. It has about 45 
 
 ## State
 
-Not started. The merge of the story branch and the ascension texts were prepared in a cloud session on 2026-12-12 and have not been run in the game.
+**2026-12-11 23:41 PST: phase 0 passed, phase 1 next (queue row 1, unit 1.1).** The game is 4.6.2. How to work: start `stellaris.exe` directly, game control needs the app `stellaris.exe` (not the Steam entry), the console takes one typed character at a time, but `run mod/stellaris_duo_x/a.txt` runs a file of commands. Read `error.log` by its header lines only (the rest is scope dumps).
 
 ## Decisions taken without the user
 
@@ -194,3 +194,4 @@ Newest entry last. One line per unit: clock time, unit, result, commit.
 - 2026-12-12 (cloud session, no game). Queue added: the order and a time budget for every unit, with the rehearsal moved ahead of the story's detail work. Preflight step 8 added (every approval asked for while the user is present).
 - 2026-12-12 (cloud session, no game). A second reader went through this file cold and found 12 gaps; fixed here: the heartbeat no longer stops the run at 08:30, the story gate can be met, the generator commands carry their arguments, the self-test edict is taken out instead of switched, the fallback gets a check before it ships, and the run ends with a close-down at 11:00.
 - 2026-12-11 23:30 PST, preflight 1 to 4. Pull clean (nothing to stash), story merge in the history. The game is **4.6.2**, not 4.6.1: reference folder copied again (old one kept in the backup folder), all generators rerun. No mod file changed; only line references in `data/bound_techs.csv`. Loads with both mods and the story: `error.log` empty, menu checksum 7711. Commit before this one: a0524b2.
+- 2026-12-11 23:41 PST, preflight 5 to 8. Self-test with a settled regular partner: 55 PASS, 0 FAIL, 3 SKIPPED, no mod line in `error.log`. A first run had 2 FAIL (both handover checks) because the stand-in was a nomadic empire, which cannot take over a planet colony: the debug pairing now prefers a settled one. The self-test edict is taken out. Heartbeat every 30 minutes. Every kind of action of step 8 was done once. Looked up: the base game uses `carrier_event` with the three colony and planet hooks (D1: keep), and all 18 hooks have the scopes the story assumes (P1 to P3: no change). Seen: the first-contact popup fires for the partner at the pairing (P4: to patch).

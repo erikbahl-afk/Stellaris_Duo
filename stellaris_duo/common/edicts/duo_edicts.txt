@@ -38,33 +38,35 @@ duo_gift_relic = {
 # in multiplayer, so the self-test and the state print each have an edict. They appear only while
 # the debug switch is on (global flag duo_debug, set at pairing from @duo_switch_debug) and only to
 # a human player. The log lines are the same as from the console.
-duo_debug_selftest = {
-	length = 1
-	icon = "GFX_edict_type_time"
-
-	resources = {
-		category = edicts
-		cost = {
-			unity = 1
-		}
-	}
-
-	potential = {
-		has_global_flag = duo_active
-		has_global_flag = duo_debug
-		has_country_flag = duo_paired
-		is_ai = no
-	}
-
-	effect = {
-		hidden_effect = {
-			log = "duo debug edict: self-test from [This.GetName]"
-			country_event = { id = duo_debug.20 }
-		}
-	}
-
-	ai_weight = { weight = 0 }
-}
+# Taken out for the first real game (2026-12-11): the self-test changes the game. In single player
+# the console command "event duo_debug.20" still runs it. To bring the edict back, uncomment this.
+#duo_debug_selftest = {
+#	length = 1
+#	icon = "GFX_edict_type_time"
+#
+#	resources = {
+#		category = edicts
+#		cost = {
+#			unity = 1
+#		}
+#	}
+#
+#	potential = {
+#		has_global_flag = duo_active
+#		has_global_flag = duo_debug
+#		has_country_flag = duo_paired
+#		is_ai = no
+#	}
+#
+#	effect = {
+#		hidden_effect = {
+#			log = "duo debug edict: self-test from [This.GetName]"
+#			country_event = { id = duo_debug.20 }
+#		}
+#	}
+#
+#	ai_weight = { weight = 0 }
+#}
 
 duo_debug_print = {
 	length = 1

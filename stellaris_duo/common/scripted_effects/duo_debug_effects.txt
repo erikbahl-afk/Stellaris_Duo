@@ -20,9 +20,18 @@ duo_debug_pick_standin = {
 		}
 	}
 	else = {
+		# A nomadic stand-in cannot take over a planet colony, so it fails the handover checks
+		# (seen 2026-12-11): take a settled empire if there is one.
 		random_playable_country = {
-			limit = { is_ai = yes is_country_type = default is_gestalt = no }
+			limit = { is_ai = yes is_country_type = default is_gestalt = no is_nomadic = no }
 			save_event_target_as = duo_debug_standin
+		}
+		if = {
+			limit = { NOT = { exists = event_target:duo_debug_standin } }
+			random_playable_country = {
+				limit = { is_ai = yes is_country_type = default is_gestalt = no }
+				save_event_target_as = duo_debug_standin
+			}
 		}
 	}
 	# Fallback: any AI empire (the mod warns about the mismatch and runs anyway).
