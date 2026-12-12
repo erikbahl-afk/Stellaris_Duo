@@ -25,7 +25,8 @@ The host's computer already runs from the same unpacked files. The partner gets 
 - **The resources at the top belong to both of you.** Each of you sees the whole shared amount. At the start both screens say 400 minerals; if each of you spends 400, the pair is in debt on day 2. Agree on the first purchases aloud.
 - **Minerals run short first.** In both rehearsals they ran out within the first year: the Scholar's consumer goods factories use about 80 a month. A short debt is not a disaster (a marker and a popup show it, and it is repaid from income), but a lasting one brings the base game's shortage penalties.
 - The numbers at the top are stale on the first day and right from the first of February.
-- The two capitals are joined by a wormhole, and the defensive pact between you costs no influence, but you have to sign it yourselves.
+- The two capitals are joined by a wormhole.
+- **Sign the defensive pact in the first days; the mod cannot do it for you.** One of you opens Contacts, picks the partner, then Diplomacy, and chooses **Establish Embassy**. The partner accepts. About a month later **Form Defensive Pact** is available; the partner accepts again. It costs no influence. Without it, nothing stops a war between the two of you: if one of you drops out and the computer takes over that empire, it can declare war on the other (this happened in a test).
 - Work outside your role yields 90% less. Trade is the exception: both roles make it at full strength.
 - A technology one of you gets, the other gets too. Each of you gets a report every three months with what came over.
 
