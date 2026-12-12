@@ -93,7 +93,7 @@ When a budget runs out, write down what is left and move on. Come back to it onl
 
 Report each line as pass or fail in chat, then tell the user they can leave.
 
-1. `git pull --rebase` in `<userdata>/mod/_duo_repo`; this file is present; the merge of the story branch is in the history.
+1. `git pull --rebase` in `<userdata>/mod/_duo_repo`; this file is present; the merge of the story branch is in the history. If the working tree holds uncommitted changes, do not discard them: stash them or commit them on a side branch, and say so.
 2. Regenerate what is not in git (`tools/gen_vanilla_overrides.py`, `tools/gen_even_spacing.py`), back up `dlc_load.json` and `settings.txt` to `_duo_backup/`.
 3. Ask for game control. Start the game with both mods. Record the version and the main-menu checksum. If the version is not 4.6.1, log it, re-copy `_vanilla_ref` from the install folder, regenerate, and test on the new version: the players will be on it too.
 4. Load-time `error.log`: compare with the last recorded baseline (empty on 2026-12-05). Every new line is a defect to fix first.
@@ -156,10 +156,24 @@ Order by what tomorrow's players will touch first. Fix what fails, smallest chan
   - what passed, what failed and was fixed, what could not be tested and why;
   - a first-hour guide for each seat, from the rehearsal in 2.2: what to build in the first months, and what the mod changes that a player used to the base game would not expect;
   - known issues with the workaround for each (for example: after a hot join, press Resync; rejoining needs a different player name);
+  - what both players do if the game updates before 11:30 (both must run the version the build was tested on: say how to select it in Steam, after checking that the game offers it there);
   - how both players switch the story off if it misbehaves (the same one-line edit on both computers, before loading);
   - decisions taken without the user;
   - what to send back after the game for a post-mortem (`game.log`, `error.log`, the save).
 - **3.5 Leave the computer ready.** Game closed. `settings.txt` restored. Say in the report whether `dlc_load.json` was restored or left with both mods on, and what the user has to click in the launcher to play.
+
+## Morning fallback (the night did not finish)
+
+For a session started after 08:00 PST with no report delivered. It has about 45 minutes and tests nothing new.
+
+1. Read State and Log. Say in one line where the night stopped.
+2. Pick the build:
+   - a frozen build whose final regression passed: ship it;
+   - no such build, but the Log shows for one commit a clean load, a self-test without a FAIL and a soak of at least 30 years, and no mod file has changed since: ship that commit. Set `@duo_switch_story = 0` on it unless the story gate passed, and only if unit 1.5 passed;
+   - otherwise ship the mod files at `6db5a27`. Check that commit out into a separate folder (a git worktree), run the generators there, and pack from there. Do not move the working branch.
+3. Start the game once on exactly those files: the main menu loads, load-time `error.log` is empty, a new game starts. Record the version and the checksum.
+4. Pack (unit 3.3) and write a short report (unit 3.4): which build, why, what was and was not tested, how to install, known issues.
+5. Leave the computer ready (unit 3.5).
 
 ## State
 
