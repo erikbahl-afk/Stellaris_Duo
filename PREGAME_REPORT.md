@@ -1,0 +1,51 @@
+# Pre-game report, 2026-12-12
+
+DRAFT, written during the night. The parts marked `@...@` are filled in at the freeze.
+
+## The build
+
+| | |
+| --- | --- |
+| Commit | @COMMIT@ |
+| Fingerprint (`tools/pack.py`) | @FINGERPRINT@ |
+| Game version | 4.6.2 (it was 4.6.1 until the last update; everything was regenerated and tested on 4.6.2) |
+| Checksum on the main menu | @CHECKSUM@ |
+| Story popups | @STORY@ |
+| Debug log | on (`@duo_switch_debug = 1`), needed to diagnose the first real game |
+
+## Installing
+
+The host's computer already runs from the same unpacked files. The partner gets `stellaris_duo_pack.zip` and follows `INSTALL_STELLARIS_DUO.txt` inside it. Both players must see the same version and the same checksum on the main menu.
+
+## The first hour
+
+### Both seats
+
+- **Agree on the roles before you start.** A window asks on the first day, and the first click decides for both.
+- **The resources at the top belong to both of you.** Each of you sees the whole shared amount. At the start both screens say 400 minerals; if each of you spends 400, the pair is in debt on day 2. Agree on the first purchases aloud.
+- **Minerals run short first.** In both rehearsals they ran out within the first year: the Scholar's consumer goods factories use about 80 a month. A short debt is not a disaster (a marker and a popup show it, and it is repaid from income), but a lasting one brings the base game's shortage penalties.
+- The numbers at the top are stale on the first day and right from the first of February.
+- The two capitals are joined by a wormhole, and the defensive pact between you costs no influence, but you have to sign it yourselves.
+- Work outside your role yields 90% less. Trade is the exception: both roles make it at full strength.
+- A technology one of you gets, the other gets too. Each of you gets a report every three months with what came over.
+
+### The Scholar (research, unity, consumer goods; chooses the research for both)
+
+- The technology screen offers nothing for the first month. Then pick one option per field at once; nobody else can.
+- **Sell spare consumer goods.** The stockpile grows by 70 to 90 a month. On the market, 500 goods paid for 500 minerals in 2202. A monthly trade does the same without clicking. Or work fewer artisan jobs, which saves the minerals in the first place.
+- Build research labs and city districts. A mine, a generator or a farm yields a tenth of what it yields your partner; leave those to them.
+- Mining stations in space are not job output and yield in full, so your construction ship can help the pair from day one.
+- You keep a Head of Research on the council.
+
+### The Industrialist (energy, minerals, food, alloys)
+
+- **Mining districts first.** Your capital has two extra districts of each basic kind.
+- Your technology screen says "Select Research" with an empty list, and "up to -100 new options". That is the lock, not a fault: the Scholar researches for both. Your own options appear only for technologies tied to your path (your perks, traditions or ships).
+- The Head of Research seat is your Head of Industry: every level adds 2% to job output, and levels 4, 8 and 10 allow more Dyson Swarms and Arc Furnaces and build megastructures faster.
+- Keep energy and food above zero for two empires, and alloys for both fleets.
+
+### Later
+
+- To give a system to your partner: open a planet in it, Decisions, "Duo: Hand Over System". The whole system goes: starbase, colonies, megastructures.
+- To give a relic: Policies and Edicts, "Duo: Gift a Relic".
+- Dyson Spheres, Dyson Swarms, Arc Furnaces and Matter Decompressors can only be built by the Industrialist; Science Nexus, Mega Art Installation and Synaptic Lathe only by the Scholar. Repairing a ruin is open to both.

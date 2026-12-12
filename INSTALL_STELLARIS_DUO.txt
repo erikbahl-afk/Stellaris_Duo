@@ -1,0 +1,41 @@
+STELLARIS DUO - INSTALL SHEET
+Both players do this on their own computer, with the same zip file.
+
+You need
+  - Stellaris version 4.6.2 (the main menu shows it at the bottom left). Both players
+    need the same version.
+  - The file stellaris_duo_pack.zip.
+  - No other mods for this game. Any other mod changes the checksum.
+
+1. Close Stellaris and the Paradox launcher.
+
+2. Open the folder  Documents\Paradox Interactive\Stellaris\mod
+   If there is no "mod" folder, start the game once, or create the folder.
+
+3. If you have an older copy of this mod, delete these from that folder first:
+   stellaris_duo, even_spacing, stellaris_duo.mod, even_spacing.mod
+
+4. Unzip the file straight into the "mod" folder. Afterwards it contains, among others:
+     stellaris_duo          (a folder)
+     even_spacing           (a folder)
+     stellaris_duo.mod
+     even_spacing.mod
+   If you see one new folder that holds all of these, move its contents up one level.
+
+5. Start the Paradox launcher. Open "Playsets" and create a new playset. Add "Stellaris Duo"
+   and "Even Spacing" to it, switch both on, and choose that playset as the active one.
+
+   If the launcher does not list them: close it, open stellaris_duo.mod and even_spacing.mod in
+   Notepad, and write the full path in the last line, for example
+     path="C:/Users/YOUR NAME/Documents/Paradox Interactive/Stellaris/mod/stellaris_duo"
+   with forward slashes. Then start the launcher again. The path does not change the checksum.
+
+6. Press Play. At the bottom left the main menu must show
+     v4.6.2  and the checksum  @CHECKSUM@
+   Both players must see the same four characters. If yours differ, the files or the game
+   version differ: repeat steps 1 to 5, and check that no other mod is on.
+
+Then one player hosts (Multiplayer, Host New Game) and the other joins. The pair forms only if
+exactly two people are playing when the game starts, each with their own empire. On the first day
+a window asks for your role. Agree beforehand who takes which: the first to click decides for
+both. Read the first-hour guide before you start.
