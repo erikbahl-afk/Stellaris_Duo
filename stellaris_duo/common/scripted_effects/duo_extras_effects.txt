@@ -436,12 +436,19 @@ duo_q_report = {
 # own partner in the two-client session, and intel between the pair was 30, too low to show
 # opinion reasons. At pairing and every month: borders open both ways, held open for 10 years
 # (forced, so the border policy cannot close them again), and intel topped up to the cap.
+# A rivalry closes the borders whatever has_closed_borders says (an AI partner declared one on
+# 2026-12-12; an AI also runs a player's empire while they are disconnected), so it is ended first.
 # Switch @duo_switch_partner_access.
 duo_partner_access = {
 	event_target:duo_scholar = { set_variable = { which = duo_sw_partner_access value = @duo_switch_partner_access } }
 	if = {
 		limit = { event_target:duo_scholar = { check_variable = { which = duo_sw_partner_access value = 1 } } }
 		event_target:duo_scholar = {
+			if = {
+				limit = { is_rival = event_target:duo_industrialist }
+				end_rivalry = event_target:duo_industrialist
+				log = "duo partner access: \\[This.GetName] rivalry with the partner ended"
+			}
 			if = {
 				limit = { has_closed_borders = event_target:duo_industrialist }
 				set_closed_borders = { who = event_target:duo_industrialist status = no forced = 10 }
@@ -453,6 +460,11 @@ duo_partner_access = {
 			}
 		}
 		event_target:duo_industrialist = {
+			if = {
+				limit = { is_rival = event_target:duo_scholar }
+				end_rivalry = event_target:duo_scholar
+				log = "duo partner access: \\[This.GetName] rivalry with the partner ended"
+			}
 			if = {
 				limit = { has_closed_borders = event_target:duo_scholar }
 				set_closed_borders = { who = event_target:duo_scholar status = no forced = 10 }

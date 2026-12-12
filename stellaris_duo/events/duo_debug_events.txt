@@ -687,10 +687,12 @@ country_event = {
 			limit = {
 				event_target:duo_scholar = {
 					NOT = { has_closed_borders = event_target:duo_industrialist }
+					NOT = { is_rival = event_target:duo_industrialist }
 					intel = { who = event_target:duo_industrialist value >= @duo_partner_intel }
 				}
 				event_target:duo_industrialist = {
 					NOT = { has_closed_borders = event_target:duo_scholar }
+					NOT = { is_rival = event_target:duo_scholar }
 					intel = { who = event_target:duo_scholar value >= @duo_partner_intel }
 				}
 			}
