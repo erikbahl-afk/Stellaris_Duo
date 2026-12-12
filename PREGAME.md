@@ -1,0 +1,116 @@
+# Pre-game run: runbook and log
+
+An unattended session on the game computer follows this file from the evening of 2026-12-11 (PST) to the morning of 2026-12-12. Read it top to bottom, then `OVERNIGHT.md` (rules 3 to 7, "Local mode", "Parked for the user"), `TESTPLAN.md` and the build notes in `DESIGN.md`. After a context reset or a usage pause, read **State** and **Log** below and carry on. Update State and Log after every unit.
+
+## Goal
+
+Two people start a real multiplayer campaign with this mod at about **11:30 PST on 2026-12-12**. There is no second computer and nobody to ask during the night. By the morning there must be one frozen, tested, pushed and packed build of both mods (`stellaris_duo`, `even_spacing`) and a short report that tells the players what to install, what was tested, and what to watch for.
+
+The user's request, in their words: integrate the story popups into the mod, adding and fixing where needed, then test and patch the entire mod as much as possible, with no input after the initial permissions.
+
+## Deadlines (PST, the game computer's clock)
+
+| Time | What |
+| --- | --- |
+| Start + 20 min | Preflight passed and reported, while the user is still at the desk. |
+| 03:00 | Last moment for a change to the core (ledger, mirror, pairing, generated overrides). Later core changes are documented, not made. |
+| 07:00 | **Freeze.** No mod file changes after this, except reverting a change the final regression proves bad. |
+| 07:00 to 08:15 | Final regression on the frozen build. |
+| 08:30 | Pack, report and push are done. |
+| After 08:30 | Testing only (the long soak, more click paths). Findings go into the report as known issues. No mod changes. |
+
+If the opening message gives a different game start, shift every time by the same amount. If the run starts late, shorten phases 2 and 3, never the final regression.
+
+## Parameters
+
+| Parameter | Value |
+| --- | --- |
+| Tomorrow's game | From the opening message ("Answers"). Default if blank: two regular empires, both players' language English, no other mods, the host is this computer. |
+| Story popups | Ship switched on only if the story gate below passes. Otherwise ship with `@duo_switch_story = 0`, and only if the switched-off check passes; if that fails too, take the three story files out of the build. |
+| Decisions | Nobody answers during the run. Take the option that changes tested behaviour least, and list it under "Decisions taken without the user". Never change a design decision in `DESIGN.md`. Bug fixes only: no balance changes, no new features. |
+| Fallback build | The last build that passed the long soaks is the mod files at commit `6db5a27` (2026-12-05); the merge of the story branch touched one tested file, `duo_tunables.txt` (the story switch, four lines). If the final regression cannot be made to pass by 08:15, ship the `6db5a27` mod files unchanged and say so at the top of the report. |
+| Pair end | From the opening message. Default: leave as built (the survivor keeps its role and its research lock) and list it in the report. |
+| Debug | The shipped build keeps `@duo_switch_debug = 1` (the tested configuration, and its log lines are needed to diagnose the first real game). The self-test edict must not be clickable in a real campaign: put it behind its own switch, default off, and check both states in game. The print-state edict stays. |
+| Usage | A local session cannot read the meters, and no flag is published tonight (`run_state.json` is stale: ignore it). Keep usage low by design: logs before screenshots, waits instead of polling, small subagents for sweeps. If the session is stopped by a limit, the heartbeat restarts it: read State and carry on. The deadlines do not move. |
+| Models | The main loop runs on the model the user selected. Sweeps, log triage and text drafts go to subagents on the smallest model that can do the job; at most three at once. The most capable model only as a one-shot subagent when a bug has survived two fixes or two reads disagree. Never write a model name into the repository. |
+| Git | Commit after every unit and push to `claude/funny-johnson-5b40s8` (the user allows both in the opening message). `git pull --rebase` first. No force push, no history rewrite, no pull request. One fix per commit. Rule 6 of `OVERNIGHT.md` (public repository) holds. |
+| Game computer | Rule 5 of `OVERNIGHT.md` holds unchanged: what may be read, written, backed up, started and closed. No system or Steam settings, no installs, no links, no existing saves, no other mods. |
+
+## What went wrong before (design around it)
+
+- **Game control is lost when the computer or the app restarts** (2026-12-06: after a restart the session held no app grants, and nobody was there to approve a new card). Control held for more than ten hours before that. Never restart anything but the game. If control is lost, do not wait: do every unit that needs no game (static checks, desk checks of click paths, texts, the pack), ask once per hour, and say so in the report.
+- **Input did not reach the game once** (2026-12-03, cause unknown) and **an overlay took the foreground once** (2026-12-05, it went away by itself). If clicks do not land: bring the game to the front, try again, then close and start the game once. Log it and move on after ten minutes.
+- **A destroyed partner made the daily scripts write a 3.4 GB `error.log`** (fixed 2026-12-04). Check the size of `error.log` during every long run; stop the game if it passes 5 MB.
+- **Clicked paths are the weak spot** (the relic popup, the seat fill, stacked reports were all found by clicking, not by soaks). Hover and click everything.
+- **Times in log entries ran ahead of the clock.** Read the clock (`Get-Date`) for every entry.
+
+## Phase 0: preflight (the user is present)
+
+Report each line as pass or fail in chat, then tell the user they can leave.
+
+1. `git pull --rebase` in `<userdata>/mod/_duo_repo`; this file is present; the merge of the story branch is in the history.
+2. Regenerate what is not in git (`tools/gen_vanilla_overrides.py`, `tools/gen_even_spacing.py`), back up `dlc_load.json` and `settings.txt` to `_duo_backup/`.
+3. Ask for game control. Start the game with both mods. Record the version and the main-menu checksum. If the version is not 4.6.1, log it, re-copy `_vanilla_ref` from the install folder, regenerate, and test on the new version: the players will be on it too.
+4. Load-time `error.log`: compare with the last recorded baseline (empty on 2026-12-05). Every new line is a defect to fix first.
+5. Start a new single-player game through the menus, pair with the debug command, run the self-test (`duo_debug.20`). Record the PASS and FAIL counts.
+6. Commit and push a one-line log entry. If the push fails, say so now, while the user can fix it.
+7. Create a heartbeat for this session with its cron tool (the 24-hour run used one, hourly at :13), every 30 minutes if it allows that, else hourly: "Pre-game run heartbeat. Take one screenshot of the Stellaris window (keeps game control alive). Read State in PREGAME.md and continue the queue. After the report is delivered, only answer." Delete it when the user returns.
+
+## Phase 1: story popups (target: done by 01:30)
+
+The story branch was merged on 2026-12-12 without a game run. The 36 ascension popups (1410 to 1493) received text the same day. `data/story_static_review.md` holds a static review made without the game files: its "definite" items first, its "probable" items as in-game checks, and its two lists (hooks with assumed scopes, tokens the tested core never uses) checked against `_vanilla_ref` and the script documentation before any game time is spent.
+
+Units:
+
+- **1.1 Static, no game (a subagent can do it while 1.2 runs).** Every on_action the story hooks use exists in vanilla with the scopes the story file assumes. Every trigger, effect and scope from the review's token list exists in the 4.6.1 script documentation. Fix what is wrong.
+- **1.2 Load.** The game loads with the story files and adds no line to `error.log`.
+- **1.3 Every popup renders.** As the Scholar, then as the Industrialist: open each of the 168 popups from the console (`event duo_story.<id>`; build a debug event or a console batch file that walks them). For each: a title, a body and an option, no raw key, no empty name where a saved target is expected (set the targets and the crisis flag first), and no new `error.log` line. Fix texts that contradict the game state they appear in.
+- **1.4 Every detector fires once.** For each milestone that can be reached in single player, cause it (console and debug effects are fine) and check: one popup for the human partner, none for the AI, the milestone's flag set, a second trigger does nothing. Cover at least: the Pact, first contact, first war, handover, shared debt, the three knowledge steps and the first repeatable, Head of Industry levels, megastructure, city world, a world taken and a world destroyed, federation, an ascension path for each role, the fallen empire, the crisis arriving and defeated. Settle each `PROBE` note in the file and replace it with what was found.
+- **1.5 Switched off.** With `@duo_switch_story = 0`: a new game runs five years with no story flag, variable, popup or log line.
+- **1.6 Pair end.** After the pair-end test (`duo_debug.90`), two more game years add no `error.log` line and no story popup.
+- **1.7 Save and load.** Save after several milestones, quit, load: no popup fires again and the stretch routers still pick the right text.
+- **1.8 Soak.** Fifty years in observer mode at the fastest speed with the story on: no `error.log` line from the mod, clean yearly audits, each milestone line at most once in `game.log`.
+- **1.9 Wording for gestalt empires.** Only if the opening message says a hive or machine empire will be played: give that nation's own popups a variant (a `desc` with a trigger), drafts by small subagents, one read, two hours at most. Otherwise skip and list it as not done.
+
+**Story gate:** 1.2 to 1.8 all pass on the build that will ship. Multiplayer sync cannot be tested tonight: as a static rule, no story effect that changes game state may depend on anything only one client knows.
+
+## Phase 2: the whole mod (target: 01:30 to 07:00)
+
+Order by what tomorrow's players will touch first. Fix what fails, smallest change first; regenerate generated files with their tools, never by hand; retest the case and rerun the self-test before each commit. A fix that cannot be verified in game before the freeze is reverted.
+
+- **2.1 Regression baseline.** Self-test for a regular pair in both seats (the human as the Scholar, then as the Industrialist). Compare the counts with 2026-12-05 (55 PASS, 0 FAIL for the machine pairing; record the regular pairing's count).
+- **2.2 Rehearsal of tomorrow's game.** A new game with the settings and empire types from the opening message, paired by debug. Play each seat by hand for the first ten years the way a new player would: read every popup, open every screen the mod touches, build, colonise, survive day 1. Note everything confusing, missing or wrong, even if it is not a bug.
+- **2.3 Every clicked path, both seats.** Hover every tooltip and click every option, with `error.log` read after each: the handover decision (colonised, uncolonised, a system with no planet), the relic gift edict in both directions, the megastructure menu for both roles, the Head of Industry seat (dismiss, assign, death), the Industrialist's research screen (the block, bound options), the quarterly report (answered and left open), overdraft and the debt marker, the storage-full alert, a trade policy change, the wormhole, partner borders, the debug edicts. The fault found on 2026-12-05 (an option or decision that builds its partner reference inside its own effect, which the tooltip pass cannot see) can exist elsewhere: search for the pattern, then confirm in game.
+- **2.4 Open items from the 24-hour run.** The hive Industrialist pairing on the current build. The one-month lag in the research line when a multiplier changes. The base game's research slowdowns copied to the partner. The parked text and tooltip fixes. Fix what is clear-cut and small; document the rest.
+- **2.5 Long soak.** The candidate build, story on, crisis on, observer mode, fastest speed, to 2400 or as far as the night allows. It needs almost no attention: check `error.log` size, the yearly audit lines and the date every 30 minutes, and do desk work meanwhile. Edits made while the game runs do not reach it: record the commit each run started on.
+- **2.6 Multiplayer smoke test, alone.** Host a private game from the multiplayer menu with the build, start it as the only human, run a few days, quit. It cannot pair (the pairing needs exactly two humans), but it shows that a hosted game starts and what checksum the lobby shows.
+- **2.7 Spacing mod.** Three new games with tomorrow's galaxy settings: spacing statistics from `tools/spacing_stats.py`, no errors.
+- **2.8 Other languages.** Only if the opening message names a language other than English for either player: check how the game shows the mod's text in that language and, if it shows raw keys, generate copies of the English text files for that language.
+
+## Phase 3: freeze, final regression, pack, report
+
+- **3.1 Freeze at 07:00.** Set the switches for the campaign (story per the gate, debug as in Parameters). Commit. Record the commit, the mod fingerprint and the main-menu checksum.
+- **3.2 Final regression on exactly that build.** Load-time `error.log` empty; self-test in both seats; the switched state of the story checked once more; a 30-year soak. If something fails, revert the change that caused it and repeat. The build that passes is the build that ships.
+- **3.3 Pack.** As on 2026-12-04 (`DESIGN.md`, "Second computer"): both built mods with their generated files, the two descriptors, and a sha256 manifest naming the commit, in `<userdata>/mod/stellaris_duo_transfer/stellaris_duo_pack.zip`. The descriptors in the pack must use a path relative to the user-data folder (`path="mod/stellaris_duo"`), so the partner edits nothing: prove on this computer that the game loads the mods from descriptors written that way. Add a plain install sheet for a person, not a session: where to unzip, how to add both mods to the playset, the game version, and the checksum the main menu must show.
+- **3.4 Report.** `PREGAME_REPORT.md` in the repository (public: no names, no local paths) and the same in chat:
+  - the build (commit, fingerprint, checksum, switches) and how the host and the partner install it;
+  - what passed, what failed and was fixed, what could not be tested and why;
+  - known issues with the workaround for each (for example: after a hot join, press Resync; rejoining needs a different player name);
+  - how both players switch the story off if it misbehaves (the same one-line edit on both computers, before loading);
+  - decisions taken without the user;
+  - what to send back after the game for a post-mortem (`game.log`, `error.log`, the save).
+- **3.5 Leave the computer ready.** Game closed. `settings.txt` restored. Say in the report whether `dlc_load.json` was restored or left with both mods on, and what the user has to click in the launcher to play.
+
+## State
+
+Not started. The merge of the story branch and the ascension texts were prepared in a cloud session on 2026-12-12 and have not been run in the game.
+
+## Decisions taken without the user
+
+None yet.
+
+## Log
+
+Newest entry last. One line per unit: clock time, unit, result, commit.
+
+- 2026-12-12 (cloud session, no game). Story branch merged into the working branch; 36 ascension texts added; static review written to `data/story_static_review.md`; this runbook written.

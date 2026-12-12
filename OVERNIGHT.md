@@ -2,6 +2,8 @@
 
 This file lets an unattended session carry on after a context reset, a model switch or a usage-window rollover. Read it top to bottom before doing anything, then read `DESIGN.md`. The rules are fixed for the run. The work queue and the log are updated after every work unit.
 
+**2026-12-12:** the run before the first real game follows `PREGAME.md`. This file stays as the history: its rules 3 to 7, "Local mode" and "Parked for the user" still hold where `PREGAME.md` says so.
+
 **State:** steps 1 to 4 done 2026-12-03, step 5 (spacing mod) done 2026-12-04; steps 6 and 7 need a second client and the players. Earlier: steps 1, 2 and 3 done 2026-12-03 (second run, daytime, user away with remote access). The user gave the go for step 2 at about 18:30 UTC and for step 3 at about 19:40 UTC. Step 4 (extras) needs the user's go. Local mode on the game computer; git installed by the user, the local folder is a clone of this branch; the computer has no GitHub credentials, so commits stay local until the user pushes.
 
 ## Parameters
