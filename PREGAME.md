@@ -123,6 +123,7 @@ Order by what tomorrow's players will touch first. Fix what fails, smallest chan
 - **3.4 Report.** `PREGAME_REPORT.md` in the repository (public: no names, no local paths) and the same in chat:
   - the build (commit, fingerprint, checksum, switches) and how the host and the partner install it;
   - what passed, what failed and was fixed, what could not be tested and why;
+  - a first-hour guide for each seat, from the rehearsal in 2.2: what to build in the first months, and what the mod changes that a player used to the base game would not expect;
   - known issues with the workaround for each (for example: after a hot join, press Resync; rejoining needs a different player name);
   - how both players switch the story off if it misbehaves (the same one-line edit on both computers, before loading);
   - decisions taken without the user;
