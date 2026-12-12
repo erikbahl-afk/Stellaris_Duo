@@ -32,7 +32,7 @@
 - The numbers at the top are stale on the first day and right from the first of February.
 - The two capitals are joined by a wormhole.
 - **Sign the defensive pact in the first days; the mod cannot do it for you.** One of you opens Contacts, picks the partner, then Diplomacy, and chooses **Establish Embassy**. The partner accepts. About a month later **Form Defensive Pact** is available; the partner accepts again. It costs no influence. Without it, nothing stops a war between the two of you: if one of you drops out and the computer takes over that empire, it can declare war on the other (this happened in a test).
-- **Pick an Industrialist species that eats food.** The Industrialist makes the food for both. A rock species (Lithoid) or a machine empire grows none, so a Scholar whose people eat starves within months (seen in a test). With such an Industrialist, the Scholar needs farms of its own or must buy food.
+- **Pick an Industrialist species that eats food.** The Industrialist makes the food for both. A rock species (Lithoid), a Thermophile or a machine empire grows none, so a Scholar whose people eat starves within months (seen in tests with a Lithoid and a Thermophile). Give such a species the Scholar's role. With such an Industrialist, the Scholar needs farms of its own or must buy food.
 - Work outside your role yields 90% less. Trade is the exception: both roles make it at full strength.
 - A technology one of you gets, the other gets too. Each of you gets a report every three months with what came over.
 
@@ -72,7 +72,8 @@ All on 4.6.2, in single player with a computer-run partner, unless noted.
 | Story popups read in game | all 168: titles, pictures, texts, names and buttons in place |
 | Hosted game, private lobby, one player | starts and runs, lobby shows the same checksum as the main menu |
 | Final regression on the frozen build | pass: empty error log at load, self-test with 0 failures in both seats (56 and 55 checks passed), 30 years unattended with 583,131 ledger checks and 0 mismatches |
-| Long soak | 2200 to 2367, 3,244,596 ledger checks, 0 mismatches, no technology missed. The end-game crisis had not arrived by then |
+| Long soak | 2200 to 2415, 4,177,139 ledger checks, 1 mismatch (one day in 2398, at most 125 units of a full gas store lost), no technology missed. No end-game crisis arrived |
+| Thermophile megacorporation with the Evolutionary Predators origin, both roles | pass: self-test with 0 failures; as the Industrialist it grows no food (see above) |
 
 ### Found and fixed during the night
 
@@ -100,6 +101,7 @@ All on 4.6.2, in single player with a computer-run partner, unless noted.
 | The handover decision appears a few days after a colony is founded. It does not work towards a nomadic empire. | Wait a few days. |
 | The research share follows a change with one month's delay. | None needed. |
 | A government reform empties the council (base game, also without the mod). | Choose the posts and appoint the leaders again; see "Later" above. If the computer runs the Industrialist at that moment, `error.log` gets one line about a council position; harmless. |
+| Five late technologies stop at level 5: building cost, building time, naval capacity, command limit, starbase capacity. The Industrialist gets level 1 but not levels 2 to 5. Endless technologies are shared at every level. | Matters only very late (about 2395 in the long test). To be fixed after this game. |
 | The Industrialist sees "up to -100 new options" on the technology screen. | That is the lock. |
 
 ## If something goes wrong
