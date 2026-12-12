@@ -179,7 +179,7 @@ For a session started after 08:00 PST with no report delivered. It has about 45 
 
 ## State
 
-**2026-12-12 08:45 PST: Frozen, packed, reported. Testing time: 2.5 still running (2399 at 08:44), watched for an end-game crisis until 10:35; no mod changes; close down 10:45 to 11:00 (3.5)** The game is 4.6.2. How to work: start `stellaris.exe` directly, game control needs the app `stellaris.exe` (not the Steam entry), the console takes one typed character at a time, but `run mod/stellaris_duo_x/a.txt` runs a file of commands. Read `error.log` by its header lines only (the rest is scope dumps).
+**2026-12-12 09:32 PST: Frozen, packed, reported. The user moved the close-down (09:32): keep testing, computer free by 11:30 instead of 11:00. Empires still not chosen. 2.5 running; then self-tests of other empire types; no mod changes; game closed by 11:20 (3.5)** The game is 4.6.2. How to work: start `stellaris.exe` directly, game control needs the app `stellaris.exe` (not the Steam entry), the console takes one typed character at a time, but `run mod/stellaris_duo_x/a.txt` runs a file of commands. Read `error.log` by its header lines only (the rest is scope dumps).
 
 ## Decisions taken without the user
 
@@ -216,3 +216,4 @@ Newest entry last. One line per unit: clock time, unit, result, commit.
 - 2026-12-12 07:19 PST, 1.3 rest: the other 139 popups read in the game (55 Scholar, 84 Industrialist, in groups of twelve with their targets set). Titles, pictures, texts, options and names in place. The great work's and the federation's names were empty in the Scholar's test game only because it had neither; both are saved by the one event that sends those popups, and showed with the targets set. All 168 popups have now been read in the game.
 - 2026-12-12 07:25 PST, 2.3 rest, done. Industrialist: Head of Industry dismissed from the leader list; the seat stays empty under its name, offers officials only, and holds a new one a year later. Scholar: storage alert with the mod's text (energy 25000/25000, goods and alloys 15000/15000), click opens the market. No mod error line.
 - 2026-12-12 08:45 PST, 2.5, third part, 2367 to 2399: first ledger mismatch, one in 3,866,291 checks: 2398.9.26, exotic_gases, ledger 32500, auditor 32625.09839, not on a payday. The ledger capped a full pool at the combined storage; the auditor reads the storage after the write and did not cap, so the storage read differently within the same event, probably because it rose that day (not proven). Loss at most 125 units of a full stock, reset the next day, clean since. Not changed (freeze).
+- 2026-12-12 09:32 PST, User's answer at 09:32: no empires chosen yet, keep going to 11:30. 2.5 at 2415: 4,177,139 checks, still the one mismatch, no mod error line, no end-game crisis.
