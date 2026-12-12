@@ -1,0 +1,58 @@
+# Names of other empires in the story popups.
+#
+# One milestone sends a popup to both partners, and only one of them may have met the empire in
+# question. The game then shows its name to the other as "Unidentified Empire" (seen 2026-12-12).
+# These texts give the name to a reader who has communications with the empire, and "<species>
+# empire" to one who has not. Both follow "the" in the popup texts.
+
+defined_text = {
+	name = GetDuoStoryAlien
+	random = no
+	text = {
+		localization_key = duo_story_name.alien.known
+		trigger = {
+			exists = event_target:duo_story_alien
+			has_communications = event_target:duo_story_alien
+		}
+	}
+	default = duo_story_name.alien.unknown
+}
+
+defined_text = {
+	name = GetDuoStoryEnemy
+	random = no
+	text = {
+		localization_key = duo_story_name.enemy.known
+		trigger = {
+			exists = event_target:duo_story_enemy
+			has_communications = event_target:duo_story_enemy
+		}
+	}
+	default = duo_story_name.enemy.unknown
+}
+
+defined_text = {
+	name = GetDuoStoryTaker
+	random = no
+	text = {
+		localization_key = duo_story_name.taker.known
+		trigger = {
+			exists = event_target:duo_story_taker
+			has_communications = event_target:duo_story_taker
+		}
+	}
+	default = duo_story_name.taker.unknown
+}
+
+defined_text = {
+	name = GetDuoStoryAncients
+	random = no
+	text = {
+		localization_key = duo_story_name.ancients.known
+		trigger = {
+			exists = event_target:duo_story_ancients
+			has_communications = event_target:duo_story_ancients
+		}
+	}
+	default = duo_story_name.ancients.unknown
+}

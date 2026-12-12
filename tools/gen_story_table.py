@@ -41,16 +41,21 @@ rows = []
 for i in sorted(shown, key=int):
     t = texts.get(i, {})
     body = " ".join(v for k, v in t.items())
+    # A name behind scripted text (common/scripted_loc/duo_story_scripted_loc.txt) counts as its saved target.
+    body = re.sub(r"\[Root\.GetDuoStory([A-Z][a-z]+)\]", lambda m: "[duo_story_" + m.group(1).lower() + ".GetName]", body)
     targets = sorted(set(re.findall(r"\[([A-Za-z_0-9]+)\.", body)) - {"Root", "duo_scholar", "duo_industrialist"})
     variants = sorted(k for k in t if k.startswith("desc.") )
-    seat = "Scholar" if int(i) % 2 == 0 else "Industrialist"
+    # The comment above the texts names the seat. The id alone does not: where a popup has one text
+    # per stretch, the last digit is the stretch (1 to 4) and the digit before it decides the seat.
+    named = re.findall(r"Scholar|Industrialist", re.sub(r"\(.*?\)", "", labels.get(i, "")))
+    seat = named[0] if named else ("Scholar" if int(i) % 2 == 0 else "Industrialist")
     sent_by = ", ".join(sorted(sends.get(i, []), key=int)) or "(none found)"
     rows.append((i, seat, labels.get(i, ""), pics.get(i, "(none)"), ", ".join(targets) or "-", ", ".join(v[5:] for v in variants) or "-", sent_by))
 with open(out_path, "w", encoding="utf-8", newline="\n") as f:
     f.write("# Story popups: one row per popup\n\n")
     f.write("Generated from `stellaris_duo/events/duo_story_events.txt` and `stellaris_duo/localisation/english/duo_story_l_english.yml` for unit 1.3 of `PREGAME.md`. Regenerate after changing either file.\n\n")
     f.write("- **Picture**: the picture key of the popup. A key the game does not have shows as an empty frame.\n")
-    f.write("- **Seat**: the nation the popup is written for (an even id is the Scholar's, an odd id the Industrialist's).\n")
+    f.write("- **Seat**: the nation the popup is written for (an even id is the Scholar's, an odd id the Industrialist's; where a popup has a text per stretch, the last digit is the stretch and the digit before it decides).\n")
     f.write("- **Saved targets**: global event targets the text names besides the two partners. Each must exist before the popup opens, or the name shows empty and the game logs an error.\n")
     f.write("- **Variants**: the popup picks one of these body texts by a global flag (a world taken or destroyed, which crisis).\n")
     f.write("- **Sent by**: the hidden event that sends this popup, as found by a text scan (a router or a detector).\n\n")
