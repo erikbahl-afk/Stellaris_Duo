@@ -48,6 +48,7 @@ The host's computer already runs from the same unpacked files. The partner gets 
 
 ### Later
 
+- **After you reform your government, fill the council again.** In 4.6.2 the base game empties every council seat except the ruler's when you change a civic, ethic or authority (checked without any mod). Expect it at the third civic. Open the council, click the open seat, choose the post, appoint a leader, repeat for the next seat. The Industrialist must bring back the Head of Industry this way; the mod does not do it for a human player.
 - To give a system to your partner: open a planet in it, Decisions, "Duo: Hand Over System". The whole system goes: starbase, colonies, megastructures.
 - To give a relic: Policies and Edicts, "Duo: Gift a Relic".
 - Dyson Spheres, Dyson Swarms, Arc Furnaces and Matter Decompressors can only be built by the Industrialist; Science Nexus, Mega Art Installation and Synaptic Lathe only by the Scholar. Repairing a ruin is open to both.
@@ -92,6 +93,7 @@ All on 4.6.2, in single player with a computer-run partner, unless noted.
 | A story milestone reached while a player is disconnected shows that player no popup later. | None needed. |
 | The handover decision appears a few days after a colony is founded. It does not work towards a nomadic empire. | Wait a few days. |
 | The research share follows a change with one month's delay. | None needed. |
+| A government reform empties the council (base game, also without the mod). | Choose the posts and appoint the leaders again; see "Later" above. If the computer runs the Industrialist at that moment, `error.log` gets one line about a council position; harmless. |
 | The Industrialist sees "up to -100 new options" on the technology screen. | That is the lock. |
 
 ## If something goes wrong
